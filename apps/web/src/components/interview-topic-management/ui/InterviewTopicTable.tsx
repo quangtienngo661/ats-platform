@@ -5,10 +5,11 @@ import { InterviewTopicRow } from './InterviewTopicRow';
 interface InterviewTopicTableProps {
     topics: IInterviewTopic[];
     onEdit: (topic: IInterviewTopic) => void;
+    onQuestions: (topic: IInterviewTopic) => void;
 }
 
 /** The list of topics. The caller shows the empty and no-match states, so `topics` is never empty here. */
-export function InterviewTopicTable({ topics, onEdit }: InterviewTopicTableProps) {
+export function InterviewTopicTable({ topics, onEdit, onQuestions }: InterviewTopicTableProps) {
     return (
         <Table>
             <THead>
@@ -23,7 +24,7 @@ export function InterviewTopicTable({ topics, onEdit }: InterviewTopicTableProps
             </THead>
             <TBody>
                 {topics.map((topic) => (
-                    <InterviewTopicRow key={topic.topicId} topic={topic} onEdit={onEdit} />
+                    <InterviewTopicRow key={topic.topicId} topic={topic} onEdit={onEdit} onQuestions={onQuestions} />
                 ))}
             </TBody>
         </Table>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { Pencil, Trash2 } from 'lucide-react';
+import { ListChecks, Pencil, Trash2 } from 'lucide-react';
 import { DropdownMenuSeparator, RowActionsItem, RowActionsMenu, TD, TR } from '@/components/ui';
 import { IInterviewTopic } from '@/types/interfaces/interview.interface';
 import { DeleteInterviewTopicDialog } from './DeleteInterviewTopicDialog';
@@ -9,9 +9,10 @@ import { DeleteInterviewTopicDialog } from './DeleteInterviewTopicDialog';
 interface InterviewTopicRowProps {
     topic: IInterviewTopic;
     onEdit: (topic: IInterviewTopic) => void;
+    onQuestions: (topic: IInterviewTopic) => void;
 }
 
-export function InterviewTopicRow({ topic, onEdit }: InterviewTopicRowProps) {
+export function InterviewTopicRow({ topic, onEdit, onQuestions }: InterviewTopicRowProps) {
     const sessions = topic._count?.sessions ?? 0;
     const categoryName = topic.category?.name || 'Chưa phân loại';
     const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -37,6 +38,10 @@ export function InterviewTopicRow({ topic, onEdit }: InterviewTopicRowProps) {
             <TD numeric>{sessions}</TD>
             <TD className="w-px whitespace-nowrap text-right">
                 <RowActionsMenu describedBy={nameId}>
+                    <RowActionsItem afterClose={() => onQuestions(topic)}>
+                        <ListChecks aria-hidden="true" strokeWidth={1.75} className="size-4" />
+                        Câu hỏi
+                    </RowActionsItem>
                     <RowActionsItem afterClose={() => onEdit(topic)}>
                         <Pencil aria-hidden="true" strokeWidth={1.75} className="size-4" />
                         Chỉnh sửa

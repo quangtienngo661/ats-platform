@@ -122,6 +122,6 @@ describe('InterviewTopicClient — row menu', () => {
 
     const menu = await screen.findByRole('menu');
     const roles = Array.from(menu.children, (child) => child.getAttribute('role'));
-    expect(roles).toEqual(['menuitem', 'separator', 'menuitem', 'none']);
+    expect(roles).toEqual(['menuitem', 'menuitem', 'separator', 'menuitem', 'none']);
   });
 });

@@ -15,7 +15,7 @@ const topic = { topicId: 'topic-1', name: 'React', _count: { sessions: 0 } } as 
 
 /** Opens the shared confirm dialog from the row menu, the way the shipped table does. */
 async function openConfirm(user: ReturnType<typeof userEvent.setup>) {
-  render(<table><tbody><InterviewTopicRow topic={topic} onEdit={vi.fn()} /></tbody></table>);
+  render(<table><tbody><InterviewTopicRow topic={topic} onEdit={vi.fn()} onQuestions={vi.fn()} /></tbody></table>);
   screen.getByRole('button', { name: 'Tùy chọn' }).focus();
   await user.keyboard('{Enter}');
   await user.click(await screen.findByRole('menuitem', { name: 'Xóa' }));
