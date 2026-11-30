@@ -1,16 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useId, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { unstable_rethrow } from 'next/navigation';
 import { DifficultyLevel } from '@ats-platform/types';
-import { AccessibleDialog, DialogContent, DialogOverlay } from '@/components/common/AccessibleDialog';
+import { Badge, Button, Dialog, Field, Select, Textarea } from '@/components/ui';
 import { toast } from '@/lib/toast';
 import {
     createTopicQuestionAction,
     getTopicQuestionsAction,
     updateTopicQuestionAction,
 } from '@/servers/interviews/interview-questions.action';
-import { SFT } from '@/types/fonts/fonts';
 import type { IInterviewQuestion } from '@/types/interfaces/interview-question.interface';
 import type { IInterviewTopic } from '@/types/interfaces/interview.interface';
 
@@ -31,7 +30,6 @@ const parsePoints = (text: string) =>
 const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((item, index) => item === b[index]);
 
 export function TopicQuestionsPanel({ topic, onClose }: TopicQuestionsPanelProps) {
-    const formIds = { difficulty: useId(), text: useId(), points: useId() };
     const [questions, setQuestions] = useState<IInterviewQuestion[] | null>(null);
     const [total, setTotal] = useState(0);
     const [loadFailed, setLoadFailed] = useState(false);
@@ -129,98 +127,94 @@ export function TopicQuestionsPanel({ topic, onClose }: TopicQuestionsPanelProps
     const hidden = questions?.filter((question) => !question.isActive) ?? [];
 
     return (
-        <AccessibleDialog onClose={onClose} dismissible={!saving}>
-            <DialogOverlay className="fixed inset-0 bg-black/30 z-50" />
-            <DialogContent title={`Câu hỏi: ${topic.name}`}>
-                <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[calc(100%-2rem)] max-w-3xl max-h-[88vh] overflow-y-auto bg-white rounded-2xl border border-[#F2F2F7] p-6 shadow-xl"
-                    style={{ fontFamily: SFT }}>
-                    <div className="flex items-start justify-between gap-4 mb-4">
-                        <div>
-                            <h2 className="text-[18px] text-[#1D1D1F] font-semibold">Câu hỏi: {topic.name}</h2>
-                            <p className="text-[13px] text-[#6E6E73] mt-1">
-                                Ngân hàng câu hỏi dùng chung cho mọi tổ chức. Phiên phỏng vấn thử ưu tiên lấy câu từ đây.
-                            </p>
-                        </div>
-                        <button type="button" onClick={onClose} disabled={saving}
-                            className="px-3 py-1.5 rounded-xl text-[13px] text-[#1D1D1F] hover:bg-[#F5F5F7] disabled:opacity-50">
-                            Đóng
-                        </button>
-                    </div>
+        <Dialog
+            open
+            onOpenChange={(open) => {
+                if (!open && !saving) onClose();
+            }}
+            title={`Câu hỏi: ${topic.name}`}
+            description="Ngân hàng câu hỏi dùng chung cho mọi tổ chức. Phiên phỏng vấn thử ưu tiên lấy câu từ đây."
+            size="lg"
+            footer={
+                <Button variant="secondary" onClick={onClose} disabled={saving}>
+                    Đóng
+                </Button>
+            }
+        >
+            {message && <ErrorNote>{message}</ErrorNote>}
+            {loadFailed && <ErrorNote>Không thể tải câu hỏi. Vui lòng thử lại.</ErrorNote>}
+            {questions === null && !loadFailed && (
+                <p className="mb-3 text-body-sm text-ink-3">Đang tải câu hỏi…</p>
+            )}
 
-                    {message && <p role="alert" className="mb-3 text-[13px] text-[#DC2626]">{message}</p>}
-                    {loadFailed && (
-                        <p role="alert" className="mb-3 text-[13px] text-[#DC2626]">Không thể tải câu hỏi. Vui lòng thử lại.</p>
+            {questions !== null && (
+                <div className="mb-6 space-y-4">
+                    {total > questions.length && (
+                        <p className="text-caption text-ink-3">
+                            Đang hiển thị {questions.length} trên {total} câu hỏi
+                        </p>
                     )}
-                    {questions === null && !loadFailed && (
-                        <p className="text-[13px] text-[#6E6E73] mb-3">Đang tải câu hỏi…</p>
+                    {DIFFICULTIES.map(({ value, label }) => (
+                        <QuestionGroup key={value} label={label}
+                            questions={active.filter((question) => question.difficulty === value)}
+                            emptyText="Chưa có câu hỏi"
+                            onEdit={startEditing}
+                            action={{ label: 'Ẩn câu hỏi', onClick: (question) => setActive(question, false) }} />
+                    ))}
+                    {hidden.length > 0 && (
+                        <QuestionGroup label="Đã ẩn" questions={hidden} onEdit={startEditing}
+                            action={{ label: 'Hiện lại câu hỏi', onClick: (question) => setActive(question, true) }} />
                     )}
-
-                    {questions !== null && (
-                        <div className="space-y-4 mb-6">
-                            {total > questions.length && (
-                                <p className="text-[12px] text-[#6E6E73]">
-                                    Đang hiển thị {questions.length} trên {total} câu hỏi
-                                </p>
-                            )}
-                            {DIFFICULTIES.map(({ value, label }) => (
-                                <QuestionGroup key={value} label={label}
-                                    questions={active.filter((question) => question.difficulty === value)}
-                                    emptyText="Chưa có câu hỏi"
-                                    onEdit={startEditing}
-                                    action={{ label: 'Ẩn câu hỏi', onClick: (question) => setActive(question, false) }} />
-                            ))}
-                            {hidden.length > 0 && (
-                                <QuestionGroup label="Đã ẩn" questions={hidden} onEdit={startEditing}
-                                    action={{ label: 'Hiện lại câu hỏi', onClick: (question) => setActive(question, true) }} />
-                            )}
-                        </div>
-                    )}
-
-                    <form className="border-t border-[#F2F2F7] pt-4 space-y-3"
-                        onSubmit={(event) => { event.preventDefault(); void submit(); }}>
-                        <h3 className="text-[14px] text-[#1D1D1F] font-semibold">
-                            {editing ? 'Sửa câu hỏi' : 'Thêm câu hỏi'}
-                        </h3>
-                        <div>
-                            <label htmlFor={formIds.difficulty} className="block text-[13px] text-[#6E6E73] mb-1.5">Độ khó</label>
-                            <select id={formIds.difficulty} value={difficulty} disabled={saving}
-                                onChange={(event) => setDifficulty(event.target.value as DifficultyLevel)}
-                                className="rounded-xl px-3 py-2 border border-[#E5E5EA] bg-[#F5F5F7] text-[13px] text-[#1D1D1F]">
-                                {DIFFICULTIES.map(({ value, label }) => (
-                                    <option key={value} value={value}>{label}</option>
-                                ))}
-                            </select>
-                        </div>
-                        <div>
-                            <label htmlFor={formIds.text} className="block text-[13px] text-[#6E6E73] mb-1.5">Câu hỏi</label>
-                            <textarea id={formIds.text} value={text} rows={2} maxLength={1000} disabled={saving}
-                                onChange={(event) => setText(event.target.value)}
-                                className="w-full rounded-xl px-3.5 py-2.5 border border-[#E5E5EA] bg-[#F5F5F7] text-[13px] text-[#1D1D1F]" />
-                        </div>
-                        <div>
-                            <label htmlFor={formIds.points} className="block text-[13px] text-[#6E6E73] mb-1.5">
-                                Ý mong đợi (mỗi dòng một ý)
-                            </label>
-                            <textarea id={formIds.points} value={pointsText} rows={3} disabled={saving}
-                                onChange={(event) => setPointsText(event.target.value)}
-                                className="w-full rounded-xl px-3.5 py-2.5 border border-[#E5E5EA] bg-[#F5F5F7] text-[13px] text-[#1D1D1F]" />
-                        </div>
-                        <div className="flex justify-end gap-2">
-                            {editing && (
-                                <button type="button" onClick={resetForm} disabled={saving}
-                                    className="px-4 py-2 rounded-xl text-[13px] text-[#1D1D1F] hover:bg-[#F5F5F7] disabled:opacity-50">
-                                    Hủy sửa
-                                </button>
-                            )}
-                            <button type="submit" disabled={saving}
-                                className="px-4 py-2 rounded-xl text-[13px] text-white bg-[#0071E3] hover:bg-[#0062C4] disabled:opacity-50">
-                                {editing ? 'Lưu thay đổi' : 'Thêm câu hỏi'}
-                            </button>
-                        </div>
-                    </form>
                 </div>
-            </DialogContent>
-        </AccessibleDialog>
+            )}
+
+            <form className="space-y-3 border-t border-line pt-4"
+                onSubmit={(event) => { event.preventDefault(); void submit(); }}>
+                <h3 className="text-body font-semibold text-ink">
+                    {editing ? 'Sửa câu hỏi' : 'Thêm câu hỏi'}
+                </h3>
+                <Field label="Độ khó">
+                    {(f) => (
+                        <Select {...f} value={difficulty} disabled={saving}
+                            onChange={(event) => setDifficulty(event.target.value as DifficultyLevel)}>
+                            {DIFFICULTIES.map(({ value, label }) => (
+                                <option key={value} value={value}>{label}</option>
+                            ))}
+                        </Select>
+                    )}
+                </Field>
+                <Field label="Câu hỏi">
+                    {(f) => (
+                        <Textarea {...f} value={text} rows={2} maxLength={1000} disabled={saving}
+                            onChange={(event) => setText(event.target.value)} />
+                    )}
+                </Field>
+                <Field label="Ý mong đợi (mỗi dòng một ý)">
+                    {(f) => (
+                        <Textarea {...f} value={pointsText} rows={3} disabled={saving}
+                            onChange={(event) => setPointsText(event.target.value)} />
+                    )}
+                </Field>
+                <div className="flex justify-end gap-2">
+                    {editing && (
+                        <Button variant="ghost" onClick={resetForm} disabled={saving}>
+                            Hủy sửa
+                        </Button>
+                    )}
+                    <Button type="submit" loading={saving}>
+                        {editing ? 'Lưu thay đổi' : 'Thêm câu hỏi'}
+                    </Button>
+                </div>
+            </form>
+        </Dialog>
+    );
+}
+
+function ErrorNote({ children }: { children: string }) {
+    return (
+        <p role="alert" className="mb-3 rounded-ctl bg-danger-soft px-3 py-2 text-body-sm text-danger">
+            {children}
+        </p>
     );
 }
 
@@ -235,29 +229,31 @@ interface QuestionGroupProps {
 function QuestionGroup({ label, questions, emptyText, onEdit, action }: QuestionGroupProps) {
     return (
         <section aria-label={label}>
-            <h3 className="text-[13px] text-[#1D1D1F] font-semibold mb-2" aria-hidden="true">{label}</h3>
+            <h3 className="mb-2 text-body-sm font-semibold text-ink" aria-hidden="true">{label}</h3>
             {questions.length === 0 ? (
-                <p className="text-[12px] text-[#AEAEB2]">{emptyText}</p>
+                <p className="text-caption text-ink-3">{emptyText}</p>
             ) : (
                 <ul className="space-y-2">
                     {questions.map((question) => (
-                        <li key={question.questionId} className="rounded-xl border border-[#F2F2F7] p-3">
-                            <p className="text-[13px] text-[#1D1D1F]">{question.questionText}</p>
+                        <li key={question.questionId} className="rounded-ctl border border-line p-3">
+                            <p className="break-words text-body-sm text-ink">{question.questionText}</p>
                             <div className="mt-1.5 flex flex-wrap gap-1.5">
                                 {question.expectedPoints.map((point, index) => (
-                                    <span key={`${index}-${point}`}
-                                        className="text-[11px] text-[#6E6E73] bg-[#F5F5F7] rounded-md px-2 py-0.5">{point}</span>
+                                    // An expected point is a sentence, so the badge may wrap.
+                                    <Badge key={`${index}-${point}`} className="h-auto min-h-5 whitespace-normal break-words">
+                                        {point}
+                                    </Badge>
                                 ))}
                             </div>
                             <div className="mt-2 flex gap-2">
-                                <button type="button" onClick={() => onEdit(question)}
-                                    aria-label={`Sửa câu hỏi: ${question.questionText}`}
-                                    className="text-[12px] text-[#0071E3] hover:underline">Sửa</button>
-                                <button type="button" onClick={() => action.onClick(question)}
-                                    aria-label={`${action.label}: ${question.questionText}`}
-                                    className="text-[12px] text-[#6E6E73] hover:underline">
+                                <Button variant="ghost" size="sm" onClick={() => onEdit(question)}
+                                    aria-label={`Sửa câu hỏi: ${question.questionText}`}>
+                                    Sửa
+                                </Button>
+                                <Button variant="ghost" size="sm" onClick={() => action.onClick(question)}
+                                    aria-label={`${action.label}: ${question.questionText}`}>
                                     {action.label === 'Ẩn câu hỏi' ? 'Ẩn' : 'Hiện lại'}
-                                </button>
+                                </Button>
                             </div>
                         </li>
                     ))}
