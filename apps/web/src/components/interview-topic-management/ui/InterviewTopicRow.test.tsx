@@ -4,9 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { IInterviewTopic } from '@/types/interfaces/interview.interface';
 import { InterviewTopicRow } from './InterviewTopicRow';
 
-vi.mock('./DeleteInterviewTopicButton', () => ({
-  DeleteInterviewTopicButton: () => <button type="button">Xóa chủ đề</button>,
-}));
+vi.mock('./DeleteInterviewTopicDialog', () => ({ DeleteInterviewTopicDialog: () => null }));
 
 const topic: IInterviewTopic = {
   topicId: 'topic-1',
@@ -15,14 +13,23 @@ const topic: IInterviewTopic = {
 };
 
 describe('InterviewTopicRow', () => {
-  it('has a "Câu hỏi" button that opens the questions of this topic', async () => {
+  it('has a "Câu hỏi" menu item that opens the questions of this topic', async () => {
+    const user = userEvent.setup();
     const onQuestions = vi.fn();
-    render(<InterviewTopicRow topic={topic} onEdit={vi.fn()} onQuestions={onQuestions} />);
+    render(
+      <table>
+        <tbody>
+          <InterviewTopicRow topic={topic} onEdit={vi.fn()} onQuestions={onQuestions} />
+        </tbody>
+      </table>,
+    );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Câu hỏi' }));
+    screen.getByRole('button', { name: 'Tùy chọn' }).focus();
+    await user.keyboard('{Enter}');
+    // Control: the row's other actions are still there.
+    expect(await screen.findByRole('menuitem', { name: 'Chỉnh sửa' })).toBeVisible();
+    await user.click(screen.getByRole('menuitem', { name: 'Câu hỏi' }));
 
     expect(onQuestions).toHaveBeenCalledWith(topic);
-    // Control: the row's other actions are still there.
-    expect(screen.getByRole('button', { name: 'Chỉnh sửa' })).toBeVisible();
   });
 });
