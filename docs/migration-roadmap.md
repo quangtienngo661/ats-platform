@@ -272,7 +272,7 @@ Replace direct LLM generation with retrieval-augmented generation where it adds 
 [ ] Decide source-of-truth for candidate structured data before EmbeddingService:
     Candidate.profileData (Json) vs CVParsedData.* currently both exist, no documented precedence ~half day (decision + ADR)
 [ ] Enable pgvector extension on existing PostgreSQL instance        ~2h
-    (2026-10-30: dev/test chạy image tự build `ats-postgres-pgvector:18.4-0.8.1`, migration + probe trên DB thật đã qua; compose prod chưa đổi image nên chưa tick)
+    (2026-10-30: dev/test chạy image tự build `ats-postgres-pgvector:18.4-0.8.1`, migration + probe trên DB thật đã qua; 2026-11-30: compose prod đã dùng cùng image; chưa deploy nên chưa tick)
 [ ] EmbeddingService — OpenAI text-embedding-3-small (1536 chiều), không còn Google text-embedding-004
     (2026-10-30: code + unit test xong; chưa gọi OpenAI thật nên chưa tick — probe `docs/tasks/gd3-p0-ai-provider/results/probe-openai.mjs` còn chờ chạy)
 [x] RagService — cosine similarity search, configurable top-K        ~2 days

@@ -331,7 +331,7 @@ The project ships with a fully containerized setup for deployment to any cloud p
 
 ### 1. Docker Compose Deployment
 The `docker-compose.yml` at the project root is configured to launch **5 independent containers**:
-- `postgres-db`: PostgreSQL database with persistent volume storage.
+- `postgres-db`: PostgreSQL database with persistent volume storage. Its image is built locally from [docker/postgres/Dockerfile](./docker/postgres/Dockerfile) (PostgreSQL 18.4 with the `pgvector` extension, which the database migrations require), so the first build needs network access to Alpine packages and GitHub.
 - `redis-broker`: BullMQ queue manager and session cache.
 - `ats-backend-api`: NestJS application running in production-optimized Node.js.
 - `ats-frontend-web`: Pre-built Next.js application for faster page loads.
