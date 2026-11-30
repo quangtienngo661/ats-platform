@@ -32,8 +32,9 @@ function renderCard(overrides: Partial<Candidate>) {
       <KanbanCard
         candidate={{ ...candidate, ...overrides }}
         jobId="job-1"
-        onMenu={vi.fn()}
         onDrop={vi.fn()}
+        onMoveToStage={vi.fn()}
+        onRequestScreening={vi.fn()}
       />
     </DndProvider>,
   );
@@ -70,7 +71,8 @@ describe('KanbanCard — AI co-pilot suggestion (GĐ4 C12)', () => {
     const onSuggestion = vi.fn();
     render(
       <DndProvider backend={HTML5Backend}>
-        <KanbanCard candidate={candidate} jobId="job-1" onMenu={vi.fn()} onDrop={vi.fn()}
+        <KanbanCard candidate={candidate} jobId="job-1" onDrop={vi.fn()}
+          onMoveToStage={vi.fn()} onRequestScreening={vi.fn()}
           suggestion={suggestion} onSuggestion={onSuggestion} />
       </DndProvider>,
     );
