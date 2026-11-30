@@ -1,3 +1,5 @@
+import { getUiVariant } from '@/lib/ui-variant';
+import LegacyAiUsageLogsPage from '@/legacy/app/(admin)/ai-usage-logs/page';
 import { positivePage } from '@/lib/pagination';
 import AiUsageLogsClient from '@/components/ai-usage-logs/AiUsageLogsClient';
 import { AiModelPricesPanel } from '@/components/ai-usage-logs/ui/AiModelPricesPanel';
@@ -9,6 +11,7 @@ interface AiUsageLogsPageProps {
 }
 
 export default async function AiUsageLogsPage({ searchParams }: AiUsageLogsPageProps) {
+    if ((await getUiVariant()) === 'legacy') return <LegacyAiUsageLogsPage searchParams={searchParams} />;
     const { page: pageParam } = await searchParams;
     const page = positivePage(pageParam);
     const [res, prices] = await Promise.all([

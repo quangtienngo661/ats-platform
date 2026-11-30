@@ -10,7 +10,7 @@ export default async function InterviewRoomLayout({ children }: { children: Reac
     if (!token || !decodeTokenPayload(token)) redirect('/sign-in');
 
     return (
-        <main id="main-content" className="h-screen w-screen overflow-hidden">
+        <main id="main-content" className="h-dvh w-full overflow-hidden">
             {children}
         </main>
     );
