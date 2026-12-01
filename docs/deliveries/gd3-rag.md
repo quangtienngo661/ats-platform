@@ -65,7 +65,7 @@ Sáu PR xếp chồng, **chưa merge**: M0 [#74](https://github.com/quangtienngo
 | Chọn ngưỡng τ (Task 2.3) | Cần embed thật; τ=0.8 là mặc định, chưa có số liệu |
 | Seed ngân hàng câu hỏi (Task 4.4) | Cần chọn topic, duyệt nội dung, và key thật để nạp embedding; ngân hàng rỗng nên phiên phỏng vấn chạy như cũ |
 | Bộ dữ liệu và lần đo thật (Task 5.1 bước 3, 5.2) | Cần duyệt 10 cặp CV–job; chi phí 150 lượt chấm + ~100 lượt embedding phải ước tính trước |
-| `docker-compose.yml` prod còn image Postgres cũ | Đổi sang image pgvector là quyết định riêng; DB prod hiện chưa có extension `vector` |
+| Deploy prod với image pgvector | `docker-compose.yml` đã build `ats-postgres-pgvector:18.4-0.8.1` (30/11/2026); chưa deploy, chưa kiểm trên database prod |
 | Ứng viên vẫn thấy `aiRecommendation` / `aiReasoning` | Có từ trước GĐ3, ngoài phạm vi; cần quyết định |
 | Tiêu đề CSV `Điểm tổng (gợi ý AI)` | Giờ có thể chứa điểm của người duyệt; chưa quyết đổi tên |
 | README vẫn viết theo Gemini | Chưa cập nhật |
