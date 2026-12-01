@@ -26,10 +26,10 @@ export function InterviewRoomClient({ interviewId, access, backHref }: Interview
     const [choices, setChoices] = useState<LocalUserChoices | null>(null);
 
     return (
-        <div className="flex h-screen flex-col bg-[#111111]" data-lk-theme="default">
+        <div className="flex h-dvh flex-col bg-[var(--lk-bg)]" data-lk-theme="default">
             <header className="flex items-center justify-between px-4 py-3 text-white">
-                <h1 className="text-[15px]" style={{ fontWeight: 600 }}>Phòng phỏng vấn</h1>
-                <p className="text-[12px] text-white/70">Phòng đóng lúc {formatRoomTime(access.expiresAt)}</p>
+                <h1 className="text-body font-semibold">Phòng phỏng vấn</h1>
+                <p className="text-caption text-white/70">Phòng đóng lúc {formatRoomTime(access.expiresAt)}</p>
             </header>
             {access.role === 'interviewer' && (
                 <WaitingCandidateBanner interviewId={interviewId} initial={access.waitingCandidate} />

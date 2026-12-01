@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { Hourglass } from 'lucide-react';
+import { Button, ButtonLink, Surface } from '@/components/ui';
 import type { IInterviewRoomWaiting } from '@/types/interfaces/interview-room.interface';
 import { formatRoomTime } from './room-time';
 
@@ -15,42 +15,28 @@ interface WaitingRoomProps {
 /** The candidate's side of the waiting room (R27): no token, nothing to connect to yet. */
 export function WaitingRoom({ waiting, backHref, checking, onCheckAgain }: WaitingRoomProps) {
     return (
-        <div className="flex h-screen flex-col bg-[#111111]">
-            <header className="flex items-center justify-between px-4 py-3 text-white">
-                <p className="text-[15px]" style={{ fontWeight: 600 }}>Phòng phỏng vấn</p>
-                <p className="text-[12px] text-white/70">Phòng đóng lúc {formatRoomTime(waiting.closesAt)}</p>
+        <div className="flex h-dvh flex-col bg-canvas">
+            <header className="flex items-center justify-between gap-3 px-4 py-3">
+                <p className="text-body font-semibold text-ink">Phòng phỏng vấn</p>
+                <p className="text-caption text-ink-3">Phòng đóng lúc {formatRoomTime(waiting.closesAt)}</p>
             </header>
 
             <div className="flex flex-1 items-center justify-center px-4">
-                <div className="w-full max-w-md rounded-2xl bg-white p-6 text-center">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF5FF]">
-                        <Hourglass className="h-6 w-6 text-[#0071E3]" aria-hidden="true" />
-                    </div>
-                    <h1 className="text-[17px] text-[#1D1D1F]" style={{ fontWeight: 700 }}>
-                        Đang chờ người phỏng vấn cho vào
-                    </h1>
-                    <p className="mt-2 text-[13px] text-[#6E6E73]">
+                <Surface className="flex w-full max-w-md flex-col items-center gap-3 p-6 text-center">
+                    <Hourglass aria-hidden="true" strokeWidth={1.75} className="size-8 text-accent" />
+                    <h1 className="text-title-sm text-ink">Đang chờ người phỏng vấn cho vào</h1>
+                    <p className="text-body-sm text-ink-3">
                         Trang tự chuyển sang bước kiểm tra thiết bị khi bạn được cho vào.
                     </p>
-                    <div className="mt-5 flex flex-wrap justify-center gap-2">
-                        <button
-                            type="button"
-                            onClick={onCheckAgain}
-                            disabled={checking}
-                            className="rounded-xl bg-[#0071E3] px-4 py-2.5 text-[13px] text-white hover:bg-[#0062C4] disabled:opacity-60"
-                            style={{ fontWeight: 600 }}
-                        >
+                    <div className="mt-2 flex flex-wrap justify-center gap-2">
+                        <Button onClick={onCheckAgain} disabled={checking}>
                             {checking ? 'Đang kiểm tra…' : 'Kiểm tra lại'}
-                        </button>
-                        <Link
-                            href={backHref}
-                            className="rounded-xl border border-[#E5E5EA] px-4 py-2.5 text-[13px] text-[#1D1D1F] hover:bg-[#F5F5F7]"
-                            style={{ fontWeight: 600 }}
-                        >
+                        </Button>
+                        <ButtonLink href={backHref} variant="secondary">
                             Quay lại lịch phỏng vấn
-                        </Link>
+                        </ButtonLink>
                     </div>
-                </div>
+                </Surface>
             </div>
         </div>
     );

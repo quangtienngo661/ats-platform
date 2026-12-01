@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui';
 import {
     admitCandidateAction,
     joinInterviewRoomAction,
@@ -52,26 +53,20 @@ export function WaitingCandidateBanner({ interviewId, initial }: WaitingCandidat
     };
 
     return (
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0071E3] px-4 py-2.5 text-white">
-            <div>
-                <p className="text-[13px]" style={{ fontWeight: 600 }}>
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-accent px-4 py-2.5 text-surface">
+            <div className="min-w-0">
+                <p className="break-words text-body-sm font-semibold">
                     {candidate.name} đang chờ từ {formatRoomTime(candidate.since)}
                 </p>
                 {error && (
-                    <p role="alert" className="text-[12px] text-white/90">
+                    <p role="alert" className="text-caption">
                         {error}
                     </p>
                 )}
             </div>
-            <button
-                type="button"
-                onClick={admit}
-                disabled={admitting}
-                className="rounded-lg bg-white px-3 py-1.5 text-[13px] text-[#0071E3] hover:bg-white/90 disabled:opacity-60"
-                style={{ fontWeight: 600 }}
-            >
+            <Button variant="secondary" size="sm" onClick={admit} disabled={admitting}>
                 Cho vào
-            </button>
+            </Button>
         </div>
     );
 }
