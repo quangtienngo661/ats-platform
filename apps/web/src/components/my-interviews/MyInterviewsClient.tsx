@@ -4,7 +4,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { CalendarDays, ExternalLink, MapPin, Video } from 'lucide-react';
 import { Badge, ButtonLink, EmptyState, PageToolbar, Skeleton, StatusChip, Surface } from '@/components/ui';
 import { cn } from '@/components/ui/cn';
-import { isHttpUrl } from '@/lib/meeting-link';
+import { isBuiltInRoomLink, isHttpUrl } from '@/lib/meeting-link';
+import { JoinRoomButton } from '@/components/interview-room/JoinRoomButton';
 import type { Tone } from '@/lib/status-tones';
 import type { ICandidateInterviewSchedule } from '@/types/interfaces/interview.interface';
 import { groupCandidateSchedules, scheduleEndsAt } from './group-schedules';
@@ -113,7 +114,17 @@ function InterviewRow({ schedule, now, active }: { schedule: ICandidateInterview
                         {online ? 'Trực tuyến' : 'Trực tiếp'}
                     </span>
                     {online ? (
-                        active && <MeetingLink link={schedule.onlineMeetingLink} />
+                        active && (isBuiltInRoomLink(schedule.onlineMeetingLink, schedule.interviewId) ? (
+                            <JoinRoomButton
+                                interviewId={schedule.interviewId}
+                                startAt={schedule.startAt}
+                                durationMinutes={schedule.durationMinutes}
+                                status={schedule.status}
+                                now={now}
+                            />
+                        ) : (
+                            <MeetingLink link={schedule.onlineMeetingLink} />
+                        ))
                     ) : (
                         <span className="min-w-0 break-words text-body-sm text-ink-2">
                             {schedule.location ?? LOCATION_PENDING}

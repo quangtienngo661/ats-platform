@@ -13,6 +13,7 @@ import {
 } from '@/servers/interviews/interviews.action';
 import { toast } from '@/lib/toast';
 import { localDateTimeToIso } from '@/lib/interview-time';
+import { isBuiltInRoomLink } from '@/lib/meeting-link';
 
 const initialState: InterviewScheduleActionState = { success: false, message: '' };
 
@@ -86,7 +87,12 @@ export function MutateInterviewScheduleModal({
     // Controlled: React resets uncontrolled fields after every form action, a refused one included.
     const [durationMinutes, setDurationMinutes] = useState(String(schedule?.durationMinutes ?? 60));
     const [location, setLocation] = useState(schedule?.location ?? '');
-    const [onlineMeetingLink, setOnlineMeetingLink] = useState(schedule?.onlineMeetingLink ?? '');
+    // The built-in room link is the system's own, not something the recruiter typed: show it as empty.
+    const [onlineMeetingLink, setOnlineMeetingLink] = useState(
+        schedule && isBuiltInRoomLink(schedule.onlineMeetingLink, schedule.interviewId)
+            ? ''
+            : (schedule?.onlineMeetingLink ?? ''),
+    );
 
     const onCloseRef = useRef(onClose);
     useEffect(() => {
@@ -264,7 +270,10 @@ export function MutateInterviewScheduleModal({
                         )}
                     </Field>
                 ) : (
-                    <Field label="Đường dẫn phòng họp" required>
+                    <Field
+                        label="Đường dẫn phòng họp"
+                        hint="Không bắt buộc. Để trống: dùng phòng phỏng vấn trực tuyến của hệ thống."
+                    >
                         {(f) => (
                             <Input
                                 {...f}
