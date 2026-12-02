@@ -17,6 +17,9 @@ import { ConfigProfile } from '@/types/interfaces/configProfile.interface';
 import { useKanBanStore } from '@/stores/useKanbanStore';
 import { useSocketStore } from '@/stores/useSocketStore';
 import { boardToCandidates } from './kanban-mappers';
+import { CopilotSuggestionDialog } from './CopilotSuggestionDialog';
+import { getCopilotSuggestionsAction } from '@/servers/applications/copilot.action';
+import type { ICopilotSuggestion } from '@/types/interfaces/copilot.interface';
 import { Avatar, Button, EmptyState, Sheet } from '@/components/ui';
 
 // ── Component ───────────────────────────────────────────────────────────────
@@ -50,6 +53,23 @@ export default function KanbanClient({
   const addNewApplicationToKanban = useKanBanStore(s => s.addNewApplicationToKanban);
 
   const pendingDrops = useRef<Record<string, NodeJS.Timeout>>({});
+
+  // AI co-pilot (GĐ4): refreshed whenever the board changes, so a moved card gets its next suggestion.
+  const [suggestions, setSuggestions] = useState<Record<string, ICopilotSuggestion>>({});
+  const [openSuggestionId, setOpenSuggestionId] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    getCopilotSuggestionsAction(jobId).then(next => { if (alive) setSuggestions(next); });
+    return () => { alive = false; };
+  }, [jobId, kanbanBoard]);
+  const openSuggestion = openSuggestionId ? suggestions[openSuggestionId] : undefined;
+
+  // Applying or dismissing removes the button that opened the dialog, so focus falls back to the card.
+  const closeSuggestion = () => {
+    const id = openSuggestionId;
+    setOpenSuggestionId(null);
+    if (id) setFocusRequest({ id, when: 'if-lost' });
+  };
 
   const handleDropToColumn = (id: string, stage: Stage) => {
     const prevCandidate = candidates.find(c => c.id === id);
@@ -249,7 +269,9 @@ export default function KanbanClient({
                 onMoveToStage={moveFromMenu}
                 onRequestScreening={setShowScreeningModal}
                 focusRequest={focusRequest}
-                onFocusHandled={clearFocusRequest} />
+                onFocusHandled={clearFocusRequest}
+                suggestions={suggestions}
+                onSuggestion={setOpenSuggestionId} />
             ))}
           </div>
         </div>
@@ -285,6 +307,31 @@ export default function KanbanClient({
             </ul>
           )}
         </Sheet>
+
+        {/* ── AI co-pilot suggestion ─────────────────────────────────────── */}
+        {openSuggestionId && openSuggestion && (
+          <CopilotSuggestionDialog
+            applicationId={openSuggestionId}
+            candidateName={candidates.find(c => c.id === openSuggestionId)?.name ?? 'ứng viên'}
+            jobId={jobId}
+            suggestion={openSuggestion}
+            onClose={closeSuggestion}
+            onApplied={(application) => {
+              closeSuggestion();
+              if (application) updateKanbanBoard(application);
+              toast.success('Đã áp dụng gợi ý');
+            }}
+            onDismissed={() => {
+              const dismissedId = openSuggestionId;
+              setSuggestions(prev => {
+                const next = { ...prev };
+                delete next[dismissedId];
+                return next;
+              });
+              closeSuggestion();
+            }}
+          />
+        )}
 
         {/* ── Screening Config Modal ────────────────────────────────────── */}
         {screeningModalId && (

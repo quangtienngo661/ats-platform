@@ -1,6 +1,6 @@
 'use client';
 
-import { FileText, Target, MessageSquare, Briefcase, Layers } from 'lucide-react';
+import { FileText, Target, MessageSquare, Briefcase, Layers, Sparkles } from 'lucide-react';
 import { Badge, TBody, TD, TH, THead, TR, Table } from '@/components/ui';
 import { IAiUsageLogDto } from '@/types/interfaces/ai-usage-log.interface';
 import { AiUsageLogsPagination } from './AiUsageLogsPagination';
@@ -18,6 +18,7 @@ const ACTION_CONFIG: Record<IAiUsageLogDto['actionType'], { label: string; icon:
     mock_interview: { label: 'Mock Interview', icon: MessageSquare },
     job_parsing: { label: 'Job Parsing', icon: Briefcase },
     embedding: { label: 'Embedding', icon: Layers },
+    copilot: { label: 'AI co-pilot', icon: Sparkles },
 };
 
 // ── Format helpers ───────────────────────────────────────────────────────────

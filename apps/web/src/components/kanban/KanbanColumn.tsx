@@ -6,6 +6,7 @@ import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
 import KanbanCard, { type MenuFocusRequest } from './KanbanCard';
 import { Candidate, Stage, StageConfig } from '@/types/interfaces/kanban.interface';
+import type { ICopilotSuggestion } from '@/types/interfaces/copilot.interface';
 import { DRAG_TYPE } from '../../types/constants/kanban.constants';
 import { statusTone, type Tone } from '@/lib/status-tones';
 import { duration, ease, exitDuration } from '@/lib/motion';
@@ -30,6 +31,9 @@ interface KanbanColumnProps {
   /** The card that should take focus on its "Tùy chọn" button, if it is in this column. */
   focusRequest: { id: string; when: MenuFocusRequest } | null;
   onFocusHandled: () => void;
+  /** AI co-pilot suggestions by application id (GĐ4). */
+  suggestions?: Record<string, ICopilotSuggestion>;
+  onSuggestion?: (id: string) => void;
 }
 
 export default function KanbanColumn({
@@ -42,6 +46,8 @@ export default function KanbanColumn({
   onRequestScreening,
   focusRequest,
   onFocusHandled,
+  suggestions = {},
+  onSuggestion,
 }: KanbanColumnProps) {
   const [{ isOver, canDrop }, drop] = useDrop({
     accept: DRAG_TYPE,
@@ -90,6 +96,8 @@ export default function KanbanColumn({
                 onRequestScreening={onRequestScreening}
                 focusMenuTrigger={focusRequest?.id === c.id ? focusRequest.when : undefined}
                 onMenuTriggerFocused={onFocusHandled}
+                suggestion={suggestions[c.id]}
+                onSuggestion={onSuggestion}
               />
             </m.div>
           ))}

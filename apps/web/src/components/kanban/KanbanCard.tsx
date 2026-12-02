@@ -3,10 +3,11 @@
 import { useEffect, useId, useRef } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import { getEmptyImage } from 'react-dnd-html5-backend';
-import { ArrowRightLeft, ChevronRight, Clock, Cpu, ExternalLink, MapPin, Star } from 'lucide-react';
+import { ArrowRightLeft, ChevronRight, Clock, Cpu, ExternalLink, MapPin, Sparkles, Star } from 'lucide-react';
 import Link from 'next/link';
 import { ScreeningStatus } from '@ats-platform/types';
 import { Candidate, Stage } from '@/types/interfaces/kanban.interface';
+import type { ICopilotSuggestion } from '@/types/interfaces/copilot.interface';
 import { DRAG_TYPE, stages } from '../../types/constants/kanban.constants';
 import { WORK_TYPE_LABELS, type WorkType } from '@/lib/work-types';
 import { statusTone, type Tone } from '@/lib/status-tones';
@@ -41,6 +42,9 @@ interface KanbanCardProps {
   focusMenuTrigger?: MenuFocusRequest;
   /** Called once a focus request has been handled, so the board can drop it. */
   onMenuTriggerFocused?: () => void;
+  /** The AI co-pilot's next step for this application (GĐ4), if it has one. */
+  suggestion?: ICopilotSuggestion;
+  onSuggestion?: (id: string) => void;
 }
 
 type ScreeningLabel = { text: string; tone: Tone };
@@ -68,6 +72,8 @@ export default function KanbanCard({
   onRequestScreening,
   focusMenuTrigger,
   onMenuTriggerFocused,
+  suggestion,
+  onSuggestion,
 }: KanbanCardProps) {
   const [{ isDragging }, drag, preview] = useDrag({
     type: DRAG_TYPE,
@@ -180,6 +186,18 @@ export default function KanbanCard({
             </DropdownMenuSub>
           </RowActionsMenu>
         </div>
+
+        {/* AI co-pilot: nothing happens until the recruiter opens and decides (ADR 0002) */}
+        {suggestion && onSuggestion && (
+          <button
+            type="button"
+            onClick={() => onSuggestion(candidate.id)}
+            className="mt-2.5 flex w-full items-center gap-1.5 rounded-ctl bg-accent-soft px-2 py-1.5 text-left text-caption font-medium text-accent-text hover:underline"
+          >
+            <Sparkles aria-hidden="true" strokeWidth={1.75} className="size-3.5 shrink-0" />
+            <span className="truncate">Gợi ý: {suggestion.title}</span>
+          </button>
+        )}
 
         {labels.length > 0 && (
           <div className="mt-2.5 flex flex-wrap gap-1">
