@@ -1,11 +1,10 @@
-import { effectiveScreeningScores } from '@ats-platform/types';
 import Link from 'next/link';
-import { Star } from 'lucide-react';
 import { Avatar, StatusChip, Surface } from '@/components/ui';
-import { IApplicationDto } from '@/types/interfaces/application.interface';
+import type { IRecruitmentAnalytics } from '@/types/interfaces/analytics.interface';
 
 interface RecentCandidatesProps {
-    applications: IApplicationDto[];
+    /** The newest applications in the caller's scope, read with a database query (A-04). */
+    applications: IRecruitmentAnalytics['recent'];
 }
 
 function getDaysAgo(appliedAt?: string): number {
@@ -28,10 +27,9 @@ export default function RecentCandidates({ applications }: RecentCandidatesProps
             ) : (
                 <ul className="divide-y divide-line">
                     {applications.map((app) => {
-                        const fullName = app.candidate?.user?.fullName ?? 'Ứng viên';
+                        const fullName = app.candidateName || 'Ứng viên';
                         const status = app.status?.toLowerCase() ?? 'applied';
                         const days = getDaysAgo(app.appliedAt);
-                        const aiScore = effectiveScreeningScores(app.screening ?? {}).overall;
 
                         return (
                             <li key={app.applicationId}>
@@ -44,14 +42,8 @@ export default function RecentCandidates({ applications }: RecentCandidatesProps
                                         <p className="truncate text-body-sm font-medium text-ink" title={fullName}>
                                             {fullName}
                                         </p>
-                                        <p className="truncate text-caption text-ink-3" title={app.jobPosting?.title}>{app.jobPosting?.title ?? 'N/A'}</p>
+                                        <p className="truncate text-caption text-ink-3" title={app.jobTitle}>{app.jobTitle}</p>
                                     </div>
-                                    {aiScore != null && Number(aiScore) > 0 && (
-                                        <span className="hidden items-center gap-1 text-caption tabular-nums text-ink-2 md:flex">
-                                            <Star size={12} aria-hidden="true" className="text-ink-3" />
-                                            {Number(aiScore).toFixed(1)}
-                                        </span>
-                                    )}
                                     <span className="hidden w-20 text-right text-caption tabular-nums text-ink-3 sm:block">
                                         {days === 0 ? 'Hôm nay' : `${days} ngày trước`}
                                     </span>

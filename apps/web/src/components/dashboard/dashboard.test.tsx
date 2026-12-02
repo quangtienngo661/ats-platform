@@ -1,10 +1,8 @@
 import { cloneElement, type ReactElement } from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { IApplicationDto } from '@/types/interfaces/application.interface';
 import ApplicationsTrendChart from './ApplicationsTrendChart';
 import DashboardKpiCards from './DashboardKpiCards';
-import RecruitmentPipeline from './RecruitmentPipeline';
 import OpenJobsList from './OpenJobsList';
 import RecentCandidates from './RecentCandidates';
 
@@ -29,44 +27,17 @@ afterEach(() => {
 
 describe('DashboardKpiCards', () => {
   it('shows each label with its exact value', () => {
-    render(<DashboardKpiCards totalApplications={1526} openJobs={7} hiredThisMonth={3} />);
-    expect(screen.getByText('Tổng ứng viên').parentElement).toHaveTextContent('1.526');
-    expect(screen.getByText('Vị trí mở').parentElement).toHaveTextContent('7');
-    expect(screen.getByText('Đã tuyển tháng này').parentElement).toHaveTextContent('3');
-  });
-});
-
-describe('RecruitmentPipeline', () => {
-  const data = [
-    { stage: 'Ứng tuyển', count: 12, color: '#000' },
-    { stage: 'Sàng lọc', count: 8, color: '#000' },
-    { stage: 'Phỏng vấn', count: 5, color: '#000' },
-    { stage: 'Offer', count: 2, color: '#000' },
-    { stage: 'Đã tuyển', count: 1, color: '#000' },
-  ];
-
-  it('lists every stage with its exact count', () => {
-    render(<RecruitmentPipeline data={data} maxCount={12} />);
-    const items = within(screen.getByRole('list', { name: 'Ứng viên theo giai đoạn' })).getAllByRole('listitem');
-    expect(items.map((li) => li.textContent)).toEqual([
-      expect.stringMatching(/^Ứng tuyển.*12$/),
-      expect.stringMatching(/^Sàng lọc.*8$/),
-      expect.stringMatching(/^Phỏng vấn.*5$/),
-      expect.stringMatching(/^Offer.*2$/),
-      expect.stringMatching(/^Đã tuyển.*1$/),
-    ]);
+    render(<DashboardKpiCards totals={{ applications: 1526, openJobs: 7, hired: 3, averageDaysToHire: 12.5 }} />);
+    expect(screen.getByText('Đơn ứng tuyển trong kỳ').parentElement).toHaveTextContent('1.526');
+    expect(screen.getByText('Tin đang tuyển').parentElement).toHaveTextContent('7');
+    expect(screen.getByText('Đã tuyển trong kỳ').parentElement).toHaveTextContent('3');
+    // A mean keeps its decimal, written the Vietnamese way.
+    expect(screen.getByText('Số ngày tuyển trung bình').parentElement).toHaveTextContent('12,5');
   });
 
-  it('scales each bar to count over max', () => {
-    render(<RecruitmentPipeline data={data} maxCount={12} />);
-    const bars = screen.getAllByTestId('pipeline-bar');
-    expect(bars[0]).toHaveStyle({ transform: 'scaleX(1)' });
-    expect(bars[1].style.transform).toBe(`scaleX(${8 / 12})`);
-  });
-
-  it('shows an empty state when no stage has candidates', () => {
-    render(<RecruitmentPipeline data={data.map((d) => ({ ...d, count: 0 }))} maxCount={1} />);
-    expect(screen.getByText('Chưa có dữ liệu')).toBeInTheDocument();
+  it('shows a dash when nobody was hired in the period', () => {
+    render(<DashboardKpiCards totals={{ applications: 0, openJobs: 0, hired: 0, averageDaysToHire: null }} />);
+    expect(screen.getByText('Số ngày tuyển trung bình').parentElement).toHaveTextContent('—');
   });
 });
 
@@ -81,16 +52,18 @@ describe('lists', () => {
     expect(screen.getByText('Chưa có ứng viên mới')).toBeInTheDocument();
   });
 
+  const recent = (overrides: Partial<{ jobTitle: string; status: string }> = {}) => ({
+    applicationId: 'a1',
+    jobId: 'j1',
+    jobTitle: 'Backend Engineer',
+    candidateName: 'Nguyễn Văn An',
+    status: 'interview',
+    appliedAt: '2026-11-01T00:00:00.000Z',
+    ...overrides,
+  });
+
   it('links a recent candidate row to its application with a status chip', () => {
-    const app = {
-      applicationId: 'a1',
-      jobId: 'j1',
-      status: 'interview',
-      appliedAt: '2026-11-01T00:00:00.000Z',
-      candidate: { user: { fullName: 'Nguyễn Văn An' } },
-      jobPosting: { title: 'Backend Engineer' },
-    } as unknown as IApplicationDto;
-    render(<RecentCandidates applications={[app]} />);
+    render(<RecentCandidates applications={[recent()]} />);
     const link = screen.getByRole('link', { name: /Nguyễn Văn An/ });
     expect(link).toHaveAttribute('href', '/jobs/j1/candidates/a1');
     expect(link).toHaveTextContent('Phỏng vấn');
@@ -99,15 +72,7 @@ describe('lists', () => {
   // Task 33: a 120-character job title was cut with an ellipsis and no way to read the rest.
   it('gives a truncated recent candidate job title its full text as a title', () => {
     const title = 'Chuyên viên phân tích dữ liệu cao cấp phụ trách hệ thống báo cáo tài chính và quản trị rủi ro khu vực Đông Nam Á';
-    const app = {
-      applicationId: 'a1',
-      jobId: 'j1',
-      status: 'applied',
-      appliedAt: '2026-11-01T00:00:00.000Z',
-      candidate: { user: { fullName: 'Nguyễn Văn An' } },
-      jobPosting: { title },
-    } as unknown as IApplicationDto;
-    render(<RecentCandidates applications={[app]} />);
+    render(<RecentCandidates applications={[recent({ jobTitle: title, status: 'applied' })]} />);
     expect(screen.getByText(title)).toHaveAttribute('title', title);
   });
 });
@@ -115,7 +80,7 @@ describe('lists', () => {
 describe('ApplicationsTrendChart', () => {
   it('colours the gradient through style, not an SVG attribute holding var()', () => {
     const { container } = render(
-      <ApplicationsTrendChart data={[{ month: 'T10', value: 2 }, { month: 'T11', value: 5 }]} />,
+      <ApplicationsTrendChart subtitle="30 ngày gần nhất" data={[{ month: 'T10', value: 2 }, { month: 'T11', value: 5 }]} />,
     );
     const stops = container.querySelector('linearGradient')?.querySelectorAll('stop') ?? [];
     expect(stops).toHaveLength(2);
@@ -127,7 +92,7 @@ describe('ApplicationsTrendChart', () => {
 
   it('colours the line and the fill area per curve, not through a shared style', () => {
     const { container } = render(
-      <ApplicationsTrendChart data={[{ month: 'T10', value: 2 }, { month: 'T11', value: 5 }]} />,
+      <ApplicationsTrendChart subtitle="30 ngày gần nhất" data={[{ month: 'T10', value: 2 }, { month: 'T11', value: 5 }]} />,
     );
     const line = container.querySelector('.recharts-area-curve');
     const area = container.querySelector('.recharts-area-area');
@@ -141,8 +106,8 @@ describe('ApplicationsTrendChart', () => {
     const data = [{ month: 'T10', value: 2 }, { month: 'T11', value: 5 }];
     const { container } = render(
       <>
-        <ApplicationsTrendChart data={data} />
-        <ApplicationsTrendChart data={data} />
+        <ApplicationsTrendChart subtitle="30 ngày gần nhất" data={data} />
+        <ApplicationsTrendChart subtitle="30 ngày gần nhất" data={data} />
       </>,
     );
     const gradients = [...container.querySelectorAll('linearGradient')];

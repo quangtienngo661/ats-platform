@@ -6,6 +6,8 @@ import { Surface } from '@/components/ui';
 
 interface ApplicationsTrendChartProps {
     data: { month: string; value: number }[];
+    /** What the points cover, e.g. the selected period. */
+    subtitle: string;
 }
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
@@ -40,7 +42,7 @@ function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: 
     );
 }
 
-export default function ApplicationsTrendChart({ data }: ApplicationsTrendChartProps) {
+export default function ApplicationsTrendChart({ data, subtitle }: ApplicationsTrendChartProps) {
     const reduced = usePrefersReducedMotion();
     // One gradient per chart, so two charts on a page never share it. useId can hold characters such as ":" that
     // url(#…) would need escaped; keep only the safe ones.
@@ -48,7 +50,7 @@ export default function ApplicationsTrendChart({ data }: ApplicationsTrendChartP
     return (
         <Surface className="h-full p-5">
             <h2 className="text-title-sm text-ink">Ứng tuyển theo thời gian</h2>
-            <p className="mt-0.5 text-caption text-ink-3">6 tháng gần nhất</p>
+            <p className="mt-0.5 text-caption text-ink-3">{subtitle}</p>
             {data.length > 0 ? (
                 <div className="mt-4">
                     <ResponsiveContainer width="100%" height={220}>
