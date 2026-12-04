@@ -56,7 +56,7 @@ describe('OpenAiClient', () => {
     });
   });
 
-  it('sends model per tier, instructions = systemPrompt, input = content, text.format json_object, reasoning effort = req.reasoning, signal', async () => {
+  it('sends model per tier, instructions = systemPrompt, input = content plus the JSON hint, text.format json_object, reasoning effort = req.reasoning, signal', async () => {
     const client = new OpenAiClient(buildConfig());
     const signal = new AbortController().signal;
 
@@ -72,7 +72,7 @@ describe('OpenAiClient', () => {
       {
         model: 'gpt-6.1-sol',
         instructions: 'SYSTEM PROMPT',
-        input: 'USER CONTENT',
+        input: 'USER CONTENT\n\nRespond with a JSON object.',
         text: { format: { type: 'json_object' } },
         reasoning: { effort: 'high' },
       },
@@ -83,7 +83,7 @@ describe('OpenAiClient', () => {
       {
         model: 'gpt-6-luna',
         instructions: 'SYSTEM PROMPT',
-        input: 'USER CONTENT',
+        input: 'USER CONTENT\n\nRespond with a JSON object.',
         text: { format: { type: 'json_object' } },
         reasoning: { effort: 'medium' },
       },
@@ -91,6 +91,42 @@ describe('OpenAiClient', () => {
     );
     expect(pro.model).toBe('gpt-6.1-sol');
     expect(flash.model).toBe('gpt-6-luna');
+  });
+
+  // OpenAI rejects text.format json_object with a 400 unless the INPUT (not the instructions)
+  // contains the word "json"; every prompt keeps that word in the system prompt only.
+  it('appends the JSON hint to input when the content does not mention json', async () => {
+    const client = new OpenAiClient(buildConfig());
+
+    await client.generateJson(buildRequest({ content: 'CV text', systemPrompt: 'Return JSON.' }));
+
+    expect(mockCreate.mock.calls[0][0].input).toBe(
+      'CV text\n\nRespond with a JSON object.',
+    );
+  });
+
+  it('leaves input unchanged when the content already mentions json, in any case', async () => {
+    const client = new OpenAiClient(buildConfig());
+
+    for (const content of ['Answer as json', 'Answer as JSON', '{"cv":"Json"}']) {
+      await client.generateJson(buildRequest({ content }));
+    }
+
+    expect(mockCreate.mock.calls.map((c) => c[0].input)).toEqual([
+      'Answer as json',
+      'Answer as JSON',
+      '{"cv":"Json"}',
+    ]);
+  });
+
+  it('appends the hint to empty content', async () => {
+    const client = new OpenAiClient(buildConfig());
+
+    await client.generateJson(buildRequest({ content: '' }));
+
+    expect(mockCreate.mock.calls[0][0].input).toBe(
+      '\n\nRespond with a JSON object.',
+    );
   });
 
   it('model env overrides', async () => {
