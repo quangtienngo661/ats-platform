@@ -50,6 +50,6 @@ export async function explainCopilotSuggestionAction(
         const response = await http.post(`/applications/${applicationId}/copilot/explain`);
         return { ok: true, data: response.data as unknown as { explanation: string } };
     } catch (error) {
-        return { ok: false, message: actionErrorMessage(error, 'Chưa tạo được giải thích, hãy dùng các lý do bên dưới.') };
+        return { ok: false, message: actionErrorMessage(error, 'Chưa tạo được giải thích. Dùng các lý do ở trên.') };
     }
 }

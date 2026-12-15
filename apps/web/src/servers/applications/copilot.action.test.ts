@@ -61,10 +61,19 @@ describe('co-pilot actions', () => {
     });
     expect(mocks.post).toHaveBeenLastCalledWith('/applications/app-1/copilot/explain');
 
-    mocks.post.mockRejectedValueOnce(refused(503, 'Chưa tạo được giải thích, hãy dùng các lý do bên dưới.'));
+    mocks.post.mockRejectedValueOnce(refused(503, 'Chưa tạo được giải thích. Dùng các lý do ở trên.'));
     await expect(explainCopilotSuggestionAction('app-1')).resolves.toEqual({
       ok: false,
-      message: 'Chưa tạo được giải thích, hãy dùng các lý do bên dưới.',
+      message: 'Chưa tạo được giải thích. Dùng các lý do ở trên.',
+    });
+  });
+
+  it('points at the reasons above the message when the API sends none', async () => {
+    // In the dialog the reasons are listed above this message.
+    mocks.post.mockRejectedValueOnce(new Error('socket hang up'));
+    await expect(explainCopilotSuggestionAction('app-1')).resolves.toEqual({
+      ok: false,
+      message: 'Chưa tạo được giải thích. Dùng các lý do ở trên.',
     });
   });
 });

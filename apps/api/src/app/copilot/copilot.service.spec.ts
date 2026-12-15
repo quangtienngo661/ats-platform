@@ -202,7 +202,7 @@ describe('CopilotService', () => {
 
       const call = service.explain(recruiter, 'app-1', NOW);
       await expect(call).rejects.toBeInstanceOf(ServiceUnavailableException);
-      await expect(call).rejects.toThrow('Chưa tạo được giải thích, hãy dùng các lý do bên dưới.');
+      await expect(call).rejects.toThrow('Chưa tạo được giải thích. Dùng các lý do ở trên.');
     });
 
     it('has nothing to explain for an application without a suggestion', async () => {
