@@ -97,8 +97,9 @@ export function averageDaysToHire(apps: MetricsApplication[]): number | null {
 
 /** Applications per calendar day (Vietnam time), every day of the range present, zeros included. */
 export function dailyTrend(apps: Pick<MetricsApplication, 'appliedAt'>[], from: Date, to: Date) {
-  const key = (date: Date) =>
-    new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(date);
+  // One formatter for the whole range: building one is slow, formatting with it is not.
+  const formatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
+  const key = (date: Date) => formatter.format(date);
   const counts = new Map<string, number>();
   for (let t = from.getTime(); t <= to.getTime(); t += DAY) counts.set(key(new Date(t)), 0);
   counts.set(key(to), counts.get(key(to)) ?? 0);
