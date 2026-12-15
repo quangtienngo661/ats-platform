@@ -23,3 +23,8 @@ generated
 coverage
 **/test-results
 **/playwright-report
+# The patterns above match the root only; these reach nested copies, such as a git worktree under .claude.
+**/node_modules
+**/.next
+.claude
+docs

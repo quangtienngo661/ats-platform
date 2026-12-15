@@ -10,7 +10,7 @@ const connectionString =
   'postgresql://ats_test:ats-local-test@localhost:55432/ats_test';
 
 export async function waitForAuthWindow() {
-  const redis = new Redis({ host: 'localhost', port: 56379, maxRetriesPerRequest: 1 });
+  const redis = new Redis({ host: 'localhost', port: Number(process.env.TEST_REDIS_PORT ?? 56379), maxRetriesPerRequest: 1 });
   try {
     let cursor = '0';
     const keys = [];
