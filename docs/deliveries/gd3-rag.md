@@ -73,3 +73,21 @@ Sáu PR xếp chồng, **chưa merge**: M0 [#74](https://github.com/quangtienngo
 ## Cần làm khi merge
 
 - Thư mục untracked `docs/tasks/gd3-rag/` và `docs/deliveries/gd3-rag.md` ở checkout chính là bản cũ trùng với bản trong M0; xoá chúng trước khi merge M0 vào `dev`, nếu không Git từ chối ghi đè.
+
+# GĐ3 — nghiệm thu bằng AI thật (12–13/12/2026)
+
+Chạy trên DB dev (`docker-compose-dev.yml`), `AI_PROVIDER=openai`, chấm CV bằng `gpt-6.1-sol`, embedding bằng `text-embedding-3-small`. Các mục dưới đây đóng 4 dòng đầu của bảng "Chưa làm / chưa kiểm" ở trên.
+
+| Mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Probe OpenAI | `json_object` từng lỗi 400 vì input thiếu chữ "json"; đã sửa (commit 1751ff8 test đỏ, 5ec6ef2 sửa). Embedding mặc định 1536 chiều | `docs/tasks/gd3-rag/results/task-2.3-threshold-probe.txt` |
+| Chọn τ (Task 2.3) | Không có τ nào tách được cặp cùng nghĩa và khác nghĩa: Java~JavaScript 0,662 nhưng Node~Node.js 0,517. Chủ dự án chọn: **so khớp alias** (tên + `skills.synonyms`, chuẩn hoá) trước, rồi vector với **τ = 0,85** | probe ở trên; `skill-matcher.ts` + spec (168 test xanh) |
+| Seed ngân hàng câu hỏi (Task 4.4) | **225 câu**: 5 topic × 3 độ khó × 15, 2–4 ý mong đợi mỗi câu. Chạy lại không trùng. 0 câu thiếu embedding | `libs/backend/database/prisma/seed_interview_questions.sql`, nguồn `docs/tasks/gd3-rag/question-bank/` |
+| Đo độ nhất quán (Task 5.1, 5.2) | Chạy **4 cặp × 3 chế độ × 5 lần = 60 lượt** thay vì 150, vì giới hạn credit (chủ dự án chọn). Độ lệch chuẩn TB của điểm tổng: none 1,30 · skills 1,27 · skills_anchors 1,47. **RAG không giảm dao động**; tác dụng thấy được là dời mức điểm. Chi phí ~0,77 USD | `docs/tasks/gd3-rag/results/consistency/summary.md`, `runs.json` |
+
+Dữ liệu đo là dữ liệu giả, do `results/consistency/seed-dataset.mjs` tạo: 2 job, 16 ứng viên, 6 anchors. **Điểm người duyệt của anchors được đặt tay trong seed**, không phải do recruiter thật duyệt.
+
+Chưa làm:
+- Đo trên mẫu đủ 10 cặp, với anchors thật.
+- Màn hình hoặc API sửa `synonyms`.
+- Các dòng còn lại của bảng trên (deploy prod, `aiRecommendation` phía ứng viên, tiêu đề CSV, README).

@@ -1,0 +1,42 @@
+[
+  {
+    "pairId": "p2",
+    "fit": "khá",
+    "job": "be",
+    "applicationId": "440c6782-f8c1-4e07-857a-de3b186221c0",
+    "cvId": "48af68a1-b305-4861-8d4d-f849ee66e473",
+    "screeningId": "f0d042b9-e591-4117-8de5-1b0f6d550fd3",
+    "cvParsedDataId": "da13cda3-74b2-422e-80e9-591a9c8a9824",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p4",
+    "fit": "yếu",
+    "job": "be",
+    "applicationId": "8a6d6e42-077d-4b88-869e-daad42da1bd3",
+    "cvId": "1f78d5c0-29f8-4cf5-8620-f4c301441b5a",
+    "screeningId": "a56b906e-5538-4fac-8619-2ada1e3e0d76",
+    "cvParsedDataId": "5c0648b4-b33b-4d75-8070-50669683f53c",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p7",
+    "fit": "khá",
+    "job": "fe",
+    "applicationId": "fe32a04c-28ea-453c-8c0c-33ee89dd236c",
+    "cvId": "5c9801fd-491e-4cec-8670-52d77328f23b",
+    "screeningId": "14da4344-8444-410a-87f3-d334c307b431",
+    "cvParsedDataId": "0095b5f1-1958-48d1-8379-2d724c05cdb3",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p9",
+    "fit": "yếu",
+    "job": "fe",
+    "applicationId": "655d2919-c1e1-4131-8ba2-c0f447ba353d",
+    "cvId": "2e958d25-d8aa-4a24-861e-e7c461cf2b03",
+    "screeningId": "e3e09316-c56e-4d81-8b03-061d091328f7",
+    "cvParsedDataId": "8196c09d-31c9-4ae8-86d9-4552d96893c6",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  }
+]

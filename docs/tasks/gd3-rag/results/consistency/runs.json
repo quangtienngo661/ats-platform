@@ -1,0 +1,602 @@
+[
+  {
+    "pairId": "p2",
+    "mode": "none",
+    "run": 1,
+    "actualMode": "none",
+    "skills": 50,
+    "experience": 74,
+    "education": 84,
+    "overall": 64
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills",
+    "run": 1,
+    "actualMode": "skills",
+    "skills": 46,
+    "experience": 73,
+    "education": 82,
+    "overall": 61.3
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills_anchors",
+    "run": 1,
+    "actualMode": "skills_anchors",
+    "skills": 55,
+    "experience": 70,
+    "education": 82,
+    "overall": 64.9
+  },
+  {
+    "pairId": "p4",
+    "mode": "none",
+    "run": 1,
+    "actualMode": "none",
+    "skills": 5,
+    "experience": 15,
+    "education": 85,
+    "overall": 24
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills",
+    "run": 1,
+    "actualMode": "skills",
+    "skills": 0,
+    "experience": 15,
+    "education": 82,
+    "overall": 20.9
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills_anchors",
+    "run": 1,
+    "actualMode": "skills_anchors",
+    "skills": 10,
+    "experience": 15,
+    "education": 80,
+    "overall": 25.5
+  },
+  {
+    "pairId": "p7",
+    "mode": "none",
+    "run": 1,
+    "actualMode": "none",
+    "skills": 73,
+    "experience": 77,
+    "education": 82,
+    "overall": 76
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills",
+    "run": 1,
+    "actualMode": "skills",
+    "skills": 74,
+    "experience": 77,
+    "education": 82,
+    "overall": 76.5
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills_anchors",
+    "run": 1,
+    "actualMode": "skills_anchors",
+    "skills": 73,
+    "experience": 70,
+    "education": 80,
+    "overall": 73.5
+  },
+  {
+    "pairId": "p9",
+    "mode": "none",
+    "run": 1,
+    "actualMode": "none",
+    "skills": 25,
+    "experience": 52,
+    "education": 80,
+    "overall": 44.1
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills",
+    "run": 1,
+    "actualMode": "skills",
+    "skills": 25,
+    "experience": 52,
+    "education": 82,
+    "overall": 44.5
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills_anchors",
+    "run": 1,
+    "actualMode": "skills_anchors",
+    "skills": 30,
+    "experience": 50,
+    "education": 80,
+    "overall": 46
+  },
+  {
+    "pairId": "p2",
+    "mode": "none",
+    "run": 2,
+    "actualMode": "none",
+    "skills": 46,
+    "experience": 72,
+    "education": 82,
+    "overall": 61
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills",
+    "run": 2,
+    "actualMode": "skills",
+    "skills": 46,
+    "experience": 72,
+    "education": 82,
+    "overall": 61
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills_anchors",
+    "run": 2,
+    "actualMode": "skills_anchors",
+    "skills": 56,
+    "experience": 74,
+    "education": 82,
+    "overall": 66.6
+  },
+  {
+    "pairId": "p4",
+    "mode": "none",
+    "run": 2,
+    "actualMode": "none",
+    "skills": 15,
+    "experience": 12,
+    "education": 80,
+    "overall": 27.1
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills",
+    "run": 2,
+    "actualMode": "skills",
+    "skills": 8,
+    "experience": 12,
+    "education": 85,
+    "overall": 24.6
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills_anchors",
+    "run": 2,
+    "actualMode": "skills_anchors",
+    "skills": 10,
+    "experience": 15,
+    "education": 80,
+    "overall": 25.5
+  },
+  {
+    "pairId": "p7",
+    "mode": "none",
+    "run": 2,
+    "actualMode": "none",
+    "skills": 74,
+    "experience": 78,
+    "education": 80,
+    "overall": 76.4
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills",
+    "run": 2,
+    "actualMode": "skills",
+    "skills": 76,
+    "experience": 78,
+    "education": 82,
+    "overall": 77.8
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills_anchors",
+    "run": 2,
+    "actualMode": "skills_anchors",
+    "skills": 74,
+    "experience": 72,
+    "education": 78,
+    "overall": 74.2
+  },
+  {
+    "pairId": "p9",
+    "mode": "none",
+    "run": 2,
+    "actualMode": "none",
+    "skills": 28,
+    "experience": 42,
+    "education": 82,
+    "overall": 43
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills",
+    "run": 2,
+    "actualMode": "skills",
+    "skills": 28,
+    "experience": 52,
+    "education": 82,
+    "overall": 46
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills_anchors",
+    "run": 2,
+    "actualMode": "skills_anchors",
+    "skills": 32,
+    "experience": 50,
+    "education": 78,
+    "overall": 46.6
+  },
+  {
+    "pairId": "p2",
+    "mode": "none",
+    "run": 3,
+    "actualMode": "none",
+    "skills": 48,
+    "experience": 74,
+    "education": 85,
+    "overall": 63.2
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills",
+    "run": 3,
+    "actualMode": "skills",
+    "skills": 45,
+    "experience": 72,
+    "education": 85,
+    "overall": 61.1
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills_anchors",
+    "run": 3,
+    "actualMode": "skills_anchors",
+    "skills": 58,
+    "experience": 74,
+    "education": 82,
+    "overall": 67.6
+  },
+  {
+    "pairId": "p4",
+    "mode": "none",
+    "run": 3,
+    "actualMode": "none",
+    "skills": 15,
+    "experience": 10,
+    "education": 82,
+    "overall": 26.9
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills",
+    "run": 3,
+    "actualMode": "skills",
+    "skills": 0,
+    "experience": 10,
+    "education": 88,
+    "overall": 20.6
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills_anchors",
+    "run": 3,
+    "actualMode": "skills_anchors",
+    "skills": 20,
+    "experience": 18,
+    "education": 80,
+    "overall": 31.4
+  },
+  {
+    "pairId": "p7",
+    "mode": "none",
+    "run": 3,
+    "actualMode": "none",
+    "skills": 74,
+    "experience": 79,
+    "education": 82,
+    "overall": 77.1
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills",
+    "run": 3,
+    "actualMode": "skills",
+    "skills": 74,
+    "experience": 80,
+    "education": 82,
+    "overall": 77.4
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills_anchors",
+    "run": 3,
+    "actualMode": "skills_anchors",
+    "skills": 73,
+    "experience": 68,
+    "education": 75,
+    "overall": 71.9
+  },
+  {
+    "pairId": "p9",
+    "mode": "none",
+    "run": 3,
+    "actualMode": "none",
+    "skills": 23,
+    "experience": 50,
+    "education": 82,
+    "overall": 42.9
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills",
+    "run": 3,
+    "actualMode": "skills",
+    "skills": 25,
+    "experience": 40,
+    "education": 82,
+    "overall": 40.9
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills_anchors",
+    "run": 3,
+    "actualMode": "skills_anchors",
+    "skills": 30,
+    "experience": 50,
+    "education": 75,
+    "overall": 45
+  },
+  {
+    "pairId": "p2",
+    "mode": "none",
+    "run": 4,
+    "actualMode": "none",
+    "skills": 46,
+    "experience": 72,
+    "education": 86,
+    "overall": 61.8
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills",
+    "run": 4,
+    "actualMode": "skills",
+    "skills": 43,
+    "experience": 74,
+    "education": 80,
+    "overall": 59.7
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills_anchors",
+    "run": 4,
+    "actualMode": "skills_anchors",
+    "skills": 52,
+    "experience": 72,
+    "education": 82,
+    "overall": 64
+  },
+  {
+    "pairId": "p4",
+    "mode": "none",
+    "run": 4,
+    "actualMode": "none",
+    "skills": 5,
+    "experience": 15,
+    "education": 85,
+    "overall": 24
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills",
+    "run": 4,
+    "actualMode": "skills",
+    "skills": 5,
+    "experience": 10,
+    "education": 85,
+    "overall": 22.5
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills_anchors",
+    "run": 4,
+    "actualMode": "skills_anchors",
+    "skills": 10,
+    "experience": 10,
+    "education": 80,
+    "overall": 24
+  },
+  {
+    "pairId": "p7",
+    "mode": "none",
+    "run": 4,
+    "actualMode": "none",
+    "skills": 74,
+    "experience": 77,
+    "education": 84,
+    "overall": 76.9
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills",
+    "run": 4,
+    "actualMode": "skills",
+    "skills": 75,
+    "experience": 78,
+    "education": 80,
+    "overall": 76.9
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills_anchors",
+    "run": 4,
+    "actualMode": "skills_anchors",
+    "skills": 72,
+    "experience": 70,
+    "education": 80,
+    "overall": 73
+  },
+  {
+    "pairId": "p9",
+    "mode": "none",
+    "run": 4,
+    "actualMode": "none",
+    "skills": 22,
+    "experience": 53,
+    "education": 82,
+    "overall": 43.3
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills",
+    "run": 4,
+    "actualMode": "skills",
+    "skills": 30,
+    "experience": 52,
+    "education": 82,
+    "overall": 47
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills_anchors",
+    "run": 4,
+    "actualMode": "skills_anchors",
+    "skills": 30,
+    "experience": 50,
+    "education": 80,
+    "overall": 46
+  },
+  {
+    "pairId": "p2",
+    "mode": "none",
+    "run": 5,
+    "actualMode": "none",
+    "skills": 43,
+    "experience": 75,
+    "education": 82,
+    "overall": 60.4
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills",
+    "run": 5,
+    "actualMode": "skills",
+    "skills": 48,
+    "experience": 72,
+    "education": 82,
+    "overall": 62
+  },
+  {
+    "pairId": "p2",
+    "mode": "skills_anchors",
+    "run": 5,
+    "actualMode": "skills_anchors",
+    "skills": 60,
+    "experience": 74,
+    "education": 82,
+    "overall": 68.6
+  },
+  {
+    "pairId": "p4",
+    "mode": "none",
+    "run": 5,
+    "actualMode": "none",
+    "skills": 18,
+    "experience": 15,
+    "education": 80,
+    "overall": 29.5
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills",
+    "run": 5,
+    "actualMode": "skills",
+    "skills": 0,
+    "experience": 15,
+    "education": 80,
+    "overall": 20.5
+  },
+  {
+    "pairId": "p4",
+    "mode": "skills_anchors",
+    "run": 5,
+    "actualMode": "skills_anchors",
+    "skills": 18,
+    "experience": 12,
+    "education": 80,
+    "overall": 28.6
+  },
+  {
+    "pairId": "p7",
+    "mode": "none",
+    "run": 5,
+    "actualMode": "none",
+    "skills": 74,
+    "experience": 76,
+    "education": 85,
+    "overall": 76.8
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills",
+    "run": 5,
+    "actualMode": "skills",
+    "skills": 78,
+    "experience": 77,
+    "education": 82,
+    "overall": 78.5
+  },
+  {
+    "pairId": "p7",
+    "mode": "skills_anchors",
+    "run": 5,
+    "actualMode": "skills_anchors",
+    "skills": 72,
+    "experience": 67,
+    "education": 80,
+    "overall": 72.1
+  },
+  {
+    "pairId": "p9",
+    "mode": "none",
+    "run": 5,
+    "actualMode": "none",
+    "skills": 28,
+    "experience": 52,
+    "education": 85,
+    "overall": 46.6
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills",
+    "run": 5,
+    "actualMode": "skills",
+    "skills": 25,
+    "experience": 50,
+    "education": 83,
+    "overall": 44.1
+  },
+  {
+    "pairId": "p9",
+    "mode": "skills_anchors",
+    "run": 5,
+    "actualMode": "skills_anchors",
+    "skills": 32,
+    "experience": 50,
+    "education": 80,
+    "overall": 47
+  }
+]

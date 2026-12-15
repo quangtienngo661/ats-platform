@@ -66,7 +66,7 @@ M3 `feat/gd4-p3-analytics`. Merge sau chuỗi GĐ3 (#75–#79), theo thứ tự 
 | Mục | Lý do |
 |---|---|
 | Deploy LiveKit lên prod | Cần sửa `docker-compose.yml` prod và `nginx/`, mở cổng VPS — chờ chủ dự án đồng ý (D2); các bước ở `operation.md` |
-| "AI giải thích" với LLM thật | Không có key AI thật trong phiên; chỉ kiểm bằng unit test (thành công và 503) |
+| "AI giải thích" với LLM thật | **Đã kiểm 13/12/2026** qua HTTP trên DB dev với OpenAI (`gpt-6-luna`): 2 lượt gọi đều 200, câu giải thích nêu đúng điểm và ngưỡng (68,6 ≥ 60 → mời phỏng vấn; 28,6 < 60 → xem lại hồ sơ, quyết định từ chối do recruiter). Ghi `ai_usage_logs`: 375/51 và 400/122 tokens |
 | Hai người ở hai mạng khác nhau (qua NAT/TURN) | Chỉ chạy được trên một máy; cần môi trường prod |
 | Build image API của stack test trên máy này | Đứng ở `npm ci` hai lần; E2E chạy với API trên máy, cùng biến môi trường |
 | "Nhắc lịch phỏng vấn" (−24h) chạy thật | Chỉ unit test; E2E chỉ chạy được job "phòng đã mở" (chạy ngay). Kiểm tay: checklist 1b.9 |
