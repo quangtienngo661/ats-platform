@@ -19,5 +19,7 @@ export default defineConfig({
     clearMocks: true,
     restoreMocks: true,
     maxWorkers: 2,
+    // Form tests type whole sentences in jsdom: about 2 s alone, over the default 5 s when the full suite runs.
+    testTimeout: 15_000,
   },
 });
