@@ -98,9 +98,9 @@ describe('CvScreeningProcessor', () => {
       matched_nice_to_haves: ['NiceFromLlm'],
       ...overrides,
     });
-    const jobSkill = (id: string, name: string, isRequired = true) => ({
+    const jobSkill = (id: string, name: string, isRequired = true, synonyms: unknown = null) => ({
       isRequired,
-      skill: { skillId: id, name },
+      skill: { skillId: id, name, synonyms },
     });
     const prime = (
       technical: unknown,
@@ -320,11 +320,21 @@ describe('CvScreeningProcessor', () => {
       expect(completedWrite().data.ragMode).toBe('none');
     });
 
-    it('uses SKILL_MATCH_THRESHOLD, and 0.8 when it is not set', async () => {
+    it('matches a CV skill listed among the job skill\'s synonyms, whatever the vectors say', async () => {
+      prime(['Node'], [jobSkill('sk-node', 'Node.js', true, ['Node', 'NodeJS'])], { 'sk-node': Z });
+      embeddingService.embed.mockResolvedValue([X]);
+
+      await processor.process(buildJob(0));
+
+      expect(completedWrite().data.matchedSkills.hardSkills).toEqual(['Node.js']);
+      expect(completedWrite().data.missingSkills).toEqual([]);
+    });
+
+    it('uses SKILL_MATCH_THRESHOLD, and 0.85 when it is not set', async () => {
       prime(['ReactJS'], [jobSkill('sk-react', 'React')], { 'sk-react': NEAR_X });
       embeddingService.embed.mockResolvedValue([X]);
 
-      await processor.process(buildJob(0)); // similarity ≈ 0.9 ≥ 0.8
+      await processor.process(buildJob(0)); // similarity ≈ 0.9 ≥ 0.85
       expect(completedWrite().data.matchedSkills.hardSkills).toEqual(['React']);
 
       prisma.cVScreening.update.mockClear();
