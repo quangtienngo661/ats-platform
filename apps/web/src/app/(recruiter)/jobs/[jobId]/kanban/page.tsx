@@ -2,7 +2,7 @@ import { getUiVariant } from '@/lib/ui-variant';
 import LegacyJobKanbanPage from '@/legacy/app/(recruiter)/jobs/[jobId]/kanban/page';
 import { CandidatesHeader } from '@/components/candidates/ui/CandidatesHeader';
 import KanbanClient from '@/components/kanban/KanbanClient';
-import { getApplicationsByJobAction, getKanbanBoardAction } from '@/servers/applications/applications.action';
+import { getAllApplicationsByJobAction, getKanbanBoardAction } from '@/servers/applications/applications.action';
 import { getAIConfigAction } from '@/servers/ai-config/ai-config.action';
 import { KanbanStoreProvider } from '@/stores/useKanbanStore';
 import { InitSocketRoom } from '@/components/common/InitSocketRoom';
@@ -15,13 +15,12 @@ export default async function JobKanbanPage({ params }: JobKanbanPageProps) {
     if ((await getUiVariant()) === 'legacy') return <LegacyJobKanbanPage params={params} />;
     const { jobId } = await params;
 
-    const [kanbanResult, applicationsResult, aiProfiles] = await Promise.all([
+    const [kanbanResult, applications, aiProfiles] = await Promise.all([
         getKanbanBoardAction(jobId),
-        getApplicationsByJobAction(jobId, { includeCancelled: true }),
+        getAllApplicationsByJobAction(jobId, { includeCancelled: true }),
         getAIConfigAction(),
     ]);
     const boardData = kanbanResult.board;
-    const applications = applicationsResult.items;
     const cancelledApplications = applications.filter((app) => app.status === 'cancelled');
 
     return (
