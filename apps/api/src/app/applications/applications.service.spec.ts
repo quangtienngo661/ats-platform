@@ -479,6 +479,26 @@ describe('ApplicationsService', () => {
     expect(where.organizationId).toBeUndefined();
   });
 
+  it('reads one column only when a status is asked for, inside the same scope', async () => {
+    prisma.recruiter.findUnique.mockResolvedValue({ departmentId: 'dep-1' });
+    prisma.application.findMany.mockResolvedValue([
+      { applicationId: 'a2', status: ApplicationStatus.interview },
+    ]);
+
+    const board = await service.getAllKanbanBoard(
+      callerOf(UserRole.recruiter),
+      ApplicationStatus.interview,
+    );
+
+    expect(prisma.application.findMany.mock.calls[0][0].where).toEqual({
+      status: ApplicationStatus.interview,
+      organizationId: 'org-1',
+      jobPosting: { departmentId: 'dep-1' },
+    });
+    expect(board.interview).toHaveLength(1);
+    expect(board.applied).toEqual([]);
+  });
+
   it('refuses the kanban board to a staff account with no organization (E2)', async () => {
     await expect(
       service.getAllKanbanBoard(

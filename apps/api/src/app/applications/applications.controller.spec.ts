@@ -30,7 +30,7 @@ describe('ApplicationsController', () => {
     controller.apply(req, { jobId: 'job-1' } as any);
     controller.getMyApplications(req);
     controller.withdraw('app-1', req);
-    controller.getAllKanbanBoard(caller);
+    controller.getAllKanbanBoard(caller, { status: 'interview' });
     controller.getKanbanBoard('job-1', caller);
     controller.getApplicationsByJob('job-1', { page: 1 } as any, caller);
     controller.updateStatus('app-1', caller, { status: 'interview' } as any);
@@ -41,7 +41,7 @@ describe('ApplicationsController', () => {
     expect(service.apply).toHaveBeenCalledWith('user-1', { jobId: 'job-1' });
     expect(service.getMyApplications).toHaveBeenCalledWith('user-1');
     expect(service.withdraw).toHaveBeenCalledWith('app-1', 'user-1');
-    expect(service.getAllKanbanBoard).toHaveBeenCalledWith(caller);
+    expect(service.getAllKanbanBoard).toHaveBeenCalledWith(caller, 'interview');
     expect(service.getKanbanBoard).toHaveBeenCalledWith(caller, 'job-1');
     expect(service.getApplicationsByJob).toHaveBeenCalledWith(caller, 'job-1', { page: 1 });
     expect(service.updateStatus).toHaveBeenCalledWith('app-1', caller, { status: 'interview' });
