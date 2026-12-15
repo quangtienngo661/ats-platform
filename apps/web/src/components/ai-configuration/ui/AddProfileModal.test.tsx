@@ -52,6 +52,12 @@ describe('AddProfileModal', () => {
     },
   );
 
+  it('explains the default threshold of 60 without a "Hire" level', () => {
+    render(<AddProfileModal onClose={vi.fn()} organizations={organizations} />);
+    expect(screen.getByText('Từ 60 điểm: AI gợi ý mời phỏng vấn · Dưới 60 điểm: AI gợi ý loại')).toBeVisible();
+    expect(screen.queryByText(/Hire/)).not.toBeInTheDocument();
+  });
+
   it('submits the selected organization and exact default weights/threshold', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
