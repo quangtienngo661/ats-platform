@@ -1,0 +1,4 @@
+# Local-only outputs of seed.mjs and record/record.mjs
+accounts.local.json
+accounts.local.md
+record/videos/
