@@ -3,9 +3,10 @@
 import '@livekit/components-styles';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { LiveKitRoom, PreJoin, VideoConference } from '@livekit/components-react';
+import { LiveKitRoom, PreJoin } from '@livekit/components-react';
 import type { LocalUserChoices } from '@livekit/components-react';
 import type { IInterviewRoomAccess } from '@/types/interfaces/interview-room.interface';
+import { RoomConference } from './RoomConference';
 import { formatRoomTime } from './room-time';
 import { WaitingCandidateBanner } from './WaitingCandidateBanner';
 
@@ -17,8 +18,8 @@ interface InterviewRoomClientProps {
 }
 
 /**
- * The built-in interview room: a device check first, then LiveKit's ready-made
- * conference (camera, microphone, screen share, chat). The token comes from the API,
+ * The built-in interview room: a device check first, then the call (camera, microphone,
+ * screen share, chat) with Vietnamese labels. The token comes from the API,
  * which already decided this person may be here now.
  */
 export function InterviewRoomClient({ interviewId, access, backHref }: InterviewRoomClientProps) {
@@ -46,7 +47,7 @@ export function InterviewRoomClient({ interviewId, access, backHref }: Interview
                         onDisconnected={() => router.push(backHref)}
                         style={{ height: '100%' }}
                     >
-                        <VideoConference />
+                        <RoomConference />
                     </LiveKitRoom>
                 ) : (
                     <div className="flex h-full items-center justify-center px-4">
