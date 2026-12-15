@@ -1,6 +1,6 @@
 'use server';
 
-import { actionErrorMessage as extractMessage, apiErrorResponse, rethrowReadError } from '@/lib/action-error';
+import { actionErrorMessage as extractMessage, apiErrorResponse, notFoundIfOutOfScope, rethrowReadError } from '@/lib/action-error';
 
 import http from '@/lib/http';
 import { revalidatePath } from 'next/cache';
@@ -43,7 +43,8 @@ function mapDtoToCard(dto: IApplicationDto): IApplicationCard {
         locationType: dto.jobPosting?.locationType || "",
         status: dto.status,
         cvId: dto.cvId || '',
-        aiScore: dto.screening?.overallScore || 0,
+        // Empty until a screening has a score; 0 is a real score and stays.
+        aiScore: dto.screening?.overallScore ?? undefined,
         aiRecommendation: dto.screening?.aiRecommendation || '',
     }
 }
@@ -107,6 +108,7 @@ export async function getKanbanBoardAction(jobId: string): Promise<IKanbanDto> {
         const response = await http.get(`/applications/board/${jobId}`);
         return response.data as IKanbanDto;
     } catch (error) {
+        notFoundIfOutOfScope(error);
         rethrowReadError(error, 'Không thể tải dữ liệu. Vui lòng thử lại.');
     }
 }
@@ -125,8 +127,28 @@ export async function getApplicationsByJobAction(
         const response = await http.get(`/applications/job/${jobId}`, { params });
         return response.data as IPaginatedApplications;
     } catch (error) {
+        notFoundIfOutOfScope(error);
         rethrowReadError(error, 'Không thể tải dữ liệu. Vui lòng thử lại.');
     }
+}
+
+const ALL_APPLICATIONS_PAGE_SIZE = 100;
+
+/**
+ * Every application of a job, page by page. The candidate list and the Kanban filter and count in the
+ * browser, so the API's first page (50 by default) would silently hide the rest.
+ */
+export async function getAllApplicationsByJobAction(
+    jobId: string,
+    query: Pick<IGetApplicationsByJobQuery, 'includeCancelled'> = {}
+): Promise<IApplicationDto[]> {
+    const read = (page: number) =>
+        getApplicationsByJobAction(jobId, { ...query, page, limit: ALL_APPLICATIONS_PAGE_SIZE });
+    const first = await read(1);
+    const rest = await Promise.all(
+        Array.from({ length: Math.max(0, first.pagination.totalPages - 1) }, (_, i) => read(i + 2))
+    );
+    return [first, ...rest].flatMap((result) => result.items);
 }
 
 export async function compareApplicationsAction(jobId: string, applicationIds: string[]): Promise<IComparisonItem[]> {

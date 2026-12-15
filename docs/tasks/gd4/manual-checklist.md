@@ -68,7 +68,7 @@ Dùng hai trình duyệt (hoặc một cửa sổ ẩn danh): recruiter và ứn
 | 2.9 | Mọi scorecard "Có"/"Rất có" | **Gợi ý: Gửi đề nghị (Offer)**; có scorecard "Không" → **Xem lại: người phỏng vấn không đề xuất** |
 | 2.10 | Bấm **Bỏ qua** một gợi ý, tải lại trang | Gợi ý đó không hiện lại; đổi trạng thái đơn → gợi ý mới hiện |
 | 2.11 | Hai tab cùng mở một gợi ý; áp dụng ở tab 1, rồi áp dụng ở tab 2 | Tab 2 báo "Gợi ý đã thay đổi. Tải lại trang để xem gợi ý mới." |
-| 2.12 | **AI giải thích** (khi có key AI hoạt động) | 2–4 câu tiếng Việt giải thích gợi ý; một dòng `AI co-pilot` trong Nhật ký AI. Không có key: "Chưa tạo được giải thích, hãy dùng các lý do bên dưới." |
+| 2.12 | **AI giải thích** (khi có key AI hoạt động) | 2–4 câu tiếng Việt giải thích gợi ý; một dòng `AI co-pilot` trong Nhật ký AI. Không có key: "Chưa tạo được giải thích. Dùng các lý do ở trên." |
 
 ## 3. Dashboard thống kê và chi phí AI (M3)
 

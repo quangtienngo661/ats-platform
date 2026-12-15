@@ -1,5 +1,6 @@
 'use client'
 
+import { thresholdRuleHint } from '@/components/ai-configuration/threshold-hint';
 import { useState, useActionState, useEffect, useRef } from 'react';
 import { Badge, Button, Dialog, Field, Input, Select } from '@/components/ui';
 import { createAIConfigFormAction, AIConfigActionState } from '@/servers/ai-config/ai-config.action';
@@ -150,7 +151,7 @@ export function AddProfileModal({
                         onWeightChange={setThreshold}
                     >
                         <p className="text-micro text-ink-3">
-                            ≥ threshold + 20 → Hire &nbsp;·&nbsp; ≥ threshold → Interview &nbsp;·&nbsp; &lt; threshold → Reject
+                            {thresholdRuleHint(threshold)}
                         </p>
                     </WeightRow>
                 </section>

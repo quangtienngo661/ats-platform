@@ -1,5 +1,6 @@
 "use client"
 
+import { thresholdRuleHint } from '@/components/ai-configuration/threshold-hint';
 import { CheckCircle, ChevronDown, ChevronUp, Copy, MoreHorizontal, Pencil, Save, Star, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { ConfigProfile } from "@/types/interfaces/configProfile.interface";
@@ -270,7 +271,7 @@ export function ConfigCard({
                                     style={{ accentColor: isEditing ? '#D2691E' : '#D1D1D6' }}
                                 />
                                 <p className="text-[11px] text-[#AEAEB2]">
-                                    ≥ threshold + 20 → Hire &nbsp;·&nbsp; ≥ threshold → Interview &nbsp;·&nbsp; &lt; threshold → Reject
+                                    {thresholdRuleHint(isEditing ? draft.minimumScoreThreshold : profile.minimumScoreThreshold)}
                                 </p>
                             </div>
 

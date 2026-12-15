@@ -234,7 +234,7 @@ export class CvScreeningProcessor extends WorkerHost {
   ): Promise<SkillMatchOutcome> {
     const jobPostingSkills: {
       isRequired: boolean;
-      skill: { skillId: string; name: string };
+      skill: { skillId: string; name: string; synonyms?: unknown };
     }[] = application.jobPosting?.jobPostingSkills ?? [];
     const postingHasSkills = jobPostingSkills.length > 0;
 
@@ -266,6 +266,7 @@ export class CvScreeningProcessor extends WorkerHost {
           name: skill.name,
           isRequired,
           vector: jobVectors.get(skill.skillId) ?? null,
+          synonyms: Array.isArray(skill.synonyms) ? skill.synonyms : [],
         })),
         this.skillMatchThreshold(),
       );

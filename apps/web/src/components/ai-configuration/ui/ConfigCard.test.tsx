@@ -18,6 +18,12 @@ describe('ConfigCard — organization label (A7)', () => {
     expect(screen.queryByText('Tổ chức: Tổ chức A')).not.toBeInTheDocument();
   });
 
+  it('explains the threshold with the two recommendations the AI really gives', () => {
+    render(<ConfigCard profile={{ ...profile, minimumScoreThreshold: 65, collapsed: false }} onUpdate={vi.fn()} onDelete={vi.fn()} onSetDefault={vi.fn()} onDuplicate={vi.fn()} />);
+    expect(screen.getByText('Từ 65 điểm: AI gợi ý mời phỏng vấn · Dưới 65 điểm: AI gợi ý loại')).toBeVisible();
+    expect(screen.queryByText(/Hire/)).not.toBeInTheDocument();
+  });
+
   it('does not invent an organization label when none is provided', () => {
     render(<ConfigCard profile={profile} onUpdate={vi.fn()} onDelete={vi.fn()} onSetDefault={vi.fn()} onDuplicate={vi.fn()} />);
     expect(screen.queryByText(/^Tổ chức:/)).not.toBeInTheDocument();

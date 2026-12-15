@@ -4,7 +4,7 @@ import { CandidatesHeader } from '@/components/candidates/ui/CandidatesHeader';
 import { CandidatesStats } from '@/components/candidates/ui/CandidatesStats';
 import { CandidatesFilters } from '@/components/candidates/ui/CandidatesFilters';
 import { InitSocketRoom } from '@/components/common/InitSocketRoom';
-import { getApplicationsByJobAction } from '@/servers/applications/applications.action';
+import { getAllApplicationsByJobAction } from '@/servers/applications/applications.action';
 import { getAIConfigAction } from '@/servers/ai-config/ai-config.action';
 
 interface JobCandidateListPageProps {
@@ -14,11 +14,10 @@ interface JobCandidateListPageProps {
 export default async function JobCandidateListPage({ params }: JobCandidateListPageProps) {
     if ((await getUiVariant()) === 'legacy') return <LegacyJobCandidateListPage params={params} />;
     const { jobId } = await params;
-    const [applicationsResult, aiProfiles] = await Promise.all([
-        getApplicationsByJobAction(jobId, { includeCancelled: false }),
+    const [applications, aiProfiles] = await Promise.all([
+        getAllApplicationsByJobAction(jobId, { includeCancelled: false }),
         getAIConfigAction(),
     ]);
-    const applications = applicationsResult.items;
 
     return (
         <div className="pb-6">

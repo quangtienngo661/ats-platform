@@ -18,7 +18,7 @@ import { CopilotFacts, CopilotSuggestion, suggestNextStep } from './copilot-rule
 export const SUGGESTION_CHANGED_MESSAGE = 'Gợi ý đã thay đổi. Tải lại trang để xem gợi ý mới.';
 export const NOT_APPLICABLE_MESSAGE = 'Gợi ý này không áp dụng tự động được; hãy mở hồ sơ để xử lý.';
 export const EXPLAIN_UNAVAILABLE_MESSAGE =
-  'Chưa tạo được giải thích, hãy dùng các lý do bên dưới.';
+  'Chưa tạo được giải thích. Dùng các lý do ở trên.';
 
 const factsSelect = {
   applicationId: true,

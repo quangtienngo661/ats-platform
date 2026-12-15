@@ -100,11 +100,11 @@ describe('CopilotSuggestionDialog (C12)', () => {
 
   it('shows the AI explanation, or the reason it could not be made', async () => {
     const user = userEvent.setup();
-    actions.explain.mockResolvedValueOnce({ ok: false, message: 'Chưa tạo được giải thích, hãy dùng các lý do bên dưới.' });
+    actions.explain.mockResolvedValueOnce({ ok: false, message: 'Chưa tạo được giải thích. Dùng các lý do ở trên.' });
     renderDialog();
 
     await user.click(screen.getByRole('button', { name: 'AI giải thích' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tạo được giải thích, hãy dùng các lý do bên dưới.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tạo được giải thích. Dùng các lý do ở trên.');
 
     actions.explain.mockResolvedValueOnce({ ok: true, data: { explanation: 'Điểm 78 cao hơn ngưỡng 60.' } });
     await user.click(screen.getByRole('button', { name: 'AI giải thích' }));

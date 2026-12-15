@@ -7,12 +7,24 @@ import { SocketIoService } from '../../../common/socket-io/socket-io.service';
 import { InterviewStatus, DifficultyLevel } from '@ats-platform/database';
 import { EmbeddingService } from '../../../common/external-apis/embedding/embedding.service';
 import { BankQuestion, VectorSearchService } from '../../../common/vector/vector-search.service';
-import { reconcileSelection } from './question-selection';
+import { LlmQuestionItem, reconcileSelection } from './question-selection';
 
 /** Questions a session needs. */
 const QUESTIONS_PER_SESSION = 10;
 /** Bank questions shown to the model: more than it needs, so it can choose. */
 const BANK_CANDIDATES = 25;
+
+/**
+ * The prompt asks for a root array, but OpenAI's json_object mode can only return an object, so the model
+ * wraps the array ({"questions": [...]}). An object holding exactly one array is unwrapped; anything else
+ * is no questions at all.
+ */
+function unwrapQuestions(result: unknown): LlmQuestionItem[] | null {
+    if (Array.isArray(result)) return result;
+    if (!result || typeof result !== 'object') return null;
+    const arrays = Object.values(result).filter(Array.isArray);
+    return arrays.length === 1 ? arrays[0] : null;
+}
 
 export interface GenerateQuestionsJobData {
     sessionId: string;
@@ -70,9 +82,9 @@ export class InterviewGenerationProcessor extends WorkerHost {
             this.logger.log(
                 `Generating ${QUESTIONS_PER_SESSION} questions for session ${sessionId} (topic: ${topicName}, difficulty: ${difficultyLevel}, bank candidates: ${bank.length})`,
             );
-            const aiResult = await this.llmService.generateInterviewQuestions(candidateId, promptContent);
+            const aiResult = unwrapQuestions(await this.llmService.generateInterviewQuestions(candidateId, promptContent));
 
-            if (!Array.isArray(aiResult) || aiResult.length < QUESTIONS_PER_SESSION) {
+            if (!aiResult || aiResult.length < QUESTIONS_PER_SESSION) {
                 throw new Error(`AI chỉ tạo được ${aiResult?.length ?? 0} câu hỏi thay vì ${QUESTIONS_PER_SESSION} câu`);
             }
 

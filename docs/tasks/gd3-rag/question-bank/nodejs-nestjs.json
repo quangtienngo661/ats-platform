@@ -1,0 +1,407 @@
+[
+  {
+    "difficulty": "easy",
+    "questionText": "Event loop trong Node.js là gì, và vì sao Node.js chạy một thread chính mà vẫn xử lý được nhiều request cùng lúc?",
+    "expectedPoints": [
+      "Code JavaScript chạy trên một thread chính, mỗi lúc chỉ chạy một callback",
+      "Tác vụ I/O được giao cho libuv hoặc hệ điều hành, không chặn thread chính",
+      "Khi I/O xong, callback được đưa lại vào event loop để chạy"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Callback, Promise và async/await khác nhau thế nào? Khi nào bạn chọn cái nào?",
+    "expectedPoints": [
+      "Callback lồng nhau dễ thành callback hell, xử lý lỗi rải rác",
+      "Promise biểu diễn kết quả trong tương lai, nối chuỗi bằng then và catch",
+      "async/await là cú pháp trên Promise, đọc như code tuần tự, bắt lỗi bằng try/catch"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "CommonJS (require) và ES Modules (import) khác nhau những điểm chính nào?",
+    "expectedPoints": [
+      "CommonJS load đồng bộ, dùng require và module.exports",
+      "ES Modules dùng import/export tĩnh, bật bằng \"type\": \"module\" hoặc đuôi .mjs",
+      "ESM hỗ trợ top-level await; hai hệ module có quy tắc tương tác riêng"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Trong package.json, dependencies khác devDependencies thế nào, và package-lock.json dùng để làm gì?",
+    "expectedPoints": [
+      "dependencies cần khi chạy production; devDependencies chỉ cần lúc build và test",
+      "package-lock.json ghim phiên bản chính xác của cả cây dependency",
+      "Nhờ lock file, mọi máy cài ra cùng một cây package, build lặp lại được"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Promise.all và Promise.allSettled khác nhau thế nào, bạn dùng mỗi cái khi nào?",
+    "expectedPoints": [
+      "Promise.all reject ngay khi một promise reject, các kết quả khác bị bỏ",
+      "Promise.allSettled đợi tất cả xong và trả trạng thái fulfilled hoặc rejected của từng cái",
+      "Dùng allSettled khi chấp nhận thành công một phần và muốn xử lý từng lỗi"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Module trong NestJS là gì, và decorator @Module nhận những thuộc tính nào?",
+    "expectedPoints": [
+      "Module gom controller và provider của một tính năng thành một khối",
+      "Các thuộc tính chính: imports, controllers, providers, exports",
+      "Provider chỉ được module khác dùng khi được exports và module kia imports"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Controller và service (provider) trong NestJS khác nhau thế nào, vì sao nên tách ra?",
+    "expectedPoints": [
+      "Controller nhận request HTTP, định tuyến, gọi service và trả response",
+      "Service chứa business logic, không biết gì về HTTP",
+      "Tách ra giúp tái sử dụng logic và test từng lớp độc lập"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Dependency injection trong NestJS hoạt động như thế nào? @Injectable dùng để làm gì?",
+    "expectedPoints": [
+      "Nest có IoC container, tự tạo và cấp provider qua constructor theo kiểu hoặc token",
+      "@Injectable đánh dấu class là provider để container quản lý",
+      "Provider phải được đăng ký trong providers của module; mặc định là singleton"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "DTO là gì, và bạn dùng ValidationPipe cùng class-validator để kiểm tra dữ liệu đầu vào ra sao?",
+    "expectedPoints": [
+      "DTO là class mô tả hình dạng dữ liệu vào, gắn decorator như @IsString, @IsEmail",
+      "ValidationPipe kiểm tra body dựa trên decorator, sai thì trả 400 kèm danh sách lỗi",
+      "Đăng ký global bằng app.useGlobalPipes hoặc dùng trên từng route"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Hai tùy chọn whitelist và transform của ValidationPipe làm gì?",
+    "expectedPoints": [
+      "whitelist loại bỏ thuộc tính không có decorator trong DTO",
+      "forbidNonWhitelisted kèm theo sẽ báo lỗi thay vì lặng lẽ loại bỏ",
+      "transform biến plain object thành instance DTO và ép kiểu param, query theo khai báo"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Trong controller NestJS, bạn lấy route param, query string và body của request bằng cách nào?",
+    "expectedPoints": [
+      "Dùng decorator @Param, @Query và @Body ở tham số của handler",
+      "Giá trị param và query mặc định là string",
+      "Dùng pipe như ParseIntPipe hoặc ParseUUIDPipe để ép kiểu và kiểm tra"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "NestJS xử lý lỗi thế nào khi bạn throw NotFoundException trong một handler, và khi throw một Error thường thì sao?",
+    "expectedPoints": [
+      "Các class kế thừa HttpException được exception filter mặc định đổi thành response đúng status code",
+      "Error thường không phải HttpException nên bị trả về 500 Internal Server Error",
+      "Message lỗi nội bộ không nên lộ ra client"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Bạn quản lý biến môi trường trong một ứng dụng NestJS như thế nào?",
+    "expectedPoints": [
+      "Dùng @nestjs/config: ConfigModule đọc file .env, ConfigService lấy giá trị",
+      "Không commit file .env chứa secret; chỉ commit file mẫu .env.example",
+      "Node 20 cũng có cờ --env-file để nạp file .env"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "npm install và npm ci khác nhau thế nào, vì sao CI thường dùng npm ci?",
+    "expectedPoints": [
+      "npm ci xóa node_modules rồi cài đúng theo package-lock.json",
+      "npm ci báo lỗi nếu package.json và lock file không khớp",
+      "Kết quả lặp lại được và thường nhanh hơn, hợp cho CI"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "NestJS mặc định chạy trên Express, vậy platform adapter là gì và khi nào bạn cân nhắc chuyển sang Fastify?",
+    "expectedPoints": [
+      "Nest trừu tượng hóa HTTP framework bên dưới qua adapter, mặc định là Express",
+      "Có thể đổi sang Fastify bằng FastifyAdapter, phần lớn code Nest giữ nguyên",
+      "Fastify thường nhanh hơn, nhưng middleware và plugin Express-specific phải kiểm tra lại"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Hãy mô tả thứ tự một request đi qua các thành phần của NestJS, từ lúc vào đến lúc trả response.",
+    "expectedPoints": [
+      "Thứ tự vào: middleware, guard, phần trước của interceptor, pipe, rồi handler",
+      "Sau handler: phần sau của interceptor, rồi response trả về",
+      "Exception filter bắt lỗi ném ra ở bất kỳ bước nào kể từ sau middleware"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Guard khác middleware ở điểm nào, và vì sao việc phân quyền nên đặt trong guard?",
+    "expectedPoints": [
+      "Guard nhận ExecutionContext, biết handler và controller nào sắp chạy",
+      "Dùng Reflector đọc metadata như @Roles để quyết định cho qua hay không",
+      "Middleware không biết handler đích nên không hợp để phân quyền theo route"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Interceptor trong NestJS dùng để làm gì? Cho vài ví dụ thực tế.",
+    "expectedPoints": [
+      "Interceptor bọc quanh handler, chạy logic trước và sau qua next.handle() trả Observable",
+      "Dùng cho logging, đo thời gian, biến đổi response, cache, timeout",
+      "Có thể dùng toán tử RxJS như map, tap, timeout, catchError"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Pipe trong NestJS có hai vai trò nào? Cho ví dụ pipe có sẵn.",
+    "expectedPoints": [
+      "Transformation: chuyển đổi dữ liệu đầu vào, ví dụ ParseIntPipe",
+      "Validation: kiểm tra dữ liệu, ném exception nếu sai, ví dụ ValidationPipe, ParseUUIDPipe",
+      "Pipe áp dụng ở mức param, method, controller hoặc global"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Provider scope trong NestJS gồm những loại nào, và scope REQUEST ảnh hưởng gì đến hiệu năng?",
+    "expectedPoints": [
+      "DEFAULT là singleton dùng chung toàn app, TRANSIENT tạo instance mới cho mỗi nơi inject",
+      "REQUEST tạo instance mới cho mỗi request",
+      "Scope REQUEST lan lên mọi provider phụ thuộc vào nó, tăng chi phí tạo object"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Circular dependency trong NestJS là gì và bạn xử lý nó thế nào?",
+    "expectedPoints": [
+      "Hai provider hoặc module phụ thuộc lẫn nhau nên Nest không resolve được",
+      "Cách chữa tạm: forwardRef() kết hợp @Inject ở cả hai phía",
+      "Cách tốt hơn: tách logic chung ra module hoặc service thứ ba để phá vòng"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Bạn triển khai xác thực bằng JWT với Passport trong NestJS như thế nào?",
+    "expectedPoints": [
+      "Lúc login, kiểm tra credential rồi JwtService ký access token",
+      "JwtStrategy kế thừa PassportStrategy, hàm validate trả user gắn vào request",
+      "Bảo vệ route bằng AuthGuard('jwt'); access token ngắn hạn, kèm refresh token"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Bạn lưu mật khẩu người dùng như thế nào cho an toàn?",
+    "expectedPoints": [
+      "Không bao giờ lưu plaintext; băm bằng thuật toán chậm như bcrypt hoặc argon2",
+      "Có salt riêng cho mỗi mật khẩu, cost factor điều chỉnh được",
+      "So sánh bằng hàm compare của thư viện, không tự so chuỗi hash"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "JWT đã phát hành thì không thu hồi được ngay khi hết hạn. Bạn xử lý việc logout hoặc thu hồi token thế nào?",
+    "expectedPoints": [
+      "Giữ access token ngắn hạn, dùng refresh token lưu phía server để cấp lại",
+      "Refresh token rotation, xóa hoặc vô hiệu refresh token khi logout",
+      "Cần thu hồi tức thì thì lưu denylist (jti) trong Redis tới lúc token hết hạn"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Khi nào bạn viết custom exception filter, và nó hoạt động ra sao?",
+    "expectedPoints": [
+      "Dùng @Catch và ArgumentsHost để bắt exception, tự định dạng response",
+      "Thống nhất format lỗi toàn API và ghi log lỗi",
+      "Có thể ánh xạ lỗi thư viện, ví dụ lỗi unique constraint của database, sang 409"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Làm sao đảm bảo cấu hình sai thì ứng dụng NestJS báo lỗi ngay lúc khởi động thay vì lỗi muộn khi chạy?",
+    "expectedPoints": [
+      "ConfigModule.forRoot nhận validationSchema (Joi) hoặc hàm validate (class-validator)",
+      "Thiếu hoặc sai biến môi trường thì app fail fast khi boot",
+      "Dùng registerAs để gom cấu hình theo namespace có kiểu rõ ràng"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Bạn viết unit test cho một service NestJS phụ thuộc vào repository và một service khác như thế nào?",
+    "expectedPoints": [
+      "Dùng Test.createTestingModule, thay dependency bằng mock qua useValue hoặc overrideProvider",
+      "Mock bằng jest.fn, đặt giá trị trả về cho từng ca",
+      "Assert giá trị trả về và các lần gọi dependency, kể cả nhánh lỗi"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Khi test code truy cập database, bạn chọn mock hay dùng database thật? Ưu nhược điểm của từng cách?",
+    "expectedPoints": [
+      "Mock chạy nhanh, không cần hạ tầng, nhưng không bắt được lỗi SQL hay constraint",
+      "Database thật, ví dụ Postgres qua Testcontainers, bắt được lỗi tích hợp nhưng chậm hơn và cần Docker",
+      "Thường unit test mock cho logic, service test dùng database thật cho phần nối DB"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Vì sao nên đưa tác vụ nặng vào background job với BullMQ, và các thành phần chính của nó là gì?",
+    "expectedPoints": [
+      "Tránh làm request chờ lâu hoặc timeout; API trả về nhanh, job chạy ngầm",
+      "Producer thêm job vào queue lưu trong Redis, processor (worker) lấy job ra xử lý",
+      "Trong Nest dùng @nestjs/bullmq với @Processor và WorkerHost"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Job BullMQ bị lỗi thì bạn cấu hình retry và quản lý job thất bại như thế nào?",
+    "expectedPoints": [
+      "Đặt attempts và backoff (fixed hoặc exponential) cho job",
+      "Job hết lượt thử chuyển sang trạng thái failed, giữ lại để kiểm tra hoặc chạy lại",
+      "Cấu hình removeOnComplete và removeOnFail để Redis không phình to"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Hãy mô tả các phase của event loop trong Node.js, và vị trí của process.nextTick cùng microtask của Promise.",
+    "expectedPoints": [
+      "Các phase: timers, pending callbacks, poll, check (setImmediate), close callbacks",
+      "nextTick queue chạy trước Promise microtask (CommonJS); ở ESM module chính thứ tự có thể khác",
+      "setTimeout(0) so với setImmediate trong cùng main module không đảm bảo thứ tự"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Điều gì xảy ra khi bạn chạy một tác vụ CPU nặng đồng bộ trong request handler, và bạn phát hiện cũng như xử lý nó thế nào?",
+    "expectedPoints": [
+      "Event loop bị chặn, mọi request khác đều chờ, kể cả healthcheck",
+      "Phát hiện bằng event loop delay (perf_hooks monitorEventLoopDelay) hoặc profiling",
+      "Giải quyết: chuyển sang worker thread, tiến trình riêng hoặc job queue; chia nhỏ công việc"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Worker threads, cluster và child_process khác nhau thế nào, mỗi loại dùng cho tình huống nào?",
+    "expectedPoints": [
+      "Worker threads: thread trong cùng process, hợp tác vụ CPU, có thể chia sẻ bộ nhớ qua SharedArrayBuffer",
+      "Cluster: fork nhiều process cùng lắng nghe một port để tận dụng nhiều core cho HTTP",
+      "child_process: chạy chương trình hoặc script riêng, giao tiếp qua IPC hoặc stdio"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Service Node.js của bạn có bộ nhớ tăng dần theo thời gian. Bạn chẩn đoán memory leak như thế nào?",
+    "expectedPoints": [
+      "Theo dõi process.memoryUsage hoặc metric heap để xác nhận heap tăng liên tục",
+      "Chụp nhiều heap snapshot (--inspect, Chrome DevTools) rồi so sánh để tìm object tích lũy",
+      "Nguyên nhân hay gặp: cache toàn cục không giới hạn, listener không gỡ, timer, closure giữ tham chiếu"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Backpressure trong Node.js streams là gì, và bạn xử lý nó thế nào khi xử lý file lớn?",
+    "expectedPoints": [
+      "Writable xử lý chậm hơn Readable thì dữ liệu tích tụ trong bộ nhớ",
+      "write() trả false thì phải tạm dừng đọc và đợi sự kiện 'drain'",
+      "Dùng pipeline (stream/promises) để tự xử lý backpressure và dọn dẹp khi lỗi"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Vì sao worker xử lý queue phải idempotent, và bạn thiết kế idempotency cho một job như \"gửi email mời phỏng vấn\" thế nào?",
+    "expectedPoints": [
+      "Queue thường giao ít nhất một lần nên job có thể chạy lặp do retry hoặc stalled",
+      "Dùng idempotency key hoặc jobId cố định, kiểm tra trạng thái trước khi thực hiện side effect",
+      "Ghi nhận đã gửi bằng unique constraint hoặc upsert, đừng chỉ dựa vào bộ nhớ"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Làm sao scale worker BullMQ lên nhiều instance, và vì sao job chạy lâu có thể bị coi là stalled?",
+    "expectedPoints": [
+      "Tăng concurrency mỗi worker và chạy nhiều instance cùng lắng nghe một queue",
+      "Worker phải gia hạn lock của job định kỳ, nếu không job bị coi là stalled",
+      "Code chặn event loop làm gia hạn lock trễ, job bị chạy lại ở worker khác"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Bạn dùng transaction ở tầng service NestJS thế nào, và cần tránh những lỗi nào khi làm vậy?",
+    "expectedPoints": [
+      "Gom các thao tác cần atomic vào một transaction, throw lỗi thì rollback",
+      "Truyền transaction client (tx) xuống các hàm repository, hoặc dùng context lan truyền",
+      "Giữ transaction ngắn, không gọi API ngoài bên trong; chọn isolation level phù hợp"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Vấn đề dual-write khi vừa ghi database vừa publish event là gì, và outbox pattern giải quyết nó thế nào?",
+    "expectedPoints": [
+      "Ghi DB thành công nhưng publish event lỗi (hoặc ngược lại) gây dữ liệu lệch nhau",
+      "Ghi event vào bảng outbox trong cùng transaction với dữ liệu nghiệp vụ",
+      "Một relay đọc outbox rồi publish; consumer phải idempotent vì có thể nhận trùng"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "NestJS hỗ trợ những transport nào cho microservices, và @MessagePattern khác @EventPattern ra sao?",
+    "expectedPoints": [
+      "Transport có sẵn: TCP, Redis, NATS, RabbitMQ, Kafka, MQTT, gRPC",
+      "@MessagePattern là request-response, phía gọi chờ phản hồi",
+      "@EventPattern là fire-and-forget, không có phản hồi; đảm bảo giao nhận phụ thuộc transport"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Bạn xây dựng observability cho một API NestJS chạy production như thế nào?",
+    "expectedPoints": [
+      "Structured logging dạng JSON kèm correlation ID cho mỗi request",
+      "Metrics theo rate, errors, duration (ví dụ Prometheus) và tracing phân tán với OpenTelemetry",
+      "Healthcheck liveness và readiness, ví dụ @nestjs/terminus, để orchestrator điều phối"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Graceful shutdown của một ứng dụng NestJS cần làm những gì khi nhận SIGTERM?",
+    "expectedPoints": [
+      "Gọi app.enableShutdownHooks() để Nest chạy các hook OnModuleDestroy và OnApplicationShutdown",
+      "Ngừng nhận request mới, đợi request đang chạy xong rồi đóng HTTP server",
+      "Đóng worker queue, kết nối database và Redis, hoàn tất job đang chạy trước khi thoát"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Khi gặp uncaughtException hoặc unhandledRejection ở production, bạn nên làm gì với process?",
+    "expectedPoints": [
+      "Sau uncaughtException, trạng thái process không còn đáng tin để tiếp tục chạy",
+      "Ghi log đầy đủ rồi thoát có kiểm soát, để PM2 hoặc Kubernetes khởi động lại",
+      "Không dùng handler để nuốt lỗi; sửa gốc và dọn dẹp tài nguyên trước khi thoát"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "API của bạn gặp lỗi hết connection database khi tải tăng. Bạn điều tra và xử lý connection pool như thế nào?",
+    "expectedPoints": [
+      "Tổng pool size nhân số instance không được vượt max_connections của database",
+      "Tìm connection bị giữ lâu: transaction không đóng, query chậm, gọi ngoài trong transaction",
+      "Đặt timeout, giảm pool mỗi instance hoặc dùng pooler như PgBouncer, và giới hạn concurrency"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Làm sao scale ngang một Socket.IO gateway của NestJS lên nhiều instance mà client vẫn nhận đúng sự kiện?",
+    "expectedPoints": [
+      "Mỗi instance chỉ biết socket của mình nên cần adapter chung, ví dụ Redis adapter",
+      "Load balancer cần sticky session nếu còn dùng HTTP long-polling",
+      "State phiên đặt ngoài process (Redis hoặc database) để instance nào cũng phục vụ được"
+    ]
+  }
+]

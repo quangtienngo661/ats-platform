@@ -1,5 +1,6 @@
 "use client"
 
+import { thresholdRuleHint } from '@/components/ai-configuration/threshold-hint';
 import { CheckCircle, ChevronDown, ChevronUp, Copy, MoreHorizontal, Pencil, Save, Star, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { AnimatePresence } from 'motion/react';
@@ -189,7 +190,7 @@ export function ConfigCard({
                                 onWeightChange={(v) => setDraft({ ...draft, minimumScoreThreshold: v })}
                             >
                                 <p className="text-micro text-ink-3">
-                                    ≥ threshold + 20 → Hire &nbsp;·&nbsp; ≥ threshold → Interview &nbsp;·&nbsp; &lt; threshold → Reject
+                                    {thresholdRuleHint(shown.minimumScoreThreshold)}
                                 </p>
                             </WeightRow>
 

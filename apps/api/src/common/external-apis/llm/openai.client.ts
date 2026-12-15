@@ -5,6 +5,9 @@ import { LlmClient, LlmRequest, LlmResult, LlmTier } from './llm.types';
 
 const DEFAULT_MODEL_PRO = 'gpt-6.1-sol';
 const DEFAULT_MODEL_FLASH = 'gpt-6-luna';
+// text.format json_object is rejected (400) unless the INPUT mentions "json"; the instructions
+// do not count, and the prompts say it only there.
+const JSON_HINT = 'Respond with a JSON object.';
 
 @Injectable()
 export class OpenAiClient implements LlmClient {
@@ -37,7 +40,9 @@ export class OpenAiClient implements LlmClient {
             {
                 model,
                 instructions: req.systemPrompt,
-                input: req.content,
+                input: /json/i.test(req.content)
+                    ? req.content
+                    : `${req.content}\n\n${JSON_HINT}`,
                 text: { format: { type: 'json_object' } },
                 reasoning: { effort: req.reasoning },
             },

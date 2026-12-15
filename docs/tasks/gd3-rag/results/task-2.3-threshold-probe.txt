@@ -1,0 +1,52 @@
+# Task 2.3 / P0-C11 — real OpenAI probes, 12/12/2026
+# Run inside the dev ats-api container (AI_PROVIDER=openai, key from the container env, never printed).
+
+## probe-openai.mjs (docs/tasks/gd3-p0-ai-provider/results)
+OPENAI_API_KEY present: true
+
+[flash medium] ERROR model=gpt-6-luna effort=medium: status=400 message=400 Response input messages must contain the word 'json' in some form to use 'text.format' of type 'json_object'.
+
+[pro high] ERROR model=gpt-6.1-sol effort=high: status=400 message=400 Response input messages must contain the word 'json' in some form to use 'text.format' of type 'json_object'.
+
+[flash medium, no "JSON" anywhere] ERROR model=gpt-6-luna effort=medium: status=400 message=400 Response input messages must contain the word 'json' in some form to use 'text.format' of type 'json_object'.
+
+[embeddings] explicit dimensions=1536 → length: 1536 usage: {"prompt_tokens":19,"total_tokens":19}
+[embeddings] default (no dimensions)      → length: 1536
+[embeddings] cosine matrix (rows/cols = ["ReactJS","React.js","PostgreSQL","lập trình hướng đối tượng","OOP"])
+  ReactJS                     1.000  0.912  0.297  0.145  0.260
+  React.js                    0.912  1.000  0.271  0.145  0.210
+  PostgreSQL                  0.297  0.271  1.000  0.133  0.259
+  lập trình hướng đối tượng   0.145  0.145  0.133  1.000  0.280
+  OOP                         0.260  0.210  0.259  0.280  1.000
+[embeddings] cos(ReactJS, React.js)=0.912 > cos(ReactJS, PostgreSQL)=0.297 : true
+[embeddings] cos(lập trình hướng đối tượng, OOP)=0.280
+
+## probe-threshold.mjs (bare skill names)
+
+Same skill (should be HIGH):
+  0.912  ReactJS  ~  React.js
+  0.517  Node  ~  Node.js
+  0.917  PostgreSQL  ~  Postgres
+  0.280  lập trình hướng đối tượng  ~  OOP
+  0.499  cơ sở dữ liệu  ~  Database
+
+Different skill (should be LOW):
+  0.297  ReactJS  ~  PostgreSQL
+  0.662  Java  ~  JavaScript
+
+lowest "same" pair      : 0.280
+highest "different" pair: 0.662
+NO single threshold separates them; list the pairs that fail (the Vietnamese ones are the likely cause).
+Pairs below the default 0.8: Node  ~  Node.js | lập trình hướng đối tượng  ~  OOP | cơ sở dữ liệu  ~  Database
+
+## probe-synonyms (job skill embedded as name; synonyms, like buildEmbeddingText)
+same      0.492  [Node.js; Node; NodeJS] ~ [Node]
+same      0.793  [ReactJS; React; React.js] ~ [React.js]
+same      0.882  [PostgreSQL; Postgres] ~ [Postgres]
+same      0.672  [OOP; Object-oriented programming; lập trình hướng đối tượng] ~ [lập trình hướng đối tượng]
+same      0.747  [Database; cơ sở dữ liệu; SQL] ~ [cơ sở dữ liệu]
+different 0.662  [Java] ~ [JavaScript]
+different 0.573  [JavaScript; JS] ~ [Java]
+different 0.259  [ReactJS; React; React.js] ~ [PostgreSQL]
+different 0.390  [Node.js; Node; NodeJS] ~ [Java]
+usage: {"prompt_tokens":78,"total_tokens":78}

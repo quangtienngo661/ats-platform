@@ -1,5 +1,10 @@
-/** Used when SKILL_MATCH_THRESHOLD is not set. ASSUMPTION until the real-embedding probe (task 2.3) measures it. */
-export const DEFAULT_SKILL_MATCH_THRESHOLD = 0.8;
+/**
+ * Used when SKILL_MATCH_THRESHOLD is not set. From the real-embedding probe of 12/12/2026
+ * (docs/tasks/gd3-rag/results/task-2.3-threshold-probe.txt): no threshold separates "same skill"
+ * from "different skill" pairs (Node ~ Node.js 0.49, Java ~ JavaScript 0.66), so spellings and
+ * synonyms match as aliases first and the vector is only a fallback, kept strict.
+ */
+export const DEFAULT_SKILL_MATCH_THRESHOLD = 0.85;
 
 export interface SkillMatch {
     skillId: string;
@@ -24,8 +29,10 @@ export interface JobSkillVector {
     skillId: string;
     name: string;
     isRequired: boolean;
-    /** Null while the skill has no embedding yet; it then matches by name only. */
+    /** Null while the skill has no embedding yet; it then matches by name or synonym only. */
     vector: number[] | null;
+    /** Other names of the skill (Skill.synonyms); entries that are not text are ignored. */
+    synonyms?: unknown[];
 }
 
 export function cosine(a: number[], b: number[]): number {
@@ -45,9 +52,14 @@ export function cosine(a: number[], b: number[]): number {
 
 const normalise = (text: string) => text.trim().toLowerCase();
 
+/** "React.js", "react js" and "REACT-JS" are one spelling; "Java" and "JavaScript" stay two. */
+const aliasKey = (text: string) => text.normalize('NFC').toLowerCase().replace(/[\s._-]+/g, '');
+
 /**
- * Which skills of a job posting the CV covers. A job skill is matched when at least one CV skill has
- * cosine similarity >= threshold with it (so a similarity exactly at the threshold matches). Several
+ * Which skills of a job posting the CV covers. A job skill is matched, with similarity 1, when a CV
+ * skill is its name or one of its synonyms spelt another way (case, spaces, dots, dashes); otherwise
+ * when at least one CV skill has cosine similarity >= threshold with it (so a similarity exactly at
+ * the threshold matches). Several
  * CV skills matching one job skill count once, named by the closest. Pure: every similarity is passed in
  * as a vector, so the boundaries can be tested without a database or an API.
  */
@@ -91,10 +103,15 @@ function closestCvSkill(
     jobSkill: JobSkillVector,
     threshold: number,
 ): { text: string; similarity: number } | null {
-    if (jobSkill.vector === null) {
-        const sameName = cvSkills.find((skill) => normalise(skill.text) === normalise(jobSkill.name));
-        return sameName ? { text: sameName.text, similarity: 1 } : null;
-    }
+    const aliases = new Set(
+        [jobSkill.name, ...(jobSkill.synonyms ?? [])]
+            .filter((alias): alias is string => typeof alias === 'string')
+            .map(aliasKey)
+            .filter(Boolean),
+    );
+    const sameSkill = cvSkills.find((skill) => aliases.has(aliasKey(skill.text)));
+    if (sameSkill) return { text: sameSkill.text, similarity: 1 };
+    if (jobSkill.vector === null) return null;
 
     let best: { text: string; similarity: number } | null = null;
     for (const skill of cvSkills) {

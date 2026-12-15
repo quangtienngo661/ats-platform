@@ -105,6 +105,33 @@ describe('InterviewGenerationProcessor', () => {
         expect(prisma.interviewSession.update).not.toHaveBeenCalled();
     });
 
+    // OpenAI's json_object mode cannot return a root array, so the model wraps the questions in an object.
+    it.each([
+        ['questions', { questions: tenQuestions }],
+        ['any key name', { items: tenQuestions }],
+    ])('accepts the questions wrapped in an object with one array (%s)', async (_label, answer) => {
+        const tx = createPrismaTransactionMock();
+        llmService.generateInterviewQuestions.mockResolvedValue(answer);
+        prisma.$transaction.mockImplementation((callback: any) => callback(tx));
+
+        await processor.process(buildJob(0));
+
+        const saved = tx.interviewQnA.createMany.mock.calls[0][0].data;
+        expect(saved).toHaveLength(10);
+        expect(saved[9]).toEqual(expect.objectContaining({ orderIndex: 10, questionText: 'Question 10' }));
+    });
+
+    it.each([
+        ['two arrays', { questions: tenQuestions, extra: tenQuestions }],
+        ['no array', { questions: 'none' }],
+        ['null', null],
+    ])('rejects an answer that is not one array of questions (%s)', async (_label, answer) => {
+        llmService.generateInterviewQuestions.mockResolvedValue(answer);
+
+        await expect(processor.process(buildJob(0, 3))).rejects.toThrow('AI chỉ tạo được 0 câu hỏi thay vì 10 câu');
+        expect(prisma.interviewSession.update).not.toHaveBeenCalled();
+    });
+
     describe('question bank (R14, R15, C11, E6, C12)', () => {
         const bankQuestion = (n: number) => ({
             questionId: `bank-${n}`,

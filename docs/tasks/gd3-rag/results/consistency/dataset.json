@@ -1,0 +1,102 @@
+[
+  {
+    "pairId": "p1",
+    "fit": "mạnh",
+    "job": "be",
+    "applicationId": "bbc09da2-f0ee-464b-802c-4606da4d8dac",
+    "cvId": "1f85cfe2-be81-478b-8b3b-f5c56c047be9",
+    "screeningId": "0affde87-8eae-4e30-8478-cc30cd113b5a",
+    "cvParsedDataId": "d06fd173-8a16-44fa-8bfd-aff1144901dd",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p2",
+    "fit": "khá",
+    "job": "be",
+    "applicationId": "440c6782-f8c1-4e07-857a-de3b186221c0",
+    "cvId": "48af68a1-b305-4861-8d4d-f849ee66e473",
+    "screeningId": "f0d042b9-e591-4117-8de5-1b0f6d550fd3",
+    "cvParsedDataId": "da13cda3-74b2-422e-80e9-591a9c8a9824",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p3",
+    "fit": "trung bình",
+    "job": "be",
+    "applicationId": "b72c45d9-1f58-4d05-85ad-c05f41e80dff",
+    "cvId": "c9c0158d-0fb1-49d1-8e72-583be81a645a",
+    "screeningId": "3ee12e23-faf1-45fe-899d-70072c760a7a",
+    "cvParsedDataId": "8c99f650-2ac7-4a91-88b6-b5013ff30be2",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p4",
+    "fit": "yếu",
+    "job": "be",
+    "applicationId": "8a6d6e42-077d-4b88-869e-daad42da1bd3",
+    "cvId": "1f78d5c0-29f8-4cf5-8620-f4c301441b5a",
+    "screeningId": "a56b906e-5538-4fac-8619-2ada1e3e0d76",
+    "cvParsedDataId": "5c0648b4-b33b-4d75-8070-50669683f53c",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p5",
+    "fit": "lệch hẳn",
+    "job": "be",
+    "applicationId": "c5171b92-84ad-45a4-8d99-4db993b45c8a",
+    "cvId": "7d229b68-3809-4a27-8ae0-dba16b5efcb0",
+    "screeningId": "3327715f-558d-4297-84ea-231afe7edb93",
+    "cvParsedDataId": "aded2fca-e3b5-4286-8345-d8d1a5ae6e98",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p6",
+    "fit": "mạnh",
+    "job": "fe",
+    "applicationId": "cccb574a-8c6f-4e50-83b7-59da95f37e64",
+    "cvId": "09b50c9b-989d-4ecd-89b9-794604c95320",
+    "screeningId": "d7099f2b-221d-46b7-88eb-3c2e9577afb5",
+    "cvParsedDataId": "4da601df-d138-4980-8515-8b8fcb2c83f5",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p7",
+    "fit": "khá",
+    "job": "fe",
+    "applicationId": "fe32a04c-28ea-453c-8c0c-33ee89dd236c",
+    "cvId": "5c9801fd-491e-4cec-8670-52d77328f23b",
+    "screeningId": "14da4344-8444-410a-87f3-d334c307b431",
+    "cvParsedDataId": "0095b5f1-1958-48d1-8379-2d724c05cdb3",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p8",
+    "fit": "trung bình",
+    "job": "fe",
+    "applicationId": "df86830e-ffb8-4651-83ca-42a86c5c6cac",
+    "cvId": "b9e4e4fd-afd8-4478-8f3c-3b0a1a515886",
+    "screeningId": "e3b92e42-9fe0-4201-854d-ae5ff0fe7935",
+    "cvParsedDataId": "5b063c47-ce7c-49f0-89dd-c81eee28a423",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p9",
+    "fit": "yếu",
+    "job": "fe",
+    "applicationId": "655d2919-c1e1-4131-8ba2-c0f447ba353d",
+    "cvId": "2e958d25-d8aa-4a24-861e-e7c461cf2b03",
+    "screeningId": "e3e09316-c56e-4d81-8b03-061d091328f7",
+    "cvParsedDataId": "8196c09d-31c9-4ae8-86d9-4552d96893c6",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  },
+  {
+    "pairId": "p10",
+    "fit": "lệch hẳn",
+    "job": "fe",
+    "applicationId": "dc84d843-2f3b-46c9-8655-2997ede645de",
+    "cvId": "ec937069-ac9c-41eb-8e67-75340c36721f",
+    "screeningId": "bb64f23b-2fe4-4c78-8ea0-ea1b1206ef6d",
+    "cvParsedDataId": "9ae8df7d-7609-473c-84ad-d5dc1ce537eb",
+    "configId": "d263cd99-07f7-490e-82c3-f0b2483e8b82"
+  }
+]

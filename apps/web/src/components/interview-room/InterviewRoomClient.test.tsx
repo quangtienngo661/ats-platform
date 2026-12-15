@@ -32,9 +32,10 @@ vi.mock('@livekit/components-react', () => ({
     livekit.roomProps = props;
     return <div data-testid="room">{props.children}</div>;
   },
-  VideoConference: () => <p>Hội nghị video</p>,
 }));
 vi.mock('@livekit/components-styles', () => ({}));
+// The call itself is the room's own Vietnamese conference, not LiveKit's English prefab.
+vi.mock('./RoomConference', () => ({ RoomConference: () => <p>Hội nghị video</p> }));
 
 vi.mock('@/servers/interviews/interview-room.action', () => ({ admitCandidateAction: vi.fn() }));
 vi.mock('@/stores/useSocketStore', () => ({

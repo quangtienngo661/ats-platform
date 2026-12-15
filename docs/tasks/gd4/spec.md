@@ -64,7 +64,7 @@ phỏng vấn, thông báo khi phòng họp sẵn sàng). Quyết định: D13�
 | R11 | `GET /applications/job/:jobId/copilot` trả `{ [applicationId]: Suggestion }` cho mọi đơn của tin mà caller xem được (cùng phạm vi `board/:jobId`); bỏ đơn có gợi ý đã bị bỏ qua với cùng `key`. |
 | R12 | `POST /applications/:id/copilot/apply { key }`: tính lại gợi ý; `key` khác → 409 "Gợi ý đã thay đổi, hãy tải lại"; action không phải `move_status`/`run_screening` → 400. `move_status` gọi `ApplicationsService.updateStatus` (FSM, lịch sử, thông báo ứng viên như cũ, `notes = "Áp dụng gợi ý co-pilot: <title>"`); `run_screening` gọi luồng `trigger-screening` sẵn có. Ghi `CopilotDecision(accepted)`. |
 | R13 | `POST /applications/:id/copilot/dismiss { key }` ghi `CopilotDecision(dismissed)`; gợi ý ẩn cho tới khi `key` đổi (trạng thái hoặc `currentStageSince` đổi). |
-| R14 | `POST /applications/:id/copilot/explain` gọi `LlmService.explainSuggestion` (tier flash, loại log `copilot`) với dữ kiện đã tính, trả 2–4 câu tiếng Việt; LLM lỗi hoặc thiếu key → 503 "Chưa tạo được giải thích, hãy dùng các lý do bên dưới". Không lưu kết quả. |
+| R14 | `POST /applications/:id/copilot/explain` gọi `LlmService.explainSuggestion` (tier flash, loại log `copilot`) với dữ kiện đã tính, trả 2–4 câu tiếng Việt; LLM lỗi hoặc thiếu key → 503 "Chưa tạo được giải thích. Dùng các lý do ở trên.". Không lưu kết quả. |
 | R15 | Web: thẻ Kanban hiện dòng "Gợi ý: <title>" (màu nhấn) khi có gợi ý; bấm mở dialog: lý do, nút chính theo action ("Áp dụng" / "Chạy sàng lọc" / "Đặt lịch" / "Mở hồ sơ"), "Bỏ qua", "AI giải thích". Áp dụng xong → làm mới board. |
 | R16 | Quyền: recruiter (phạm vi phòng ban như Kanban), org_admin, admin. Ứng viên không gọi được. |
 

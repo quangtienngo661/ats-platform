@@ -1,0 +1,409 @@
+[
+  {
+    "difficulty": "easy",
+    "questionText": "Primary key và foreign key khác nhau thế nào, và mỗi loại đảm bảo điều gì cho dữ liệu?",
+    "expectedPoints": [
+      "Primary key định danh duy nhất mỗi dòng, không NULL, mỗi bảng chỉ có một",
+      "Foreign key tham chiếu tới key của bảng khác, đảm bảo referential integrity",
+      "Không thể chèn giá trị không tồn tại ở bảng cha"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "INNER JOIN và LEFT JOIN khác nhau như thế nào? Cho một ví dụ khi bạn bắt buộc phải dùng LEFT JOIN.",
+    "expectedPoints": [
+      "INNER JOIN chỉ trả các dòng khớp ở cả hai bảng",
+      "LEFT JOIN giữ mọi dòng bảng trái, cột bảng phải là NULL nếu không khớp",
+      "Ví dụ: liệt kê tất cả job kể cả job chưa có ứng viên"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "WHERE và HAVING khác nhau ở điểm nào?",
+    "expectedPoints": [
+      "WHERE lọc từng dòng trước khi GROUP BY",
+      "HAVING lọc các nhóm sau khi aggregate, dùng được hàm như COUNT, SUM",
+      "Điều kiện không cần aggregate nên đặt ở WHERE cho hiệu quả"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Khi dùng GROUP BY, vì sao không thể SELECT một cột không nằm trong GROUP BY và không nằm trong hàm aggregate?",
+    "expectedPoints": [
+      "Mỗi nhóm gồm nhiều dòng, cột đó có nhiều giá trị nên không xác định được giá trị trả về",
+      "PostgreSQL báo lỗi; cần thêm cột vào GROUP BY hoặc bọc bằng aggregate",
+      "Ngoại lệ: cột phụ thuộc hàm vào primary key đã nằm trong GROUP BY"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "UNIQUE constraint khác PRIMARY KEY như thế nào?",
+    "expectedPoints": [
+      "Một bảng chỉ có một primary key nhưng có thể có nhiều UNIQUE",
+      "Primary key không cho NULL",
+      "Trong PostgreSQL, cột UNIQUE vẫn cho phép nhiều giá trị NULL"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Kể tên các loại constraint thường dùng và nói vì sao nên đặt ràng buộc ở database chứ không chỉ ở code ứng dụng.",
+    "expectedPoints": [
+      "NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY, DEFAULT",
+      "Database là lớp bảo vệ cuối cùng, nhiều service hoặc script cùng ghi dữ liệu",
+      "Validation ở ứng dụng có thể bị bỏ qua hoặc gặp race condition"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Normalization là gì và mục đích của nó? Giải thích ngắn gọn 1NF, 2NF, 3NF.",
+    "expectedPoints": [
+      "Tổ chức bảng để giảm dư thừa và tránh lỗi update, insert, delete anomaly",
+      "1NF: giá trị nguyên tử, không có nhóm lặp",
+      "2NF: không phụ thuộc một phần vào composite key; 3NF: không phụ thuộc bắc cầu vào cột không phải key"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Quan hệ many-to-many giữa ứng viên và kỹ năng được thiết kế trong database quan hệ như thế nào?",
+    "expectedPoints": [
+      "Dùng bảng trung gian (junction table) chứa foreign key tới cả hai bảng",
+      "Primary key là composite của hai foreign key, hoặc thêm unique constraint",
+      "Có thể thêm cột riêng của quan hệ như số năm kinh nghiệm"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "DELETE, TRUNCATE và DROP TABLE khác nhau thế nào?",
+    "expectedPoints": [
+      "DELETE xóa từng dòng theo điều kiện, ghi log từng dòng, kích hoạt trigger",
+      "TRUNCATE xóa toàn bộ dòng nhanh, không có WHERE",
+      "DROP xóa luôn cấu trúc bảng; trong PostgreSQL TRUNCATE và DROP đều có thể rollback trong transaction"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "UNION và UNION ALL khác nhau thế nào, và khi nào nên chọn cái nào?",
+    "expectedPoints": [
+      "UNION loại bỏ dòng trùng nên phải sort hoặc hash, chậm hơn",
+      "UNION ALL giữ mọi dòng, nhanh hơn",
+      "Dùng UNION ALL khi chắc chắn không trùng hoặc chấp nhận trùng"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "COUNT(*) và COUNT(tên_cột) cho kết quả khác nhau khi nào?",
+    "expectedPoints": [
+      "COUNT(*) đếm mọi dòng của nhóm",
+      "COUNT(cột) bỏ qua các dòng có giá trị NULL ở cột đó",
+      "COUNT(DISTINCT cột) đếm giá trị khác nhau, cũng bỏ NULL"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Vì sao `WHERE cột = NULL` không trả về kết quả mong muốn? Phải viết thế nào cho đúng?",
+    "expectedPoints": [
+      "NULL nghĩa là không xác định, so sánh với NULL cho kết quả UNKNOWN chứ không phải TRUE",
+      "Dùng IS NULL hoặc IS NOT NULL",
+      "Có thể dùng IS DISTINCT FROM để so sánh coi NULL như một giá trị"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "ON DELETE CASCADE, SET NULL và RESTRICT của foreign key khác nhau thế nào? Khi nào dùng cái nào?",
+    "expectedPoints": [
+      "CASCADE xóa theo các dòng con, SET NULL gán NULL cho cột tham chiếu, RESTRICT chặn việc xóa",
+      "CASCADE hợp với dữ liệu phụ thuộc hoàn toàn cha, ví dụ các dòng chi tiết của đơn",
+      "Dữ liệu quan trọng, cần lưu vết thì dùng RESTRICT, tránh xóa dây chuyền ngoài ý muốn"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "FULL OUTER JOIN trả về những dòng nào, và bạn dùng nó trong tình huống nào?",
+    "expectedPoints": [
+      "Trả mọi dòng của cả hai bảng, phía không khớp là NULL",
+      "Dùng để so sánh hai tập dữ liệu, tìm bản ghi chỉ có ở một bên",
+      "Ví dụ: đối soát dữ liệu giữa hai hệ thống"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Surrogate key và natural key khác nhau thế nào? Bạn thường chọn loại nào làm primary key và vì sao?",
+    "expectedPoints": [
+      "Natural key mang nghĩa nghiệp vụ như email; surrogate key là id tự sinh, không mang nghĩa",
+      "Natural key có thể đổi giá trị hoặc không thật sự duy nhất",
+      "Surrogate key ổn định, gọn cho foreign key; vẫn nên thêm UNIQUE trên natural key"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Trong PostgreSQL, B-tree index và Hash index khác nhau thế nào, và khi nào dùng mỗi loại?",
+    "expectedPoints": [
+      "B-tree hỗ trợ =, <, >, BETWEEN, ORDER BY và prefix LIKE, là loại mặc định",
+      "Hash index chỉ hỗ trợ so sánh bằng, không dùng cho range hay sort",
+      "B-tree phù hợp gần như mọi trường hợp; hash hiếm khi đáng dùng"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Với composite index trên (a, b, c), thứ tự cột ảnh hưởng thế nào tới việc index được dùng? Bạn quyết định thứ tự ra sao?",
+    "expectedPoints": [
+      "Index dùng hiệu quả khi truy vấn lọc theo tiền tố bên trái: a, (a,b), (a,b,c)",
+      "Lọc chỉ theo b hoặc c thường không tận dụng được index tốt",
+      "Đặt cột lọc bằng trước, cột range sau, cân nhắc selectivity và nhu cầu sort"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Bạn đọc kết quả EXPLAIN ANALYZE như thế nào để tìm nguyên nhân một câu query chậm?",
+    "expectedPoints": [
+      "So sánh estimated rows với actual rows, lệch nhiều thì statistics sai",
+      "Chú ý Seq Scan trên bảng lớn, loại join, Sort tràn ra disk",
+      "EXPLAIN ANALYZE chạy query thật nên cần cẩn thận với câu lệnh ghi dữ liệu"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "N+1 query là gì, vì sao nó nguy hiểm và có những cách nào để khắc phục?",
+    "expectedPoints": [
+      "Một query lấy danh sách rồi chạy thêm N query cho từng phần tử, tốn nhiều round trip",
+      "Khắc phục: JOIN hoặc eager loading, hoặc batch bằng WHERE id IN (...)",
+      "Phát hiện bằng query log hoặc công cụ APM"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "ACID là gì? Giải thích từng thuộc tính bằng một ví dụ chuyển tiền giữa hai tài khoản.",
+    "expectedPoints": [
+      "Atomicity: trừ và cộng tiền cùng thành công hoặc cùng bị rollback",
+      "Consistency: giữ các ràng buộc, ví dụ số dư không âm",
+      "Isolation: giao dịch đồng thời không thấy trạng thái dở dang của nhau",
+      "Durability: đã commit thì không mất, nhờ WAL"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Non-repeatable read và phantom read khác nhau thế nào? Isolation level nào của PostgreSQL ngăn được chúng?",
+    "expectedPoints": [
+      "Non-repeatable read: đọc lại cùng một dòng thì giá trị đã bị transaction khác sửa",
+      "Phantom read: chạy lại cùng điều kiện thì xuất hiện hoặc mất dòng",
+      "Read Committed không ngăn cả hai; Repeatable Read của PostgreSQL ngăn cả hai nhờ snapshot",
+      "Read Uncommitted trong PostgreSQL hoạt động như Read Committed"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Soft delete là gì? Nêu ưu nhược điểm và vấn đề với unique constraint khi dùng soft delete.",
+    "expectedPoints": [
+      "Đánh dấu deleted_at thay vì xóa thật, giữ được lịch sử và khôi phục dễ",
+      "Mọi query phải lọc bản ghi đã xóa, dễ quên; dữ liệu phình dần",
+      "Unique cần partial unique index: UNIQUE ... WHERE deleted_at IS NULL"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Bạn quản lý database migration như thế nào để thay đổi schema an toàn giữa các môi trường?",
+    "expectedPoints": [
+      "Migration là file có version, lưu trong git, chạy theo thứ tự bằng công cụ như Prisma Migrate",
+      "Không sửa tay trên database đang chạy; migration đã áp dụng thì không sửa lại",
+      "Thay đổi phải tương thích với code phiên bản cũ và có kế hoạch rollback"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Covering index và index-only scan là gì? Khi nào chúng giúp ích?",
+    "expectedPoints": [
+      "Index chứa đủ cột mà query cần nên không phải đọc bảng (heap)",
+      "Dùng INCLUDE để thêm cột vào index mà không dùng làm khóa tìm kiếm",
+      "Cần visibility map cập nhật nhờ VACUUM, nếu không vẫn phải đọc heap"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Có index nhưng PostgreSQL vẫn không dùng nó. Những nguyên nhân thường gặp là gì?",
+    "expectedPoints": [
+      "Áp hàm lên cột, ví dụ WHERE lower(email) = ..., trừ khi có expression index",
+      "LIKE '%abc' có wildcard đầu, hoặc kiểu dữ liệu không khớp phải ép kiểu",
+      "Điều kiện kém chọn lọc nên planner thấy Seq Scan rẻ hơn, hoặc statistics lỗi thời"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "GIN index là gì và dùng cho những kiểu dữ liệu hoặc truy vấn nào trong PostgreSQL?",
+    "expectedPoints": [
+      "Inverted index, ánh xạ từng phần tử bên trong giá trị tới các dòng chứa nó",
+      "Dùng cho jsonb, array, full-text search (tsvector)",
+      "Đọc nhanh nhưng ghi chậm và index lớn hơn B-tree"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "So sánh OFFSET pagination và keyset pagination. Vì sao OFFSET chậm khi trang sâu?",
+    "expectedPoints": [
+      "OFFSET phải quét rồi bỏ qua N dòng đầu, càng sâu càng chậm",
+      "Keyset dùng điều kiện WHERE (cột sort) > giá trị cuối trang trước, tận dụng index",
+      "Keyset không nhảy tới trang bất kỳ được, cần cột sort duy nhất hoặc thêm id để phá hòa"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Window function khác GROUP BY ở điểm nào? Cho ví dụ dùng ROW_NUMBER hoặc RANK.",
+    "expectedPoints": [
+      "GROUP BY gộp nhiều dòng thành một, window function giữ nguyên từng dòng",
+      "Dùng OVER (PARTITION BY ... ORDER BY ...)",
+      "Ví dụ: lấy ứng viên điểm cao nhất của mỗi job bằng ROW_NUMBER"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Optimistic locking và pessimistic locking khác nhau thế nào? Khi nào chọn cách nào?",
+    "expectedPoints": [
+      "Pessimistic: khóa dòng ngay bằng SELECT ... FOR UPDATE, người khác phải chờ",
+      "Optimistic: dùng cột version, UPDATE ... WHERE version = x, thất bại thì retry hoặc báo lỗi",
+      "Optimistic hợp khi xung đột hiếm; pessimistic hợp khi xung đột nhiều và chi phí retry cao"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Chọn UUID hay bigint tự tăng làm primary key? Nêu trade-off.",
+    "expectedPoints": [
+      "bigint nhỏ gọn, chèn tuần tự nên B-tree index hiệu quả",
+      "UUID tạo được ở client hoặc nhiều nơi, khó đoán, thuận lợi khi gộp dữ liệu",
+      "UUIDv4 ngẫu nhiên gây phân mảnh index; UUIDv7 có thứ tự thời gian giảm vấn đề này"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "MVCC trong PostgreSQL hoạt động thế nào, và vì sao reader không chặn writer?",
+    "expectedPoints": [
+      "Mỗi UPDATE tạo phiên bản dòng mới, bản cũ vẫn còn cho các snapshot đang đọc",
+      "Mỗi transaction thấy dữ liệu theo snapshot dựa trên transaction id",
+      "Bản cũ chết (dead tuple) được dọn bởi VACUUM, nếu không sẽ gây table bloat"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Deadlock xảy ra như thế nào trong database? Làm sao phát hiện và giảm thiểu nó?",
+    "expectedPoints": [
+      "Hai transaction giữ lock và chờ lock của nhau, tạo vòng chờ",
+      "PostgreSQL tự phát hiện và hủy một transaction, ứng dụng cần retry",
+      "Phòng tránh: khóa theo thứ tự nhất quán, giữ transaction ngắn, khóa sớm bằng FOR UPDATE"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "SELECT ... FOR UPDATE SKIP LOCKED dùng để làm gì? Cho ví dụ dùng nó xây dựng job queue trên PostgreSQL.",
+    "expectedPoints": [
+      "Bỏ qua các dòng đang bị transaction khác khóa thay vì chờ",
+      "Nhiều worker cùng lấy job mà không giẫm lên nhau và không bị block",
+      "Cần cập nhật trạng thái trong cùng transaction; đánh đổi là không bảo đảm thứ tự nghiêm ngặt"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Serializable isolation level trong PostgreSQL hoạt động thế nào và ứng dụng cần xử lý gì khi dùng nó?",
+    "expectedPoints": [
+      "Dùng Serializable Snapshot Isolation, theo dõi các phụ thuộc đọc-ghi để phát hiện bất thường",
+      "Ngăn được write skew mà Repeatable Read không ngăn được",
+      "Transaction có thể bị hủy với serialization_failure (40001), ứng dụng phải retry"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Table partitioning trong PostgreSQL là gì? Khi nào nên dùng và nó mang lại lợi ích cùng hạn chế nào?",
+    "expectedPoints": [
+      "Chia bảng lớn thành các partition theo range, list hoặc hash",
+      "Lợi ích: partition pruning khi lọc theo partition key, xóa dữ liệu cũ bằng DROP partition",
+      "Hạn chế: unique constraint phải chứa partition key, query không lọc theo key vẫn quét mọi partition"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Khi nào bạn chấp nhận denormalization? Phân tích trade-off và cách giữ dữ liệu nhất quán.",
+    "expectedPoints": [
+      "Chấp nhận khi đọc nhiều hơn ghi và JOIN trở thành điểm nghẽn đã đo được",
+      "Đánh đổi: dữ liệu trùng lặp, ghi phức tạp hơn, nguy cơ lệch dữ liệu",
+      "Giữ nhất quán bằng trigger, materialized view hoặc cập nhật trong cùng transaction"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Thiết kế dữ liệu multi-tenant cho một hệ thống SaaS: so sánh các mô hình shared schema, schema per tenant và database per tenant.",
+    "expectedPoints": [
+      "Shared schema với cột tenant_id: rẻ, dễ vận hành nhưng cách ly yếu, noisy neighbor",
+      "Schema hoặc database per tenant: cách ly, backup riêng tốt hơn; migration và chi phí tăng theo tenant",
+      "Chọn theo số lượng tenant, yêu cầu bảo mật và tuân thủ"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Row-Level Security trong PostgreSQL là gì và nó giúp gì cho multi-tenant? Cần lưu ý gì khi dùng?",
+    "expectedPoints": [
+      "Policy gắn với bảng, tự thêm điều kiện lọc theo tenant vào mọi query",
+      "Giảm rủi ro quên WHERE tenant_id trong code ứng dụng",
+      "Superuser luôn bỏ qua RLS, owner bỏ qua trừ khi FORCE; truyền tenant qua biến session"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Làm sao thêm một cột NOT NULL vào bảng hàng trăm triệu dòng mà không gây downtime?",
+    "expectedPoints": [
+      "Thêm cột nullable (hoặc có default hằng số, PostgreSQL 11+ không rewrite bảng) rồi backfill theo từng batch",
+      "Thêm CHECK (cột IS NOT NULL) NOT VALID, sau đó VALIDATE CONSTRAINT rồi mới SET NOT NULL",
+      "Triển khai theo expand-contract để code cũ và mới cùng chạy được"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Tạo index trên bảng lớn đang chạy production sao cho không chặn ghi? Cần lưu ý điều gì?",
+    "expectedPoints": [
+      "Dùng CREATE INDEX CONCURRENTLY, không khóa ghi nhưng chậm hơn và không chạy trong transaction",
+      "Nếu thất bại sẽ để lại index INVALID, cần xóa và tạo lại",
+      "Đặt lock_timeout cho các lệnh DDL khác để tránh xếp hàng chặn toàn bộ truy vấn"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Replication lag là gì? Với read replica bất đồng bộ, bạn xử lý vấn đề đọc dữ liệu cũ (stale read) như thế nào?",
+    "expectedPoints": [
+      "Replica nhận WAL chậm hơn primary nên có thể thấy dữ liệu cũ",
+      "Giải pháp: read-your-writes bằng cách đọc từ primary sau khi ghi, hoặc chờ replica đạt LSN cần thiết",
+      "Synchronous replication giảm lag nhưng tăng latency ghi và giảm availability"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Table bloat trong PostgreSQL là gì, vì sao xảy ra và bạn xử lý, giám sát nó thế nào?",
+    "expectedPoints": [
+      "Dead tuple từ UPDATE và DELETE chiếm chỗ, bảng và index phình to, scan chậm",
+      "Autovacuum dọn dead tuple, cần tinh chỉnh ngưỡng cho bảng ghi nhiều",
+      "VACUUM thường không trả đĩa cho hệ điều hành; VACUUM FULL khóa bảng, pg_repack ít gián đoạn hơn"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Một transaction chạy rất lâu gây ra những vấn đề gì cho cả database và các lần migration?",
+    "expectedPoints": [
+      "Giữ snapshot cũ nên VACUUM không dọn được dead tuple, gây bloat",
+      "Giữ lock, chặn DDL; DDL đang chờ lại chặn mọi query phía sau nó",
+      "Phát hiện qua pg_stat_activity; đặt statement_timeout và idle_in_transaction_session_timeout"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Sharding khác partitioning thế nào? Chọn shard key ra sao và hệ quả với truy vấn cùng transaction giữa các shard?",
+    "expectedPoints": [
+      "Partitioning chia bảng trong một server, sharding phân tán dữ liệu qua nhiều server",
+      "Shard key cần phân bố đều, tránh hot shard và phù hợp truy vấn chính",
+      "Join và transaction xuyên shard khó và đắt, resharding phức tạp"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Bạn cần ghi dữ liệu vào database và gửi một message sang hệ thống khác một cách đáng tin cậy. Transactional outbox pattern giải quyết vấn đề này thế nào?",
+    "expectedPoints": [
+      "Dual write (ghi DB rồi publish) có thể thất bại một nửa, gây lệch dữ liệu",
+      "Ghi message vào bảng outbox trong cùng transaction với dữ liệu nghiệp vụ",
+      "Tiến trình riêng đọc outbox rồi publish; bảo đảm at-least-once nên consumer phải idempotent"
+    ]
+  }
+]

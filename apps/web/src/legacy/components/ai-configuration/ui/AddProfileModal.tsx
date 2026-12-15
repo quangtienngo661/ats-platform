@@ -1,5 +1,6 @@
 'use client'
 
+import { thresholdRuleHint } from '@/components/ai-configuration/threshold-hint';
 import { AccessibleDialog, DialogOverlay, DialogContent } from '@/legacy/components/common/AccessibleDialog';
 
 import { useState, useActionState, useEffect, useRef } from 'react';
@@ -271,7 +272,7 @@ export function AddProfileModal({
                                 onChange={(e) => setThreshold(parseInt(e.target.value))}
                                 className="w-full" style={{ accentColor: '#D2691E' }} />
                             <p className="text-[11px] text-[#AEAEB2]">
-                                ≥ threshold + 20 → Hire &nbsp;·&nbsp; ≥ threshold → Interview &nbsp;·&nbsp; &lt; threshold → Reject
+                                {thresholdRuleHint(threshold)}
                             </p>
                         </div>
                     </div>

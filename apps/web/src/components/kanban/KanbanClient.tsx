@@ -18,6 +18,7 @@ import { useKanBanStore } from '@/stores/useKanbanStore';
 import { useSocketStore } from '@/stores/useSocketStore';
 import { boardToCandidates } from './kanban-mappers';
 import { CopilotSuggestionDialog } from './CopilotSuggestionDialog';
+import { RejectApplicationDialog } from './RejectApplicationDialog';
 import { getCopilotSuggestionsAction } from '@/servers/applications/copilot.action';
 import type { ICopilotSuggestion } from '@/types/interfaces/copilot.interface';
 import { Avatar, Button, EmptyState, Sheet } from '@/components/ui';
@@ -43,6 +44,8 @@ export default function KanbanClient({
   const [query, ] = useState('');
   const [showCancelled, setShowCancelled] = useState(false);
   const [showScreeningModal, setShowScreeningModal] = useState<string | null>(null);
+  // A rejection emails the candidate at once, so it waits here for the recruiter to confirm.
+  const [rejectingId, setRejectingId] = useState<string | null>(null);
   // Which card's "Tùy chọn" button takes focus next (WCAG 2.4.3): a card moved from its menu remounts in its new
   // column, and a dialog's opener can disappear, so focus would otherwise fall to <body>.
   const [focusRequest, setFocusRequest] = useState<{ id: string; when: MenuFocusRequest } | null>(null);
@@ -71,7 +74,7 @@ export default function KanbanClient({
     if (id) setFocusRequest({ id, when: 'if-lost' });
   };
 
-  const handleDropToColumn = (id: string, stage: Stage) => {
+  const handleDropToColumn = (id: string, stage: Stage, confirmedReject?: { note?: string }) => {
     const prevCandidate = candidates.find(c => c.id === id);
     if (!prevCandidate) return;
     if (prevCandidate.stage === stage) return; // Nếu thả đúng cột cũ thì không làm gì
@@ -103,6 +106,11 @@ export default function KanbanClient({
       return;
     }
 
+    if (stage === 'rejected' && !confirmedReject) {
+      setRejectingId(id);
+      return;
+    }
+
     const prevStage = prevCandidate.stage;
     const prevDaysInStage = prevCandidate.daysInStage;
 
@@ -125,7 +133,10 @@ export default function KanbanClient({
     }
 
     // 2. Gọi API thật ngay lập tức
-    updateApplicationStatusAction(id, stage).then(result => {
+    const request = stage === 'rejected'
+      ? updateApplicationStatusAction(id, stage, false, confirmedReject?.note)
+      : updateApplicationStatusAction(id, stage);
+    request.then(result => {
       if (!result.success) {
         toast.error("Lỗi", "Cập nhật thất bại, vui lòng thử lại");
         setCandidates(prev => prev.map(c => c.id === id ? { ...c, stage: prevStage, daysInStage: prevDaysInStage } : c));
@@ -329,6 +340,25 @@ export default function KanbanClient({
                 return next;
               });
               closeSuggestion();
+            }}
+          />
+        )}
+
+        {rejectingId && (
+          <RejectApplicationDialog
+            candidateName={candidates.find(c => c.id === rejectingId)?.name || ''}
+            onCancel={() => {
+              const id = rejectingId;
+              setRejectingId(null);
+              setFocusRequest({ id, when: 'if-lost' });
+            }}
+            onConfirm={(note) => {
+              const id = rejectingId;
+              setRejectingId(null);
+              handleDropToColumn(id, 'rejected', { note });
+              // The dialog returns focus to its opener, the card's old copy still animating out, in a 0 ms
+              // timeout scheduled as it unmounts. Follow the moved card once that has run.
+              window.setTimeout(() => window.setTimeout(() => setFocusRequest({ id, when: 'now' }), 0), 0);
             }}
           />
         )}

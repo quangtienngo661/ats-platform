@@ -155,11 +155,52 @@ describe('Kanban — "Chuyển sang vòng…" menu', () => {
     await waitFor(() => expect(trigger).toHaveFocus());
   });
 
-  describe('focus after a move (WCAG 2.4.3)', () => {
-    it('follows the moved card: its "Tùy chọn" in the new column has focus', async () => {
+  describe('rejecting asks first, because the candidate is emailed at once', () => {
+    it('opens a confirmation naming the candidate and the email, and sends nothing yet', async () => {
       await moveTo('Từ chối');
 
-      await waitFor(() => expect(updateApplicationStatusAction).toHaveBeenCalledWith('app-1', 'rejected'));
+      const dialog = await screen.findByRole('dialog', { name: 'Từ chối Nguyễn Văn An?' });
+      expect(dialog).toHaveTextContent('Ứng viên sẽ nhận email báo kết quả, không kèm lý do.');
+      expect(within(dialog).getByRole('textbox', { name: 'Ghi chú nội bộ' })).toHaveAccessibleDescription(
+        'Không bắt buộc. Ứng viên không thấy.',
+      );
+      expect(updateApplicationStatusAction).not.toHaveBeenCalled();
+    });
+
+    it('"Hủy" keeps the card where it was and sends nothing', async () => {
+      const user = await moveTo('Từ chối');
+      await user.click(await screen.findByRole('button', { name: 'Hủy' }));
+
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+      expect(within(screen.getByRole('region', { name: 'Ứng tuyển' })).getByText('Nguyễn Văn An')).toBeInTheDocument();
+      expect(updateApplicationStatusAction).not.toHaveBeenCalled();
+    });
+
+    it('confirming rejects with the internal note as a staff-only note', async () => {
+      const user = await moveTo('Từ chối');
+      const dialog = await screen.findByRole('dialog', { name: 'Từ chối Nguyễn Văn An?' });
+      await user.type(within(dialog).getByRole('textbox', { name: 'Ghi chú nội bộ' }), '  Chưa có kinh nghiệm Kafka  ');
+      await user.click(within(dialog).getByRole('button', { name: 'Từ chối' }));
+
+      await waitFor(() =>
+        expect(updateApplicationStatusAction).toHaveBeenCalledExactlyOnceWith('app-1', 'rejected', false, 'Chưa có kinh nghiệm Kafka'),
+      );
+    });
+
+    it('an empty note sends no note', async () => {
+      const user = await moveTo('Từ chối');
+      await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Từ chối' }));
+
+      await waitFor(() => expect(updateApplicationStatusAction).toHaveBeenCalledExactlyOnceWith('app-1', 'rejected', false, undefined));
+    });
+  });
+
+  describe('focus after a move (WCAG 2.4.3)', () => {
+    it('follows the moved card: its "Tùy chọn" in the new column has focus', async () => {
+      const user = await moveTo('Từ chối');
+      await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Từ chối' }));
+
+      await waitFor(() => expect(updateApplicationStatusAction).toHaveBeenCalledWith('app-1', 'rejected', false, undefined));
       await waitFor(() => expect(menuButtonIn('Từ chối')).toHaveFocus());
     });
 

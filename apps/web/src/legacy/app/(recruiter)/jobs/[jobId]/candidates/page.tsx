@@ -2,7 +2,7 @@ import { CandidatesHeader } from '@/legacy/components/candidates/ui/CandidatesHe
 import { CandidatesStats } from '@/legacy/components/candidates/ui/CandidatesStats';
 import { CandidatesFilters } from '@/legacy/components/candidates/ui/CandidatesFilters';
 import { InitSocketRoom } from '@/legacy/components/common/InitSocketRoom';
-import { getApplicationsByJobAction } from '@/servers/applications/applications.action';
+import { getAllApplicationsByJobAction } from '@/servers/applications/applications.action';
 import { getAIConfigAction } from '@/servers/ai-config/ai-config.action';
 
 
@@ -12,11 +12,10 @@ interface JobCandidateListPageProps {
 
 export default async function JobCandidateListPage({ params }: JobCandidateListPageProps) {
     const { jobId } = await params;
-    const [applicationsResult, aiProfiles] = await Promise.all([
-        getApplicationsByJobAction(jobId, { includeCancelled: false }),
+    const [applications, aiProfiles] = await Promise.all([
+        getAllApplicationsByJobAction(jobId, { includeCancelled: false }),
         getAIConfigAction(),
     ]);
-    const applications = applicationsResult.items;
 
     return (
         <div className="flex flex-col h-full bg-[#F5F5F7]">
