@@ -54,4 +54,18 @@ describe('AiModelPricesPanel (C18)', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Giá phải là số từ 0 đến 100000, tối đa 4 chữ số thập phân.');
   });
+
+  it('keeps what the admin typed when a price is refused, so only the wrong one needs fixing', async () => {
+    const user = userEvent.setup();
+    actions.setPrice.mockResolvedValue({ success: false, message: 'Giá phải là số từ 0 đến 100000, tối đa 4 chữ số thập phân.' });
+    render(<AiModelPricesPanel prices={[{ modelName: 'm', inputUsdPerMillion: null, outputUsdPerMillion: null, updatedAt: null }]} />);
+
+    await user.type(screen.getByRole('textbox', { name: 'Giá token vào của m' }), '-1');
+    await user.type(screen.getByRole('textbox', { name: 'Giá token ra của m' }), '4');
+    await user.click(screen.getByRole('button', { name: 'Lưu giá m' }));
+
+    await screen.findByRole('alert');
+    expect(screen.getByRole('textbox', { name: 'Giá token vào của m' })).toHaveValue('-1');
+    expect(screen.getByRole('textbox', { name: 'Giá token ra của m' })).toHaveValue('4');
+  });
 });
