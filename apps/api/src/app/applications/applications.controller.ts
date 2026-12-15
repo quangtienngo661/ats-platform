@@ -22,7 +22,7 @@ import { ApplicationExportService } from './application-export.service';
 import { BulkScreeningDto } from './dtos/bulk-screening.dto';
 import { ApplicationComparisonService } from './application-comparison.service';
 import { CompareApplicationsQueryDto } from './dto/compare-applications-query.dto';
-import { CreateApplicationDto, GetApplicationsByJobQueryDto, UpdateApplicationStatusDto } from './dtos/application.dto';
+import { CreateApplicationDto, GetAllKanbanBoardQueryDto, GetApplicationsByJobQueryDto, UpdateApplicationStatusDto } from './dtos/application.dto';
 import { AuthGuard } from '@nestjs/passport';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
@@ -74,10 +74,10 @@ export class ApplicationsController {
 
   @Roles(UserRole.recruiter, UserRole.admin)
   @Get('board/all')
-  @ApiOperation({ summary: 'Kanban tổng quan', description: 'Lấy bảng Kanban các đơn trong phạm vi của người gọi: phòng ban (recruiter), tổ chức (org_admin), hoặc toàn hệ thống (admin).' })
+  @ApiOperation({ summary: 'Kanban tổng quan', description: 'Lấy bảng Kanban các đơn trong phạm vi của người gọi: phòng ban (recruiter), tổ chức (org_admin), hoặc toàn hệ thống (admin). Có status thì chỉ đọc một cột.' })
   @ApiResponse({ status: 200, description: 'Thành công' })
-  getAllKanbanBoard(@CurrentCaller() caller: TenantCaller) {
-    return this.applicationsService.getAllKanbanBoard(caller);
+  getAllKanbanBoard(@CurrentCaller() caller: TenantCaller, @Query() query: GetAllKanbanBoardQueryDto) {
+    return this.applicationsService.getAllKanbanBoard(caller, query.status);
   }
 
   @Roles(UserRole.recruiter, UserRole.admin)
