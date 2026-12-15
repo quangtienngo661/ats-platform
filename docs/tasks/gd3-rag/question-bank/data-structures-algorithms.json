@@ -1,0 +1,408 @@
+[
+  {
+    "difficulty": "easy",
+    "questionText": "Big-O notation là gì và tại sao khi so sánh thuật toán người ta lại dùng nó?",
+    "expectedPoints": [
+      "Mô tả tốc độ tăng của thời gian chạy hoặc bộ nhớ theo kích thước input n",
+      "Bỏ hằng số và số hạng bậc thấp, chỉ giữ thành phần tăng nhanh nhất",
+      "Thường nói về cận trên, hay dùng cho worst case",
+      "Giúp so sánh thuật toán độc lập với phần cứng và ngôn ngữ"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Với n bằng một triệu phần tử, thuật toán O(n log n) và thuật toán O(n^2) khác nhau thế nào trong thực tế?",
+    "expectedPoints": [
+      "O(n log n) cỡ 2 x 10^7 phép tính, chạy trong chưa đến một giây",
+      "O(n^2) cỡ 10^12 phép tính, mất hàng chục phút đến hàng giờ",
+      "Khác biệt tăng rất nhanh khi n lớn nên chọn thuật toán quan trọng hơn tối ưu vi mô"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Truy cập phần tử thứ i trong array và trong linked list khác nhau như thế nào về độ phức tạp, và vì sao?",
+    "expectedPoints": [
+      "Array truy cập O(1) vì các phần tử nằm liên tiếp, tính địa chỉ bằng chỉ số",
+      "Linked list phải đi từ đầu qua từng node nên O(n)",
+      "Array thân thiện với cache hơn do bộ nhớ liên tục"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Chèn hoặc xóa một phần tử ở đầu danh sách thì array và linked list chênh nhau thế nào?",
+    "expectedPoints": [
+      "Linked list chèn hoặc xóa ở đầu chỉ cần đổi con trỏ, O(1)",
+      "Array phải dịch chuyển toàn bộ phần tử còn lại nên O(n)",
+      "Chèn giữa linked list vẫn cần O(n) để tìm vị trí trước"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Stack là gì? Cho một ví dụ thực tế dùng stack.",
+    "expectedPoints": [
+      "Cấu trúc LIFO: phần tử vào sau ra trước",
+      "push và pop đều O(1)",
+      "Ví dụ: call stack, undo, kiểm tra ngoặc cân bằng, đánh giá biểu thức"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Queue là gì và khác stack ở điểm nào? Khi nào bạn cần dùng queue?",
+    "expectedPoints": [
+      "Queue là FIFO: vào trước ra trước, enqueue và dequeue đều O(1)",
+      "Stack là LIFO, lấy ra phần tử vừa thêm gần nhất",
+      "Dùng cho hàng đợi công việc, BFS, buffer xử lý theo thứ tự đến"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Hash table hoạt động như thế nào và độ phức tạp tìm kiếm là bao nhiêu?",
+    "expectedPoints": [
+      "Hash function biến key thành chỉ số của bucket trong mảng",
+      "Insert, lookup, delete trung bình O(1)",
+      "Worst case O(n) khi nhiều key đụng nhau vào cùng một bucket"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Binary search hoạt động ra sao, cần điều kiện gì và độ phức tạp là bao nhiêu?",
+    "expectedPoints": [
+      "Yêu cầu dữ liệu đã sắp xếp và truy cập ngẫu nhiên được",
+      "Mỗi bước so sánh với phần tử giữa rồi loại bỏ một nửa",
+      "Time O(log n), space O(1) nếu làm bằng vòng lặp; một triệu phần tử cần khoảng 20 bước"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Insertion sort hoạt động thế nào và nó phù hợp trong trường hợp nào?",
+    "expectedPoints": [
+      "Lần lượt chèn từng phần tử vào đúng chỗ trong phần đã sắp xếp phía trước",
+      "Worst và average O(n^2), best case O(n) khi dữ liệu gần như đã sắp xếp",
+      "In-place O(1) bộ nhớ phụ, stable; hợp với mảng nhỏ hoặc gần sắp xếp"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Merge sort hoạt động thế nào và độ phức tạp thời gian, bộ nhớ là bao nhiêu?",
+    "expectedPoints": [
+      "Chia đôi mảng đệ quy, sắp xếp từng nửa rồi trộn hai nửa đã sắp xếp",
+      "Time O(n log n) ở mọi trường hợp",
+      "Cần O(n) bộ nhớ phụ và là stable sort"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Quick sort chọn pivot và partition như thế nào, và khi nào nó chậm đi?",
+    "expectedPoints": [
+      "Chọn pivot, đưa phần tử nhỏ hơn sang trái và lớn hơn sang phải, rồi đệ quy hai phía",
+      "Average O(n log n), in-place",
+      "Worst case O(n^2) khi pivot luôn quá lệch, ví dụ mảng đã sắp xếp mà pivot là phần tử đầu"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Stable sort nghĩa là gì và tại sao tính chất này đôi khi quan trọng?",
+    "expectedPoints": [
+      "Các phần tử có khóa bằng nhau giữ nguyên thứ tự tương đối ban đầu",
+      "Quan trọng khi sắp xếp nhiều lần theo nhiều tiêu chí, ví dụ sort theo tên rồi theo điểm",
+      "Merge sort và insertion sort stable; quick sort kiểu thông thường thì không"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Space complexity là gì? Cho ví dụ một thuật toán O(1) và một thuật toán O(n) về bộ nhớ.",
+    "expectedPoints": [
+      "Lượng bộ nhớ phụ thuật toán cần thêm theo kích thước input",
+      "O(1): duyệt mảng để tính tổng hoặc tìm max chỉ với vài biến",
+      "O(n): merge sort hoặc tạo bản sao mảng; đệ quy tốn thêm bộ nhớ call stack"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Làm sao kiểm tra một mảng có phần tử trùng lặp? So sánh vài cách và độ phức tạp của chúng.",
+    "expectedPoints": [
+      "Brute force hai vòng lặp: O(n^2) time, O(1) space",
+      "Sắp xếp rồi so sánh phần tử kề nhau: O(n log n) time",
+      "Dùng hash set: O(n) time trung bình nhưng tốn O(n) space"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Doubly linked list khác singly linked list ở điểm nào và đánh đổi gì?",
+    "expectedPoints": [
+      "Mỗi node có thêm con trỏ prev nên duyệt được cả hai chiều",
+      "Xóa một node khi đã có con trỏ tới nó là O(1), không cần tìm node đứng trước",
+      "Tốn thêm bộ nhớ cho con trỏ và phải cập nhật nhiều con trỏ hơn"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Binary search tree (BST) có tính chất gì và độ phức tạp của search, insert phụ thuộc vào đâu?",
+    "expectedPoints": [
+      "Mọi key ở cây con trái nhỏ hơn node và ở cây con phải lớn hơn node",
+      "Search và insert tốn O(h) với h là chiều cao của cây",
+      "Cây cân bằng h bằng log n; cây lệch thành danh sách thì h bằng n, O(n)"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Inorder, preorder và postorder traversal khác nhau thế nào? Inorder trên BST cho ra điều gì?",
+    "expectedPoints": [
+      "Inorder: trái, gốc, phải; preorder: gốc trước; postorder: gốc sau cùng",
+      "Inorder trên BST cho các key theo thứ tự tăng dần",
+      "Preorder hợp để sao chép cây, postorder hợp để xóa cây; cả ba đều O(n)"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Tại sao cần self-balancing tree như AVL hay red-black tree? Chúng đạt được điều đó bằng cách nào?",
+    "expectedPoints": [
+      "BST thường có thể bị lệch khi chèn dữ liệu đã sắp xếp, thành O(n)",
+      "Sau insert hoặc delete, cây dùng rotation để giữ chiều cao O(log n)",
+      "Nhờ vậy search, insert, delete đều đảm bảo O(log n) ở worst case"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Binary heap là gì và được lưu trữ như thế nào? Các thao tác chính có độ phức tạp bao nhiêu?",
+    "expectedPoints": [
+      "Cây nhị phân gần đầy; min-heap thì cha luôn nhỏ hơn hoặc bằng con",
+      "Thường lưu trong mảng, con của chỉ số i nằm ở 2i+1 và 2i+2",
+      "Peek O(1); insert và extract-min O(log n) nhờ sift up và sift down"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Làm sao tìm k phần tử lớn nhất trong mảng n phần tử? Bạn chọn cấu trúc dữ liệu nào và độ phức tạp ra sao?",
+    "expectedPoints": [
+      "Giữ một min-heap kích thước k, duyệt từng phần tử và thay gốc nếu phần tử mới lớn hơn",
+      "Time O(n log k), space O(k)",
+      "Tốt hơn sắp xếp toàn bộ O(n log n) khi k nhỏ so với n"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "BFS và DFS khác nhau thế nào về cách duyệt, cấu trúc dữ liệu dùng và độ phức tạp?",
+    "expectedPoints": [
+      "BFS duyệt theo từng tầng bằng queue; DFS đi sâu bằng stack hoặc đệ quy",
+      "Cả hai O(V + E) khi dùng adjacency list",
+      "BFS tìm đường ngắn nhất theo số cạnh khi không trọng số; DFS hợp cho cycle và topological sort"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Làm sao phát hiện chu trình trong đồ thị có hướng bằng DFS?",
+    "expectedPoints": [
+      "Đánh dấu ba trạng thái: chưa thăm, đang trong đường đi hiện tại, đã xong",
+      "Gặp lại một đỉnh đang trong đường đi hiện tại nghĩa là có back edge, tức là có chu trình",
+      "Độ phức tạp O(V + E)"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Cho mảng đã sắp xếp, tìm hai số có tổng bằng target. Giải bằng kỹ thuật two pointers thế nào?",
+    "expectedPoints": [
+      "Đặt một con trỏ ở đầu và một ở cuối mảng",
+      "Tổng nhỏ hơn target thì tăng con trỏ trái, lớn hơn thì giảm con trỏ phải",
+      "Time O(n), space O(1)"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Tìm chuỗi con dài nhất không có ký tự lặp trong một chuỗi bằng sliding window như thế nào?",
+    "expectedPoints": [
+      "Duy trì cửa sổ [left, right] chứa các ký tự khác nhau, mở rộng right từng bước",
+      "Gặp ký tự lặp thì dịch left đến khi cửa sổ hợp lệ; dùng set hoặc map theo dõi",
+      "Mỗi con trỏ chỉ đi một lần nên time O(n)"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "So sánh recursion và iteration: ưu nhược điểm và khi nào bạn chọn cách nào?",
+    "expectedPoints": [
+      "Đệ quy gọn, tự nhiên với cây, đồ thị, divide and conquer",
+      "Mỗi lời gọi tốn một stack frame nên space O(độ sâu) và có thể gây stack overflow",
+      "Có thể chuyển sang vòng lặp với stack tường minh hoặc dùng tail recursion nếu ngôn ngữ tối ưu"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Collision trong hash table xảy ra khi nào và có những cách xử lý nào?",
+    "expectedPoints": [
+      "Hai key khác nhau cho cùng chỉ số bucket",
+      "Chaining: mỗi bucket giữ một danh sách; open addressing: tìm ô trống khác bằng probing",
+      "Load factor quá cao thì resize và rehash để giữ trung bình O(1)"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Cần lưu dữ liệu theo key. Khi nào bạn chọn hash map, khi nào chọn balanced BST như TreeMap?",
+    "expectedPoints": [
+      "Hash map: lookup trung bình O(1) nhưng không có thứ tự key",
+      "Balanced BST: mọi thao tác O(log n), duyệt theo thứ tự key, tìm theo khoảng, tìm phần tử kế tiếp",
+      "Chỉ cần tra cứu chính xác thì chọn hash map; cần thứ tự hoặc range query thì chọn BST"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Bạn cần cài đặt tính năng undo và redo cho một trình soạn thảo. Dùng cấu trúc dữ liệu nào và vận hành ra sao?",
+    "expectedPoints": [
+      "Dùng hai stack: undo stack và redo stack",
+      "Undo lấy thao tác từ undo stack, đảo ngược nó rồi đẩy sang redo stack, mỗi thao tác O(1)",
+      "Có thao tác mới thì phải xóa sạch redo stack"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Trộn k danh sách đã sắp xếp thành một danh sách sắp xếp. Cách làm hiệu quả và độ phức tạp là gì?",
+    "expectedPoints": [
+      "Dùng min-heap chứa phần tử đầu của mỗi danh sách",
+      "Lấy min ra, rồi đẩy phần tử kế tiếp của cùng danh sách đó vào heap",
+      "Time O(N log k) với N là tổng số phần tử, space O(k)"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Tìm lowest common ancestor (LCA) của hai node trong một BST thì làm thế nào?",
+    "expectedPoints": [
+      "Từ gốc: cả hai key nhỏ hơn node thì đi trái, cả hai lớn hơn thì đi phải",
+      "Node đầu tiên mà hai key nằm hai phía, hoặc trùng một key, chính là LCA",
+      "Time O(h), space O(1) nếu làm bằng vòng lặp"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Làm sao nhận biết một bài toán nên giải bằng dynamic programming, và memoization khác tabulation ở đâu?",
+    "expectedPoints": [
+      "Có overlapping subproblems và optimal substructure",
+      "Memoization: đệ quy top-down kèm cache kết quả; tabulation: bottom-up điền bảng theo thứ tự phụ thuộc",
+      "Cả hai tránh tính lại; thời gian thường bằng số state nhân chi phí mỗi transition"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Bài toán coin change: tìm số đồng xu ít nhất để đổi một số tiền. Hãy định nghĩa state, transition và độ phức tạp. Tại sao greedy có thể sai?",
+    "expectedPoints": [
+      "dp[a] là số xu ít nhất đổi a; dp[a] = min(dp[a - c] + 1) với mọi mệnh giá c",
+      "Time O(amount x số mệnh giá), space O(amount)",
+      "Greedy chọn đồng lớn nhất có thể sai, ví dụ mệnh giá 1, 3, 4 với số tiền 6"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Giải thích bài toán 0/1 knapsack bằng dynamic programming: state, độ phức tạp và cách giảm bộ nhớ.",
+    "expectedPoints": [
+      "dp[i][w] là giá trị lớn nhất dùng i món đầu với sức chứa w; mỗi món chọn hoặc bỏ",
+      "Time O(n x W), pseudo-polynomial vì phụ thuộc giá trị W chứ không chỉ số bit của input",
+      "Dùng mảng một chiều O(W), duyệt w từ lớn xuống nhỏ để không dùng một món hai lần"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Tìm độ dài longest common subsequence của hai chuỗi bằng dynamic programming như thế nào?",
+    "expectedPoints": [
+      "dp[i][j] là LCS của i ký tự đầu chuỗi A và j ký tự đầu chuỗi B",
+      "Ký tự giống nhau thì dp[i][j] = dp[i-1][j-1] + 1, ngược lại lấy max của hai ô lân cận",
+      "Time O(m x n); space O(m x n), giảm còn O(min(m, n)) nếu chỉ cần độ dài"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Dijkstra tìm đường đi ngắn nhất như thế nào, độ phức tạp ra sao và nó có giới hạn gì?",
+    "expectedPoints": [
+      "Greedy: luôn lấy đỉnh chưa chốt có khoảng cách nhỏ nhất từ priority queue rồi relax các cạnh kề",
+      "Dùng binary heap thì O((V + E) log V)",
+      "Không đúng khi có cạnh trọng số âm"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Khi đồ thị có cạnh trọng số âm, bạn dùng thuật toán nào để tìm đường ngắn nhất và nó phát hiện chu trình âm ra sao?",
+    "expectedPoints": [
+      "Dùng Bellman-Ford: relax tất cả các cạnh V - 1 lần",
+      "Time O(V x E), chậm hơn Dijkstra",
+      "Nếu vòng relax thứ V vẫn cải thiện được khoảng cách thì có chu trình âm"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Topological sort là gì? Khi nào dùng và làm thế nào để phát hiện không thể sắp xếp được?",
+    "expectedPoints": [
+      "Sắp đỉnh của DAG sao cho mọi cạnh u tới v thì u đứng trước v, như thứ tự build",
+      "Kahn: lặp lại việc lấy đỉnh có in-degree 0, hoặc dùng DFS theo thứ tự hoàn thành; O(V + E)",
+      "Nếu số đỉnh xử lý được ít hơn V thì đồ thị có chu trình"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Union-find (disjoint set) là gì và hai tối ưu path compression, union by rank có tác dụng gì?",
+    "expectedPoints": [
+      "Quản lý các tập rời nhau với find (tìm đại diện) và union (gộp tập)",
+      "Path compression nối thẳng node tới gốc; union by rank gắn cây thấp vào cây cao",
+      "Kết hợp cả hai, mỗi thao tác amortized O(alpha(n)), gần như hằng số"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "So sánh Kruskal và Prim khi tìm minimum spanning tree: cách làm và độ phức tạp.",
+    "expectedPoints": [
+      "Kruskal: sắp xếp cạnh tăng dần, thêm cạnh nếu không tạo chu trình, kiểm tra bằng union-find",
+      "Kruskal O(E log E), tương đương O(E log V)",
+      "Prim: mở rộng cây từ một đỉnh bằng priority queue chọn cạnh nhẹ nhất, O(E log V) với binary heap"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Trie là gì? Dùng nó cho autocomplete thì ưu và nhược điểm so với hash table ra sao?",
+    "expectedPoints": [
+      "Cây mà mỗi cạnh là một ký tự; các từ chung tiền tố dùng chung đường đi",
+      "Insert và search tốn O(L) với L là độ dài từ; tìm mọi từ theo tiền tố hiệu quả",
+      "Hash table không hỗ trợ tìm theo tiền tố; trie tốn nhiều bộ nhớ hơn do nhiều node"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Amortized analysis là gì? Giải thích vì sao append vào dynamic array là amortized O(1) dù có lúc phải resize.",
+    "expectedPoints": [
+      "Amortized là chi phí trung bình mỗi thao tác trên cả chuỗi thao tác, không phải xác suất",
+      "Khi đầy thì cấp phát mảng gấp đôi và copy, một lần đó tốn O(n)",
+      "Tổng n lần append là O(n) vì các lần copy tạo chuỗi hình học, nên mỗi lần O(1) amortized"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Thiết kế một LRU cache với get và put đều O(1). Bạn kết hợp những cấu trúc dữ liệu nào?",
+    "expectedPoints": [
+      "Hash map ánh xạ key tới node để truy cập O(1)",
+      "Doubly linked list giữ thứ tự dùng gần đây; mỗi lần get hoặc put đưa node lên đầu",
+      "Khi vượt dung lượng thì xóa node ở đuôi và xóa key tương ứng khỏi map"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Cần sắp xếp một file 100 GB trong khi máy chỉ có 8 GB RAM. Bạn làm thế nào?",
+    "expectedPoints": [
+      "External merge sort: chia file thành các chunk vừa RAM, sắp xếp từng chunk rồi ghi ra đĩa",
+      "Trộn k chunk bằng k-way merge dùng min-heap, đọc theo buffer từng phần",
+      "Chi phí chủ yếu là disk I/O, nên giảm số lượt đọc ghi bằng chunk lớn và fan-in lớn"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Crawler cần kiểm tra nhanh một URL đã thăm chưa trong hàng tỷ URL mà RAM hạn chế. Bạn đề xuất gì và đánh đổi ra sao?",
+    "expectedPoints": [
+      "Dùng Bloom filter: bit array với k hash function, thêm và kiểm tra O(k)",
+      "Không bao giờ false negative nhưng có thể false positive; tỷ lệ phụ thuộc kích thước bit array",
+      "Tiết kiệm bộ nhớ hơn hash set; Bloom filter chuẩn không xóa được (counting Bloom filter thì được)"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Làm sao tính median của một luồng số liên tục đến, mỗi lần thêm số mới vẫn lấy được median nhanh?",
+    "expectedPoints": [
+      "Dùng hai heap: max-heap cho nửa nhỏ và min-heap cho nửa lớn",
+      "Giữ hai heap cân bằng, chênh lệch kích thước tối đa 1",
+      "Thêm số O(log n), lấy median O(1) từ gốc của hai heap"
+    ]
+  }
+]

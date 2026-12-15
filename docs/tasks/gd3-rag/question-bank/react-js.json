@@ -1,0 +1,430 @@
+[
+  {
+    "difficulty": "easy",
+    "questionText": "JSX là gì và nó khác HTML ở những điểm nào?",
+    "expectedPoints": [
+      "JSX là cú pháp mở rộng của JavaScript, được compile thành các lời gọi tạo React element",
+      "Dùng className thay class, htmlFor thay for, thuộc tính viết camelCase",
+      "Nhúng biểu thức JavaScript bằng dấu ngoặc nhọn; mọi thẻ phải đóng",
+      "Một component phải trả về một root element hoặc Fragment"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Props và state khác nhau như thế nào?",
+    "expectedPoints": [
+      "Props do component cha truyền xuống, component con chỉ đọc, không được sửa trực tiếp",
+      "State là dữ liệu nội bộ của component, thay đổi qua setter và gây re-render",
+      "Props chảy một chiều từ cha xuống con; con muốn đổi thì gọi callback do cha truyền"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Vì sao hiện nay người ta ưu tiên function component và hooks thay vì class component?",
+    "expectedPoints": [
+      "Hooks cho phép dùng state và lifecycle trong function component, code ngắn hơn, bớt boilerplate với this",
+      "Tái sử dụng logic bằng custom hook, thay cho HOC và render props dễ lồng sâu",
+      "Logic liên quan được gom lại một chỗ thay vì tách ra nhiều lifecycle method",
+      "Class component vẫn chạy được; error boundary hiện vẫn cần class"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Khi gọi setState từ useState, vì sao giá trị state không đổi ngay trong cùng lần chạy hàm đó?",
+    "expectedPoints": [
+      "State là snapshot của lần render hiện tại; setter chỉ lên lịch một lần render mới",
+      "Giá trị mới chỉ có ở lần render kế tiếp",
+      "Cần giá trị dựa trên state trước đó thì dùng functional update: setCount(c => c + 1)"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Prop key khi render một danh sách dùng để làm gì và nên chọn giá trị nào?",
+    "expectedPoints": [
+      "Giúp React nhận diện phần tử nào thêm, xoá hay đổi chỗ khi reconcile danh sách",
+      "Nên dùng id ổn định và duy nhất trong danh sách anh em, ví dụ id từ database",
+      "Dùng index làm key dễ gây sai state khi danh sách bị sắp xếp lại hoặc chèn xoá"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Controlled component và uncontrolled component với ô input khác nhau thế nào?",
+    "expectedPoints": [
+      "Controlled: giá trị input nằm trong React state, gán qua value và cập nhật bằng onChange",
+      "Uncontrolled: DOM tự giữ giá trị, đọc khi cần qua ref hoặc FormData",
+      "Controlled dễ validate và phản hồi tức thì; uncontrolled ít re-render hơn và đơn giản hơn với form nhỏ"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "useEffect dùng để làm gì và dependency array ảnh hưởng đến nó ra sao?",
+    "expectedPoints": [
+      "Dùng để đồng bộ component với hệ thống bên ngoài như API, subscription, timer, DOM",
+      "Mảng rỗng: chạy sau lần render đầu; có dependency: chạy lại khi giá trị thay đổi",
+      "Không truyền mảng: chạy sau mỗi lần render"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Virtual DOM là gì và React dùng nó để làm gì?",
+    "expectedPoints": [
+      "Là cây object JavaScript mô tả UI, nhẹ hơn thao tác DOM thật",
+      "Khi state đổi, React tạo cây mới, so với cây cũ rồi chỉ cập nhật phần khác biệt lên DOM",
+      "Lợi ích chính là mô hình lập trình khai báo, không phải lúc nào cũng nhanh hơn DOM thủ công"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Trong React có những cách nào để render có điều kiện?",
+    "expectedPoints": [
+      "Toán tử ba ngôi, toán tử && và if/return sớm trong component",
+      "Lưu ý với &&: giá trị 0 sẽ bị render ra màn hình, nên ép thành boolean",
+      "Trả về null để không render gì"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Quy tắc khi dùng hooks (Rules of Hooks) là gì và vì sao phải tuân theo?",
+    "expectedPoints": [
+      "Chỉ gọi hook ở cấp cao nhất của component hoặc custom hook, không trong if, vòng lặp hay hàm lồng",
+      "Chỉ gọi hook từ function component hoặc custom hook có tên bắt đầu bằng use",
+      "React xác định state của từng hook theo thứ tự gọi, nên thứ tự phải giống nhau mỗi lần render"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Lifting state up nghĩa là gì và khi nào cần làm?",
+    "expectedPoints": [
+      "Đưa state lên component cha gần nhất của các component cần dùng chung",
+      "Cha truyền dữ liệu xuống qua props và truyền callback để con cập nhật",
+      "Cần làm khi hai component anh em phải đồng bộ cùng một dữ liệu"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Fragment dùng khi nào và có lợi gì so với thẻ div bọc ngoài?",
+    "expectedPoints": [
+      "Cho phép trả về nhiều element mà không thêm node thừa vào DOM",
+      "Tránh làm hỏng cấu trúc HTML như table, ul hoặc layout flex, grid",
+      "Cú pháp rút gọn là <></>; cần key thì dùng <Fragment key>"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "useRef dùng để làm gì và khác useState ở điểm nào?",
+    "expectedPoints": [
+      "Giữ một giá trị thay đổi được qua các lần render, truy cập qua ref.current",
+      "Thay đổi ref.current không gây re-render, khác với state",
+      "Dùng để truy cập DOM node (focus, scroll) hoặc lưu giá trị như timer id"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Prop children là gì và composition giúp ích gì cho thiết kế component?",
+    "expectedPoints": [
+      "children là nội dung đặt giữa thẻ mở và thẻ đóng của component",
+      "Cho phép tạo component bao ngoài (layout, card, modal) mà không biết trước nội dung bên trong",
+      "Composition thường tốt hơn kế thừa và tránh truyền props qua nhiều tầng"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Khi gắn event handler như onClick, vì sao viết onClick={handle} khác với onClick={handle()}?",
+    "expectedPoints": [
+      "onClick={handle} truyền tham chiếu hàm, React gọi khi sự kiện xảy ra",
+      "onClick={handle()} gọi hàm ngay lúc render và truyền kết quả trả về, thường gây lỗi hoặc vòng lặp render",
+      "Cần truyền tham số thì bọc arrow function: onClick={() => handle(id)}"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Những nguyên nhân nào khiến một component React re-render?",
+    "expectedPoints": [
+      "State của chính nó thay đổi hoặc context mà nó dùng thay đổi",
+      "Component cha re-render thì con mặc định re-render theo, dù props không đổi",
+      "Đổi state sang giá trị giống hệt (Object.is) thì React có thể bỏ qua",
+      "Chỉ thay đổi props không tự gây re-render nếu cha không render lại"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "React.memo, useMemo và useCallback khác nhau thế nào và khi nào nên dùng, khi nào không?",
+    "expectedPoints": [
+      "React.memo bỏ qua re-render component khi props giống nhau theo so sánh nông",
+      "useMemo cache kết quả tính toán; useCallback cache tham chiếu hàm giữa các lần render",
+      "Chỉ có ích khi tính toán tốn kém hoặc cần tham chiếu ổn định cho component con memo hoặc dependency",
+      "Dùng tràn lan thêm chi phí so sánh và làm code khó đọc; nên đo trước"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Tại sao phải viết hàm cleanup trong useEffect, và cho ví dụ cụ thể?",
+    "expectedPoints": [
+      "Cleanup chạy trước lần effect kế tiếp và khi component unmount",
+      "Dùng để huỷ subscription, event listener, timer, WebSocket, tránh memory leak",
+      "Với fetch có thể dùng AbortController hoặc cờ ignore để bỏ kết quả của request cũ"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Khi nào dùng Context API và khi nào nên dùng thư viện state như Redux hoặc Zustand?",
+    "expectedPoints": [
+      "Context hợp với dữ liệu ít đổi, đọc ở nhiều nơi như theme, ngôn ngữ, thông tin user",
+      "Mọi component dùng context đều re-render khi value đổi, nên không phù hợp state đổi liên tục",
+      "Redux hoặc Zustand cho phép subscribe theo từng phần state, có devtools và middleware",
+      "Chọn theo quy mô và độ phức tạp, không cần thư viện ngoài cho app nhỏ"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Khi fetch dữ liệu trong useEffect ở client, có những vấn đề gì và thư viện như TanStack Query giải quyết ra sao?",
+    "expectedPoints": [
+      "Race condition khi request cũ trả về sau request mới; cần huỷ hoặc bỏ qua kết quả cũ",
+      "Phải tự xử lý loading, error, cache, retry, dedupe request",
+      "TanStack Query cung cấp cache theo query key, refetch, invalidation và trạng thái sẵn có"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Bạn xử lý form phức tạp trong React như thế nào, so sánh controlled form tự viết với React Hook Form?",
+    "expectedPoints": [
+      "Controlled form re-render theo từng lần gõ, đơn giản nhưng chậm với form lớn",
+      "React Hook Form chủ yếu dùng uncontrolled input và ref nên ít re-render",
+      "Kết hợp schema validation như Zod để validate nhất quán",
+      "React 19 có useActionState và form action để xử lý submit và trạng thái pending"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Stale closure trong React hooks là gì? Cho một tình huống dễ gặp và cách tránh.",
+    "expectedPoints": [
+      "Hàm trong effect hoặc callback giữ giá trị state và props của lần render lúc nó được tạo",
+      "Ví dụ setInterval trong effect với mảng dependency rỗng luôn đọc giá trị cũ",
+      "Khắc phục bằng functional update, khai báo đủ dependency, hoặc lưu giá trị mới nhất vào ref"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Strict Mode trong môi trường development làm gì, và vì sao effect của bạn có thể chạy hai lần?",
+    "expectedPoints": [
+      "Strict Mode cố ý render hai lần và mount, unmount, mount lại để lộ side effect không thuần",
+      "Chỉ xảy ra ở development, không ảnh hưởng bản production",
+      "Effect hai lần là dấu hiệu thiếu cleanup; cách sửa là viết cleanup đúng, không tắt Strict Mode"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Custom hook là gì, khi nào nên tách một custom hook?",
+    "expectedPoints": [
+      "Là hàm có tên bắt đầu bằng use, bên trong gọi các hook khác để đóng gói logic có state",
+      "Nên tách khi logic lặp lại ở nhiều component hoặc làm component khó đọc",
+      "Mỗi lần gọi custom hook tạo state độc lập, không chia sẻ state giữa các nơi gọi"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Error boundary là gì, bắt được và không bắt được những loại lỗi nào?",
+    "expectedPoints": [
+      "Bắt lỗi xảy ra khi render, trong lifecycle và constructor của cây con, rồi hiển thị UI dự phòng",
+      "Không bắt lỗi trong event handler, code async như setTimeout hoặc promise, và lỗi của chính boundary",
+      "Hiện vẫn viết bằng class component hoặc dùng thư viện như react-error-boundary",
+      "Trong Next.js App Router dùng file error.tsx"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Code splitting với React.lazy và Suspense hoạt động thế nào, và bạn nên tách ở những chỗ nào?",
+    "expectedPoints": [
+      "React.lazy nhận hàm import() động, chunk chỉ tải khi component được render lần đầu",
+      "Suspense hiển thị fallback trong lúc chunk đang tải",
+      "Nên tách theo route hoặc thành phần nặng hiếm dùng như editor, chart, modal"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Khi nào nên chuyển từ useState sang useReducer?",
+    "expectedPoints": [
+      "State có nhiều trường liên quan nhau hoặc logic cập nhật phức tạp theo nhiều loại action",
+      "Reducer gom logic cập nhật vào một chỗ, là hàm thuần nên dễ test",
+      "Có thể kết hợp với context để truyền dispatch xuống sâu mà tham chiếu ổn định"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Vì sao render một danh sách vài nghìn dòng thì chậm, và bạn xử lý thế nào?",
+    "expectedPoints": [
+      "Quá nhiều DOM node và nhiều component phải render và reconcile mỗi lần state đổi",
+      "Dùng virtualization (react-window, TanStack Virtual) để chỉ render phần đang nhìn thấy",
+      "Có thể phân trang, memo từng dòng, giữ key ổn định và tránh tạo prop mới mỗi lần render"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Vì sao đồng bộ state này sang state khác bằng useEffect thường là dấu hiệu code chưa tốt?",
+    "expectedPoints": [
+      "Giá trị suy ra được từ props hoặc state có thể tính ngay trong lúc render, không cần state riêng",
+      "Dùng effect để set state gây render thừa và dễ lệch dữ liệu",
+      "Tính toán nặng thì dùng useMemo; reset state theo prop thì đổi key của component"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "useLayoutEffect khác useEffect ở điểm nào và khi nào cần dùng?",
+    "expectedPoints": [
+      "useLayoutEffect chạy đồng bộ sau khi DOM cập nhật nhưng trước khi trình duyệt paint",
+      "useEffect thường chạy sau paint nên không chặn hiển thị",
+      "Dùng khi cần đo kích thước hoặc vị trí DOM rồi chỉnh ngay để tránh nhấp nháy",
+      "Chạy nặng trong useLayoutEffect sẽ chặn paint"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Thuật toán reconciliation của React so sánh hai cây như thế nào và dựa trên những giả định nào?",
+    "expectedPoints": [
+      "Hai element khác type thì huỷ cây con cũ và dựng mới, mất state bên trong",
+      "Cùng type thì giữ instance và chỉ cập nhật props thay đổi",
+      "Với danh sách dùng key để khớp các phần tử, nhờ đó độ phức tạp gần O(n) thay vì O(n^3)",
+      "Định nghĩa component bên trong component khác tạo type mới mỗi lần render nên bị remount"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Kiến trúc Fiber là gì và nó giải quyết vấn đề gì so với stack reconciler cũ?",
+    "expectedPoints": [
+      "Fiber là cấu trúc dữ liệu đại diện cho một đơn vị công việc, tạo thành cây liên kết",
+      "Cho phép chia việc render thành các phần nhỏ, tạm dừng, tiếp tục hoặc bỏ đi",
+      "Là nền tảng cho concurrent rendering và ưu tiên cập nhật",
+      "Gồm giai đoạn render (có thể ngắt) và giai đoạn commit (đồng bộ, không ngắt)"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Concurrent rendering là gì, useTransition và useDeferredValue giúp gì cho trải nghiệm người dùng?",
+    "expectedPoints": [
+      "Render có thể bị ngắt để xử lý cập nhật khẩn cấp như gõ phím trước",
+      "useTransition đánh dấu cập nhật state là không khẩn cấp và cung cấp cờ isPending",
+      "useDeferredValue trì hoãn một giá trị để phần render nặng không chặn input",
+      "Không giảm tổng thời gian tính toán, chỉ đổi thứ tự ưu tiên"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Suspense hoạt động như thế nào về bản chất, và lồng nhiều Suspense boundary ảnh hưởng gì?",
+    "expectedPoints": [
+      "Component đang chờ dữ liệu hoặc code sẽ suspend; Suspense gần nhất hiển thị fallback",
+      "Hoạt động với lazy, use(promise) và nguồn dữ liệu tương thích Suspense, không phải fetch trong useEffect",
+      "Boundary lồng nhau cho phép phần khác của trang hiển thị sớm, tránh loading toàn trang",
+      "Cần đặt ranh giới có chủ đích để tránh layout nhảy và hiệu ứng thác nước"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Server Components khác Client Components thế nào, và ranh giới \"use client\" trong Next.js App Router hoạt động ra sao?",
+    "expectedPoints": [
+      "Server Component chạy trên server, không gửi JavaScript của nó xuống client và có thể truy cập backend trực tiếp",
+      "Không dùng được state, effect hay event handler; các thứ đó cần Client Component",
+      "\"use client\" đánh dấu ranh giới; mọi thứ module đó import cũng thành client code",
+      "Server Component truyền được cho Client Component qua children; props phải serialize được"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Hydration là gì và nguyên nhân thường gặp của lỗi hydration mismatch trong Next.js?",
+    "expectedPoints": [
+      "Hydration gắn event handler và state vào HTML do server render sẵn, React tái dùng DOM đó",
+      "Mismatch xảy ra khi HTML server khác kết quả render đầu tiên ở client",
+      "Nguyên nhân hay gặp: Date.now, Math.random, window hoặc localStorage, HTML lồng sai",
+      "Cách sửa: chuyển phần phụ thuộc client vào useEffect, hoặc suppressHydrationWarning khi chênh lệch có chủ ý"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Server Actions trong Next.js hoạt động ra sao và cần lưu ý gì về bảo mật?",
+    "expectedPoints": [
+      "Hàm async có \"use server\", gọi từ form hoặc client; Next.js gửi bằng request POST tới server",
+      "Phải xác thực, phân quyền và validate input trong từng action, vì ai cũng gọi trực tiếp được",
+      "Không để lộ secret hoặc dữ liệu nhạy cảm qua giá trị trả về hoặc closure",
+      "Sau khi thay đổi dữ liệu dùng revalidatePath hoặc revalidateTag để làm mới cache"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Streaming SSR với loading.tsx và Suspense trong App Router cải thiện trải nghiệm tải trang như thế nào?",
+    "expectedPoints": [
+      "Server gửi HTML theo từng phần, phần chưa sẵn sàng hiển thị fallback rồi được thay khi xong",
+      "Phần nhanh hiển thị sớm, không bị chặn bởi truy vấn chậm, cải thiện TTFB và cảm nhận tốc độ",
+      "loading.tsx tự bọc segment bằng Suspense; có thể đặt Suspense chi tiết hơn quanh phần chậm",
+      "Phần tương tác vẫn cần hydrate sau khi JavaScript tải về"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Ứng dụng React bị chậm, bạn chẩn đoán và xử lý như thế nào?",
+    "expectedPoints": [
+      "Dùng React DevTools Profiler để xem component nào render nhiều, tốn thời gian và vì sao render",
+      "Dùng Performance tab của Chrome để phân biệt chậm do render, JavaScript hay mạng",
+      "Xử lý theo nguyên nhân: đưa state xuống gần nơi dùng, memo hoá, virtualize, tách bundle",
+      "Đo lại sau khi sửa, không tối ưu theo cảm tính"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Với ứng dụng React lớn, bạn thiết kế quản lý state như thế nào để dễ bảo trì?",
+    "expectedPoints": [
+      "Phân loại state: server state, UI state cục bộ, state toàn cục, state trên URL và state của form",
+      "Server state dùng thư viện cache như TanStack Query hoặc Server Components, không chép vào store toàn cục",
+      "Giữ state gần nơi dùng nhất; chỉ nâng lên hoặc đưa vào store khi nhiều nơi cần",
+      "Tổ chức code theo feature và hạn chế phụ thuộc chéo giữa các feature"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "React Compiler giải quyết vấn đề gì và nó thay đổi cách bạn dùng useMemo, useCallback ra sao?",
+    "expectedPoints": [
+      "Là compiler ở build time tự động memo hoá component và giá trị dựa trên phân tích code",
+      "Giảm nhu cầu viết tay useMemo, useCallback, React.memo trong phần lớn trường hợp",
+      "Yêu cầu code tuân thủ Rules of React như render thuần, không mutate props hoặc state",
+      "Vẫn có thể cần memo thủ công ở vài trường hợp, ví dụ kiểm soát dependency của effect"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Automatic batching trong React 18 và 19 là gì, và khi nào cần flushSync?",
+    "expectedPoints": [
+      "Nhiều lần setState trong cùng một tick được gộp thành một lần render, kể cả trong promise, timeout, event native",
+      "Trước React 18 chỉ gộp trong event handler của React",
+      "flushSync ép React cập nhật DOM ngay, dùng hiếm khi cần đọc DOM ngay sau cập nhật",
+      "Lạm dụng flushSync làm mất lợi ích batching và giảm hiệu năng"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Hook use trong React 19 là gì và nó giúp truyền dữ liệu từ Server Component sang Client Component như thế nào?",
+    "expectedPoints": [
+      "use đọc giá trị của promise hoặc context, và khác hook thường là gọi được trong điều kiện, vòng lặp",
+      "Khi promise chưa xong, component suspend và Suspense gần nhất hiển thị fallback",
+      "Server Component có thể truyền promise làm prop sang Client Component để stream dữ liệu mà không chặn render",
+      "Không nên tạo promise mới trong Client Component mỗi lần render; promise phải ổn định"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Trong Next.js App Router, điều gì quyết định một route được render tĩnh hay động?",
+    "expectedPoints": [
+      "Route mặc định được render tĩnh tại build nếu không dùng dữ liệu gắn với từng request",
+      "Dùng cookies(), headers(), searchParams khiến route động; từ Next.js 15 fetch mặc định không cache",
+      "Có thể dùng generateStaticParams cho route có tham số, và revalidate để làm mới định kỳ",
+      "Cần cân nhắc tải trên server và độ tươi của dữ liệu khi chọn"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "useOptimistic và optimistic update hoạt động thế nào, và cần xử lý gì khi request thất bại?",
+    "expectedPoints": [
+      "Hiển thị ngay kết quả giả định trong UI trong lúc action đang chạy, không chờ server",
+      "useOptimistic gắn với transition hoặc action; khi action kết thúc, state tự quay về giá trị thật",
+      "Khi lỗi, UI trở lại trạng thái thật và nên báo lỗi cho người dùng",
+      "Với thư viện như TanStack Query có thể rollback qua onMutate và onError"
+    ]
+  }
+]

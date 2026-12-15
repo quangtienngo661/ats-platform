@@ -1,0 +1,407 @@
+[
+  {
+    "difficulty": "easy",
+    "questionText": "Mô hình client-server hoạt động như thế nào? Cho ví dụ trong một hệ thống tuyển dụng.",
+    "expectedPoints": [
+      "Client gửi request, server xử lý và trả response",
+      "Server giữ dữ liệu và logic, client lo giao diện",
+      "Ví dụ: trình duyệt của recruiter gọi API lấy danh sách ứng viên"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "REST API và WebSocket khác nhau ở điểm nào? Khi nào bạn chọn WebSocket?",
+    "expectedPoints": [
+      "REST là request-response, mỗi lần client phải chủ động hỏi",
+      "WebSocket giữ kết nối hai chiều, server đẩy dữ liệu bất cứ lúc nào",
+      "Dùng WebSocket cho chat, thông báo realtime, phỏng vấn trực tiếp"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Horizontal scaling và vertical scaling khác nhau thế nào?",
+    "expectedPoints": [
+      "Vertical: nâng cấu hình một máy (CPU, RAM), có giới hạn phần cứng",
+      "Horizontal: thêm nhiều máy, cần load balancer và thiết kế stateless",
+      "Horizontal chịu lỗi tốt hơn nhưng phức tạp hơn"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Load balancer dùng để làm gì? Kể tên một vài thuật toán phân phối request.",
+    "expectedPoints": [
+      "Phân phối request đến nhiều server, tránh quá tải một máy",
+      "Loại bỏ server hỏng nhờ health check",
+      "Thuật toán: round robin, least connections, IP hash"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Cache là gì và vì sao nó giúp hệ thống nhanh hơn?",
+    "expectedPoints": [
+      "Lưu tạm dữ liệu hay đọc ở nơi truy cập nhanh như memory",
+      "Giảm số lần truy vấn database và giảm latency",
+      "Đánh đổi: dữ liệu có thể cũ so với nguồn gốc"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "CDN là gì và khi nào nên dùng?",
+    "expectedPoints": [
+      "Mạng các server phân tán địa lý, lưu bản sao nội dung tĩnh gần người dùng",
+      "Giảm latency và giảm tải cho origin server",
+      "Phù hợp với ảnh, JS, CSS, video; ít hợp với dữ liệu thay đổi liên tục theo người dùng"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Khi nào bạn chọn SQL, khi nào chọn NoSQL?",
+    "expectedPoints": [
+      "SQL phù hợp dữ liệu có quan hệ, cần transaction và ràng buộc",
+      "NoSQL phù hợp schema linh hoạt, khối lượng ghi lớn, scale ngang dễ",
+      "Chọn theo mô hình truy cập dữ liệu, không theo xu hướng"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Server stateless nghĩa là gì và vì sao nó dễ scale?",
+    "expectedPoints": [
+      "Server không lưu trạng thái phiên giữa các request",
+      "Request nào cũng có thể vào server nào, nên thêm máy dễ",
+      "Trạng thái đẩy ra database, Redis hoặc token phía client"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Database index là gì? Nó giúp gì và có cái giá nào?",
+    "expectedPoints": [
+      "Cấu trúc dữ liệu (thường B-tree) giúp tìm bản ghi nhanh không cần quét toàn bảng",
+      "Tăng tốc đọc, đặc biệt với WHERE và JOIN",
+      "Làm chậm ghi và tốn thêm dung lượng"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Latency và throughput khác nhau thế nào?",
+    "expectedPoints": [
+      "Latency là thời gian xử lý một request",
+      "Throughput là số request xử lý được trong một đơn vị thời gian",
+      "Hai chỉ số có thể đánh đổi nhau, ví dụ batching tăng throughput nhưng tăng latency"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Monolith và microservices khác nhau ở điểm nào? Khi nào nên bắt đầu bằng monolith?",
+    "expectedPoints": [
+      "Monolith là một khối deploy, đơn giản, dễ debug",
+      "Microservices tách dịch vụ độc lập, scale và deploy riêng nhưng thêm độ phức tạp vận hành",
+      "Team nhỏ hoặc sản phẩm mới nên bắt đầu bằng monolith có module rõ ràng"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Reverse proxy là gì và nó thường làm những việc gì?",
+    "expectedPoints": [
+      "Đứng trước server, nhận request thay cho server thật",
+      "Làm SSL termination, load balancing, caching, nén",
+      "Che giấu server nội bộ, tăng bảo mật"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "TTL trong cache là gì? Chọn TTL quá ngắn hoặc quá dài thì có vấn đề gì?",
+    "expectedPoints": [
+      "TTL là thời gian sống của một bản ghi cache trước khi hết hạn",
+      "Quá ngắn: cache miss nhiều, ít tác dụng",
+      "Quá dài: dữ liệu cũ (stale) kéo dài"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Single point of failure là gì? Làm sao tránh nó?",
+    "expectedPoints": [
+      "Thành phần mà hỏng thì cả hệ thống ngừng",
+      "Thêm dự phòng (redundancy): nhiều instance, replica, failover",
+      "Dùng health check và tự động chuyển sang bản dự phòng"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "questionText": "Kể vài HTTP status code thường gặp và ý nghĩa của chúng trong thiết kế REST API.",
+    "expectedPoints": [
+      "2xx thành công: 200, 201 tạo mới",
+      "4xx lỗi phía client: 400, 401, 403, 404, 429",
+      "5xx lỗi phía server: 500, 503"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Có những chiến lược cache invalidation nào? Ưu nhược điểm của từng cách?",
+    "expectedPoints": [
+      "TTL: đơn giản nhưng có thể trả dữ liệu cũ tới khi hết hạn",
+      "Xóa hoặc cập nhật cache khi ghi (write-through, event-based): nhất quán hơn nhưng phức tạp",
+      "Cần chọn theo mức chấp nhận dữ liệu cũ của từng loại dữ liệu"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "So sánh cache-aside và write-through.",
+    "expectedPoints": [
+      "Cache-aside: ứng dụng đọc cache, miss thì đọc DB rồi nạp lại cache",
+      "Write-through: ghi qua cache, đồng thời ghi DB, cache luôn mới",
+      "Cache-aside dễ dùng, write-through tốn ghi hơn nhưng giảm miss"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Cache stampede là gì và cách giảm thiểu?",
+    "expectedPoints": [
+      "Nhiều request cùng miss khi một key nóng hết hạn, dồn vào DB",
+      "Dùng lock hoặc request coalescing để chỉ một request nạp lại",
+      "TTL ngẫu nhiên (jitter) hoặc làm mới trước khi hết hạn"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "So sánh token bucket và fixed window cho rate limiting.",
+    "expectedPoints": [
+      "Fixed window đếm request theo khung thời gian cố định, dễ nhưng bị burst ở ranh giới khung",
+      "Token bucket nạp token đều, cho phép burst có kiểm soát",
+      "Token bucket mượt hơn, cần lưu số token và thời điểm nạp"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Rate limiting nên đặt ở đâu và theo khóa nào để chạy đúng khi có nhiều server?",
+    "expectedPoints": [
+      "Đặt ở API gateway hoặc middleware trước ứng dụng",
+      "Khóa theo user, API key hoặc IP tùy mục đích",
+      "Bộ đếm dùng chung như Redis, thao tác nguyên tử, và trả 429 kèm Retry-After"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Vì sao dùng message queue? Giải thích sự khác nhau giữa at-most-once và at-least-once delivery.",
+    "expectedPoints": [
+      "Queue tách producer và consumer, làm đệm khi tải tăng đột biến",
+      "At-most-once: có thể mất message, không trùng",
+      "At-least-once: không mất nhưng có thể trùng, nên consumer cần idempotent"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Khi gọi một dịch vụ bên ngoài bị lỗi tạm thời, bạn thiết kế retry thế nào?",
+    "expectedPoints": [
+      "Retry có giới hạn số lần với exponential backoff",
+      "Thêm jitter để tránh các client retry cùng lúc",
+      "Chỉ retry lỗi tạm thời, và thao tác phải idempotent"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Dead letter queue là gì và dùng khi nào?",
+    "expectedPoints": [
+      "Hàng đợi chứa message xử lý thất bại sau số lần retry tối đa",
+      "Tránh message lỗi chặn hoặc lặp vô hạn trong hàng đợi chính",
+      "Có cảnh báo và quy trình xem lại, sửa rồi đưa xử lý lại"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Idempotency key là gì? Áp dụng cho API thanh toán hoặc tạo đơn thế nào?",
+    "expectedPoints": [
+      "Client gửi một key duy nhất cho mỗi thao tác",
+      "Server lưu key kèm kết quả, request lặp lại thì trả lại kết quả cũ",
+      "Giúp retry an toàn, không tạo bản ghi hoặc thu tiền hai lần"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Database replication kiểu leader-follower hoạt động thế nào? Replication lag gây vấn đề gì?",
+    "expectedPoints": [
+      "Ghi vào leader, follower sao chép và phục vụ đọc",
+      "Tăng khả năng đọc và dự phòng khi leader hỏng",
+      "Lag khiến đọc từ follower thấy dữ liệu cũ, ví dụ vừa ghi xong đọc không thấy"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "So sánh offset pagination và cursor pagination.",
+    "expectedPoints": [
+      "Offset đơn giản nhưng chậm khi offset lớn và lệch khi dữ liệu thay đổi",
+      "Cursor dùng khóa của bản ghi cuối, ổn định và nhanh với bảng lớn",
+      "Cursor khó nhảy tới trang bất kỳ"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Authentication bằng JWT access token và refresh token hoạt động thế nào?",
+    "expectedPoints": [
+      "Access token ngắn hạn gửi kèm mỗi request, server verify chữ ký",
+      "Refresh token dài hạn dùng để lấy access token mới",
+      "Cần cách thu hồi refresh token và lưu token an toàn phía client"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "So sánh session-based authentication và token-based authentication.",
+    "expectedPoints": [
+      "Session lưu trạng thái ở server, dễ thu hồi nhưng cần store dùng chung",
+      "Token tự chứa thông tin, server không cần lưu, hợp với stateless và nhiều service",
+      "Token khó thu hồi trước hạn, nên cần thời hạn ngắn hoặc blocklist"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Người dùng upload CV và hệ thống cần phân tích bằng AI mất vài chục giây. Bạn thiết kế luồng xử lý nền thế nào?",
+    "expectedPoints": [
+      "API lưu file, đẩy job vào queue và trả 202 kèm job id",
+      "Worker xử lý riêng, có retry và lưu trạng thái job",
+      "Client theo dõi bằng polling hoặc WebSocket"
+    ]
+  },
+  {
+    "difficulty": "medium",
+    "questionText": "Optimistic locking và pessimistic locking khác nhau thế nào? Khi nào dùng cái nào?",
+    "expectedPoints": [
+      "Pessimistic khóa bản ghi khi đọc, chặn người khác ghi",
+      "Optimistic dùng version, ghi thất bại nếu version đã đổi rồi retry",
+      "Optimistic hợp khi xung đột hiếm; pessimistic hợp khi xung đột thường xuyên"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Giải thích định lý CAP. Khi có network partition, hệ thống phải chọn gì?",
+    "expectedPoints": [
+      "Consistency, Availability, Partition tolerance: khi có partition chỉ giữ được C hoặc A",
+      "Chọn C: từ chối một số request để đảm bảo dữ liệu đúng",
+      "Chọn A: vẫn phục vụ nhưng có thể trả dữ liệu cũ, sau đó hòa giải"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Strong consistency và eventual consistency khác nhau thế nào? Cho ví dụ mỗi loại.",
+    "expectedPoints": [
+      "Strong: mọi lần đọc thấy lần ghi mới nhất, đổi lại latency cao hơn",
+      "Eventual: các replica hội tụ sau một thời gian, đọc có thể cũ",
+      "Ví dụ strong: số dư tài khoản; eventual: số lượt xem, feed"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Quorum read/write trong hệ thống nhiều replica hoạt động thế nào? Điều kiện nào đảm bảo đọc thấy dữ liệu mới nhất?",
+    "expectedPoints": [
+      "N replica, ghi cần W xác nhận, đọc hỏi R replica",
+      "Nếu R + W > N thì tập đọc và tập ghi giao nhau",
+      "Chỉnh R và W để đánh đổi giữa latency, availability và consistency"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Chọn shard key cho bảng ứng viên của một hệ thống ATS nhiều khách hàng: bạn cân nhắc những gì?",
+    "expectedPoints": [
+      "Phân phối đều dữ liệu và tải, tránh shard quá nóng",
+      "Phù hợp mẫu truy vấn chính, ví dụ theo tenant hoặc công ty để tránh query chéo shard",
+      "Khó đổi shard key về sau nên phải tính trước"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Hot spot trong sharding là gì và bạn xử lý thế nào?",
+    "expectedPoints": [
+      "Một shard hoặc key nhận tải quá lớn, như khách hàng lớn hoặc tin tuyển dụng viral",
+      "Thêm salt hoặc tách nhỏ key nóng ra nhiều shard",
+      "Dùng cache, rebalance shard hoặc giới hạn tải riêng cho key nóng"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Consistent hashing giải quyết vấn đề gì so với hash modulo?",
+    "expectedPoints": [
+      "Hash modulo đổi N thì gần như mọi key phải chuyển chỗ",
+      "Consistent hashing đặt node và key trên vòng, thêm hoặc bớt node chỉ di chuyển một phần key",
+      "Virtual node giúp phân phối đều và cân tải"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Saga pattern là gì? Giải thích choreography và orchestration.",
+    "expectedPoints": [
+      "Chuỗi giao dịch cục bộ, mỗi bước có hành động bù (compensation) khi lỗi",
+      "Choreography: các service phản ứng với event của nhau, không điều phối trung tâm",
+      "Orchestration: một orchestrator ra lệnh từng bước, dễ theo dõi hơn nhưng thêm thành phần trung tâm"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Outbox pattern giải quyết vấn đề gì?",
+    "expectedPoints": [
+      "Vấn đề ghi DB và phát event không nằm trong cùng một transaction, dễ mất event",
+      "Ghi event vào bảng outbox cùng transaction với dữ liệu nghiệp vụ",
+      "Tiến trình riêng đọc outbox và publish, giao at-least-once nên consumer cần idempotent"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Vì sao distributed transaction kiểu two-phase commit ít được dùng ở quy mô lớn? Thay bằng gì?",
+    "expectedPoints": [
+      "2PC cần coordinator, khóa tài nguyên lâu, và coordinator hỏng sẽ chặn hệ thống",
+      "Giảm availability và latency tăng khi nhiều service",
+      "Thay bằng saga cùng nhất quán cuối cùng và idempotency"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Thiết kế hệ thống gửi thông báo (email, push, in-app) cho hàng triệu người dùng. Các thành phần chính là gì?",
+    "expectedPoints": [
+      "API nhận yêu cầu rồi đẩy vào message queue, tách theo kênh",
+      "Worker riêng cho từng kênh, có retry, backoff và dead letter queue",
+      "Dedupe, tuân thủ preference của người dùng, rate limit theo provider"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Thiết kế hệ thống chat: làm sao đảm bảo tin nhắn giao đúng thứ tự và không mất?",
+    "expectedPoints": [
+      "Gán sequence number hoặc timestamp có thứ tự theo từng cuộc hội thoại",
+      "Lưu tin nhắn bền vững trước, rồi mới đẩy qua WebSocket; client gửi ack",
+      "Client retry kèm message id để server dedupe, đồng bộ lại khi kết nối lại"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Event-driven và request-driven (đồng bộ) khác nhau thế nào? Khi nào bạn chọn mỗi loại?",
+    "expectedPoints": [
+      "Request-driven: gọi trực tiếp, đơn giản, có kết quả ngay nhưng ghép nối chặt",
+      "Event-driven: tách rời, chịu tải tốt, thêm consumer dễ nhưng khó debug và là nhất quán cuối cùng",
+      "Chọn đồng bộ khi cần phản hồi ngay, event khi tác vụ nền hoặc nhiều bên quan tâm"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Observability gồm những gì? Bạn theo dõi sức khỏe một hệ thống đang chạy production thế nào?",
+    "expectedPoints": [
+      "Ba trụ cột: logs, metrics, traces",
+      "Dùng correlation id và distributed tracing để lần theo request qua nhiều service",
+      "Đặt SLI, SLO và alert dựa trên triệu chứng như error rate, latency p99"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Circuit breaker là gì? Cùng với timeout và bulkhead, chúng giúp tránh sự cố lan truyền ra sao?",
+    "expectedPoints": [
+      "Circuit breaker ngắt gọi dịch vụ đang lỗi, thử lại sau một khoảng để phục hồi",
+      "Timeout tránh chờ vô hạn; bulkhead cô lập tài nguyên theo dịch vụ",
+      "Kết hợp fallback hoặc degrade nhẹ nhàng để tránh cascading failure"
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "questionText": "Với Kafka hoặc hệ thống message có partition, thứ tự message được đảm bảo ở phạm vi nào và bạn thiết kế key thế nào?",
+    "expectedPoints": [
+      "Thứ tự chỉ đảm bảo trong một partition, không đảm bảo toàn topic",
+      "Chọn partition key theo thực thể cần thứ tự, ví dụ id ứng viên",
+      "Key lệch gây hot partition, và số consumer trong một nhóm bị giới hạn bởi số partition"
+    ]
+  }
+]
