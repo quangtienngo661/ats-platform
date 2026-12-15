@@ -19,7 +19,7 @@ Lịch đề cương ĐA2 là: GĐ1 07–27/09 (multi-tenant + ổn định + SR
 
 **GĐ4 (23/11–13/12) — phỏng vấn trực tuyến, AI co-pilot, thống kê:** code và E2E xong trước lịch, 4 PR nối tiếp trên đỉnh GĐ3 (PR thứ tư bổ sung phòng chờ và thông báo Socket.IO sau khi đối chiếu đề cương), đã vào `dev` (PR #80–#83, 02/12) ([spec](tasks/gd4/spec.md), [delivery](deliveries/gd4.md)). Còn: deploy LiveKit lên prod (cần đồng ý sửa compose prod + nginx). "AI giải thích" của co-pilot đã kiểm với OpenAI thật ngày 13/12/2026.
 
-**GĐ5 (14–26/12):** kiểm thử, tối ưu, deploy, báo cáo; Judge0 tuỳ chọn. Chưa bắt đầu.
+**GĐ5 (14–26/12):** kiểm thử E2E, đo tải và sửa hai API chậm, báo cáo `.docx` xong bản đầu ngày 15/12 ([delivery](deliveries/gd5.md)). Không deploy lên máy chủ và không làm Judge0 (chủ dự án chốt 14/12).
 
 ## Progress Log
 

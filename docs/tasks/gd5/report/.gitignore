@@ -1,0 +1,4 @@
+# The report carries personal details and this repository is public.
+*.docx
+*.pdf
+__pycache__/

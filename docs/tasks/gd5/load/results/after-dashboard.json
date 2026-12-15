@@ -1,0 +1,50 @@
+{
+  "label": "after-dashboard",
+  "seconds": 12,
+  "at": "2026-12-15T09:34:22.131Z",
+  "node": "v24.11.0",
+  "rows": [
+    {
+      "scenario": "dashboard-30d",
+      "connections": 1,
+      "kb": 3.2,
+      "requestsPerSecond": 15.75,
+      "p50": 56,
+      "p97_5": 132,
+      "p99": 395,
+      "max": 428,
+      "ok": 189,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    },
+    {
+      "scenario": "dashboard-30d",
+      "connections": 10,
+      "kb": 3.2,
+      "requestsPerSecond": 21.34,
+      "p50": 451,
+      "p97_5": 638,
+      "p99": 665,
+      "max": 695,
+      "ok": 256,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    },
+    {
+      "scenario": "dashboard-30d",
+      "connections": 50,
+      "kb": 3.2,
+      "requestsPerSecond": 22.25,
+      "p50": 2112,
+      "p97_5": 2332,
+      "p99": 2354,
+      "max": 2369,
+      "ok": 267,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    }
+  ]
+}

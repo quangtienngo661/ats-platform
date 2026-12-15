@@ -1,0 +1,36 @@
+{
+  "label": "after-schedulable",
+  "seconds": 12,
+  "at": "2026-12-15T09:35:08.592Z",
+  "node": "v24.11.0",
+  "rows": [
+    {
+      "scenario": "schedulable-all",
+      "connections": 1,
+      "kb": 5006.5,
+      "requestsPerSecond": 5.75,
+      "p50": 173,
+      "p97_5": 248,
+      "p99": 281,
+      "max": 281,
+      "ok": 69,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    },
+    {
+      "scenario": "schedulable-all",
+      "connections": 10,
+      "kb": 5006.5,
+      "requestsPerSecond": 8.09,
+      "p50": 1163,
+      "p97_5": 1634,
+      "p99": 1658,
+      "max": 1658,
+      "ok": 97,
+      "non2xx": 0,
+      "errors": 0,
+      "timeouts": 0
+    }
+  ]
+}
