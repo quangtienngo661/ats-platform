@@ -156,12 +156,18 @@ export class InterviewSessionService {
       candidateAnswer: answerText,
     });
 
-    const followupResult = await this.llmService.checkInterviewFollowup(
-      qnaId,
-      followupContent,
-    );
+    // The answer is already saved, so it cannot be submitted again: an AI failure here
+    // must cost the candidate the follow-up question only, not the rest of the interview.
+    const followupResult = await this.llmService
+      .checkInterviewFollowup(qnaId, followupContent)
+      .catch((error: Error) => {
+        this.logger.warn(
+          `Follow-up check failed for QnA ${qnaId}, skipping it: ${error.message}`,
+        );
+        return null;
+      });
 
-    if (followupResult.hasFollowup && followupResult.followupQuestion) {
+    if (followupResult?.hasFollowup && followupResult.followupQuestion) {
       await this.prisma.interviewQnA.update({
         where: { qnaId },
         data: {
@@ -306,10 +312,12 @@ export class InterviewSessionService {
     this.logger.log(
       `Generating final result for session ${sessionId} — weightedScore: ${weightedOverallScore}`,
     );
-    const aiResult = await this.llmService.generateInterviewResult(
-      sessionId,
-      resultContent,
-    );
+    const aiResult =
+      (await this.generateSummary(sessionId, resultContent)) ??
+      this.summaryWithoutAi(
+        weightedOverallScore,
+        allQnAs.filter((qna) => qna.correctnessScore === null).length,
+      );
 
     const result = await this.prisma.interviewResult.upsert({
       where: { sessionId },
@@ -337,6 +345,36 @@ export class InterviewSessionService {
       `Session ${sessionId} completed with overallScore: ${aiResult.overallScore}`,
     );
     return result;
+  }
+
+  /** Null when the AI fails twice; nothing retries a pending session later, so the caller must still finish it. */
+  private async generateSummary(sessionId: string, content: string) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        return await this.llmService.generateInterviewResult(
+          sessionId,
+          content,
+        );
+      } catch (error) {
+        this.logger.warn(
+          `Final result failed for session ${sessionId} (attempt ${attempt}/2): ${error.message}`,
+        );
+      }
+    }
+    return null;
+  }
+
+  private summaryWithoutAi(overallScore: number, ungradedCount: number) {
+    const ungradedNote =
+      ungradedCount > 0
+        ? ` Có ${ungradedCount} câu AI không chấm được, tính 0 điểm.`
+        : '';
+    return {
+      overallScore,
+      strengths: [] as string[],
+      weaknesses: [] as string[],
+      actionPlan: `Chưa tổng hợp được nhận xét chung vì AI gặp lỗi. Xem nhận xét của từng câu bên dưới.${ungradedNote}`,
+    };
   }
 
   async finalizeSession(sessionId: string, emitCompleted = true) {
