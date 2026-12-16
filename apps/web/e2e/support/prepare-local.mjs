@@ -53,7 +53,7 @@ try {
 
 // A run needs five real logins. Respect the real 5/minute limit after prior runs;
 // wait for counters to expire naturally instead of disabling or deleting them.
-const redis = new Redis({ host: 'localhost', port: 56379, maxRetriesPerRequest: 1 });
+const redis = new Redis({ host: 'localhost', port: Number(process.env.TEST_REDIS_PORT ?? 56379), maxRetriesPerRequest: 1 });
 try {
   let cursor = '0';
   const keys = [];

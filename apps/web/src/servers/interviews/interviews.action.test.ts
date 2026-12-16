@@ -5,6 +5,7 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   createInterviewScheduleAction,
   getCandidateInterviewSchedulesAction,
+  getSchedulableInterviewApplicationsAction,
   updateInterviewScheduleAction,
 } from './interviews.action';
 
@@ -154,5 +155,15 @@ describe('getCandidateInterviewSchedulesAction', () => {
     expect(mocks.get).toHaveBeenCalledWith('/interviews/schedules/my', {
       params: { status: 'scheduled', fromDate: '2026-10-04', order: 'asc', limit: 50 },
     });
+  });
+});
+
+describe('getSchedulableInterviewApplicationsAction', () => {
+  it('asks the API for the interview column only, not the whole board', async () => {
+    const waiting = { applicationId: 'app-1', status: 'interview' };
+    mocks.get.mockResolvedValueOnce({ data: { applied: [], interview: [waiting] } });
+
+    await expect(getSchedulableInterviewApplicationsAction()).resolves.toEqual([waiting]);
+    expect(mocks.get).toHaveBeenCalledExactlyOnceWith('/applications/board/all', { params: { status: 'interview' } });
   });
 });

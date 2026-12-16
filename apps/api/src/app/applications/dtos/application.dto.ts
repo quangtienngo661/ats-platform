@@ -2,6 +2,7 @@ import { ApplicationStatus } from '@ats-platform/database';
 import {
     IsBoolean,
     IsEnum,
+    IsIn,
     IsNumber,
     IsOptional,
     IsString,
@@ -33,6 +34,23 @@ export class UpdateApplicationStatusDto {
     @IsString()
     @IsOptional()
     rejectionReason?: string;
+}
+
+/** The columns of a Kanban board; cancelled applications have none. */
+export const KANBAN_STATUSES = [
+    ApplicationStatus.applied,
+    ApplicationStatus.screening,
+    ApplicationStatus.interview,
+    ApplicationStatus.offer,
+    ApplicationStatus.hired,
+    ApplicationStatus.rejected,
+] as const;
+export type KanbanStatus = (typeof KANBAN_STATUSES)[number];
+
+export class GetAllKanbanBoardQueryDto {
+    @IsOptional()
+    @IsIn(KANBAN_STATUSES)
+    status?: KanbanStatus;
 }
 
 export class GetApplicationsByJobQueryDto {

@@ -301,7 +301,7 @@ export async function completeInterviewScheduleAction(interviewId: string): Prom
 
 export async function getSchedulableInterviewApplicationsAction(): Promise<IApplicationDto[]> {
     try {
-        const response = await http.get('/applications/board/all');
+        const response = await http.get('/applications/board/all', { params: { status: ApplicationStatus.interview } });
         const board = response.data ?? response;
         return (board?.[ApplicationStatus.interview] ?? []) as IApplicationDto[];
     } catch (error) {

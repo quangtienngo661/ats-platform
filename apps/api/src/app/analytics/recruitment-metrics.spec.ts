@@ -131,4 +131,18 @@ describe('dailyTrend', () => {
       { date: '2026-11-03', count: 0 },
     ]);
   });
+
+  // Building a formatter costs about 0.1 ms: one per application blocked the event loop for 280 ms at 3 333 applications.
+  it('builds one date formatter however many applications there are', () => {
+    const from = new Date('2026-11-01T00:00:00.000Z');
+    const to = new Date('2026-11-03T16:59:59.000Z');
+    const apps = Array.from({ length: 500 }, () => ({ appliedAt: new Date('2026-11-01T03:00:00.000Z') }));
+    const formatter = jest.spyOn(Intl, 'DateTimeFormat');
+    try {
+      expect(dailyTrend(apps, from, to)[0]).toEqual({ date: '2026-11-01', count: 500 });
+      expect(formatter).toHaveBeenCalledTimes(1);
+    } finally {
+      formatter.mockRestore();
+    }
+  });
 });

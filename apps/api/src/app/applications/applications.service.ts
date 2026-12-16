@@ -18,6 +18,7 @@ import {
   CreateApplicationDto,
   GetApplicationsByJobQueryDto,
   UpdateApplicationStatusDto,
+  KanbanStatus,
 } from './dtos/application.dto';
 import {
   applicationIncludeOptions,
@@ -344,11 +345,11 @@ export class ApplicationsService {
     return { message: 'Rút đơn ứng tuyển thành công' };
   }
 
-  async getAllKanbanBoard(caller: TenantCaller) {
+  async getAllKanbanBoard(caller: TenantCaller, status?: KanbanStatus) {
     // Organization scope for every staff role. Before this only a recruiter was
     // filtered at all, so any other role that reached here saw every application.
     const whereCondition: Prisma.ApplicationWhereInput = {
-      status: { not: ApplicationStatus.cancelled },
+      status: status ?? { not: ApplicationStatus.cancelled },
       ...organizationScope(caller),
     };
 
