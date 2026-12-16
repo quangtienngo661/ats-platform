@@ -27,7 +27,7 @@ describe('JwtStrategy', () => {
 
     // A token minted while this user was still an admin must not grant admin now.
     await expect(
-      strategy.validate({ userId: 'user-1', role: UserRole.admin } as any),
+      strategy.validate({ typ: 'access', userId: 'user-1', role: UserRole.admin } as any),
     ).resolves.toEqual({
       userId: 'user-1',
       role: UserRole.candidate,
@@ -46,7 +46,7 @@ describe('JwtStrategy', () => {
       );
 
       await expect(
-        strategy.validate({ userId: 'user-1' }),
+        strategy.validate({ typ: 'access', userId: 'user-1' }),
       ).resolves.toMatchObject({
         role: UserRole.recruiter,
         organizationId: 'org-1',
@@ -59,7 +59,7 @@ describe('JwtStrategy', () => {
       );
 
       await expect(
-        strategy.validate({ userId: 'user-1' }),
+        strategy.validate({ typ: 'access', userId: 'user-1' }),
       ).resolves.toMatchObject({
         role: UserRole.org_admin,
         organizationId: 'org-2',
@@ -74,7 +74,7 @@ describe('JwtStrategy', () => {
       );
 
       await expect(
-        strategy.validate({ userId: 'user-1' }),
+        strategy.validate({ typ: 'access', userId: 'user-1' }),
       ).resolves.toMatchObject({
         role: UserRole.admin,
         organizationId: null,
@@ -89,7 +89,7 @@ describe('JwtStrategy', () => {
       );
 
       await expect(
-        strategy.validate({ userId: 'user-1' }),
+        strategy.validate({ typ: 'access', userId: 'user-1' }),
       ).resolves.toMatchObject({
         organizationId: null,
       });
@@ -105,6 +105,7 @@ describe('JwtStrategy', () => {
 
       await expect(
         strategy.validate({
+          typ: 'access',
           userId: 'user-1',
           organizationId: 'org-old',
         } as any),
@@ -126,7 +127,7 @@ describe('JwtStrategy', () => {
       dbUser({ status: UserStatus.inactive }),
     );
 
-    await expect(strategy.validate({ userId: 'user-1' })).rejects.toThrow(
+    await expect(strategy.validate({ typ: 'access', userId: 'user-1' })).rejects.toThrow(
       'vô hiệu hóa',
     );
   });
@@ -134,13 +135,24 @@ describe('JwtStrategy', () => {
   it('rejects a token whose user no longer exists', async () => {
     prisma.user.findUnique.mockResolvedValue(null);
 
-    await expect(strategy.validate({ userId: 'ghost' })).rejects.toThrow(
+    await expect(strategy.validate({ typ: 'access', userId: 'ghost' })).rejects.toThrow(
       'Token không hợp lệ',
     );
   });
 
+  it.each([['refresh'], [undefined]])(
+    'rejects a valid token of type %s: only access tokens open the API',
+    async (typ) => {
+      prisma.user.findUnique.mockResolvedValue(dbUser());
+
+      await expect(
+        strategy.validate({ typ, userId: 'user-1' } as any),
+      ).rejects.toThrow('Token không hợp lệ');
+    },
+  );
+
   it('rejects a payload with no userId', async () => {
-    await expect(strategy.validate({})).rejects.toThrow('Token không hợp lệ');
+    await expect(strategy.validate({ typ: 'access' })).rejects.toThrow('Token không hợp lệ');
     expect(prisma.user.findUnique).not.toHaveBeenCalled();
   });
 });

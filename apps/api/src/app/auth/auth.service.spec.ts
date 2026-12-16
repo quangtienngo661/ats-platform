@@ -75,6 +75,13 @@ describe('AuthService', () => {
         }),
       }),
     );
+    expect(jwt.signAsync.mock.calls).toEqual([
+      [{ typ: 'access', userId: 'user-1', role: 'candidate', fullName: 'Alice' }],
+      [
+        { typ: 'refresh', userId: 'user-1', role: 'candidate', fullName: 'Alice' },
+        { expiresIn: '7d' },
+      ],
+    ]);
   });
 
   it('rejects login for a deactivated account', async () => {
@@ -96,6 +103,7 @@ describe('AuthService', () => {
 
   it('rejects a refresh token whose account has been deactivated', async () => {
     jwt.verifyAsync.mockResolvedValue({
+      typ: 'refresh',
       userId: 'user-1',
       role: 'candidate',
       fullName: 'Alice',
@@ -191,6 +199,7 @@ describe('AuthService', () => {
 
   it('rotates a valid refresh token and sets the new cookie', async () => {
     jwt.verifyAsync.mockResolvedValue({
+      typ: 'refresh',
       userId: 'user-1',
       role: 'candidate',
       fullName: 'Alice',
@@ -230,7 +239,48 @@ describe('AuthService', () => {
       'rt-2.new-refresh',
       expect.any(Object),
     );
+    expect(jwt.signAsync.mock.calls).toEqual([
+      [{ typ: 'access', userId: 'user-1', role: 'candidate', fullName: 'Alice' }],
+      [
+        { typ: 'refresh', userId: 'user-1', role: 'candidate', fullName: 'Alice' },
+        { expiresIn: '7d' },
+      ],
+    ]);
   });
+
+  it.each([['access'], [undefined]])(
+    'refuses to renew a session from a token of type %s',
+    async (typ) => {
+      jwt.verifyAsync.mockResolvedValue({
+        typ,
+        userId: 'user-1',
+        role: 'candidate',
+        fullName: 'Alice',
+      });
+      prisma.refreshToken.findUnique.mockResolvedValue({
+        id: 'rt-1',
+        userId: 'user-1',
+        tokenHash: 'hash',
+        revoked: false,
+        expiresAt: new Date(Date.now() + 60_000),
+      });
+      prisma.user.findUnique.mockResolvedValue({
+        userId: 'user-1',
+        role: UserRole.candidate,
+        fullName: 'Alice',
+        status: UserStatus.active,
+      });
+      prisma.refreshToken.create.mockResolvedValue({ id: 'rt-2' });
+
+      await expect(
+        service.refreshToken(
+          mockRequest({}, { refreshToken: 'rt-1.token' }),
+          mockResponse(),
+        ),
+      ).rejects.toThrow('Refresh token không hợp lệ');
+      expect(prisma.refreshToken.create).not.toHaveBeenCalled();
+    },
+  );
 
   it('logs out by revoking a matching token and clearing the cookie', async () => {
     prisma.refreshToken.findUnique.mockResolvedValue({

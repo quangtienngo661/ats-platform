@@ -90,7 +90,7 @@ describe('GĐ1 A8 — stale socket authority', () => {
 
   it('does not authenticate a pending stale DB snapshot after invalidation', async () => {
     const jwt = createJwtMock();
-    jwt.verifyAsync.mockResolvedValue({ userId: 'u1' });
+    jwt.verifyAsync.mockResolvedValue({ typ: 'access', userId: 'u1' });
     service = new SocketIoService(jwt as any, prisma as any);
     let finishDatabaseRead!: (value: unknown) => void;
     prisma.user.findUnique.mockReturnValue(new Promise((resolve) => {

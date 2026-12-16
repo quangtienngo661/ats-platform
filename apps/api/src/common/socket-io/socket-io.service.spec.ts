@@ -130,7 +130,7 @@ describe('SocketIoService', () => {
   });
 
   it("attaches the caller's organization at the handshake, from the database", async () => {
-    jwt.verifyAsync.mockResolvedValue({ userId: 'u1' });
+    jwt.verifyAsync.mockResolvedValue({ typ: 'access', userId: 'u1' });
     prisma.user.findUnique.mockResolvedValue({
       userId: 'u1',
       role: 'recruiter',
@@ -163,7 +163,7 @@ describe('SocketIoService', () => {
   });
 
   it('does not lose an authorized job-room join arriving during authentication', async () => {
-    let verify!: (value: { userId: string }) => void;
+    let verify!: (value: { typ: string; userId: string }) => void;
     jwt.verifyAsync.mockReturnValue(
       new Promise((resolve) => {
         verify = resolve;
@@ -191,17 +191,40 @@ describe('SocketIoService', () => {
 
     const authentication = service.handleConnection(socket);
     const joining = service.handleJoinJobRoom(socket, { jobId: 'job-1' });
-    verify({ userId: 'u1' });
+    verify({ typ: 'access', userId: 'u1' });
     await Promise.all([authentication, joining]);
 
     expect(socket.data.user.organizationId).toBe('org-1');
     expect(socket.join).toHaveBeenCalledWith('job_job-1');
   });
 
+  it('disconnects a caller who connects with a refresh token', async () => {
+    jwt.verifyAsync.mockResolvedValue({ typ: 'refresh', userId: 'u1' });
+    prisma.user.findUnique.mockResolvedValue({
+      userId: 'u1',
+      role: 'candidate',
+      status: 'active',
+      organizationId: null,
+      recruiter: null,
+    });
+    const socket = {
+      id: 'socket-refresh',
+      handshake: { auth: { token: 't' }, headers: {} },
+      data: {},
+      join: jest.fn(),
+      disconnect: jest.fn(),
+    } as any;
+
+    await service.handleConnection(socket);
+
+    expect(socket.disconnect).toHaveBeenCalledWith(true);
+    expect(socket.join).not.toHaveBeenCalled();
+  });
+
   it.each(['missing', 'inactive', 'invalid'] as const)(
     'disconnects a %s caller before it can join a room',
     async (scenario) => {
-      jwt.verifyAsync.mockResolvedValue({ userId: 'u1' });
+      jwt.verifyAsync.mockResolvedValue({ typ: 'access', userId: 'u1' });
       if (scenario === 'invalid')
         jwt.verifyAsync.mockRejectedValue(new Error('bad JWT'));
       prisma.user.findUnique.mockResolvedValue(
@@ -233,7 +256,7 @@ describe('SocketIoService', () => {
   it.each(['invalid-token', 'other-organization'])(
     'denies a pending room join after authentication resolves to %s',
     async (scenario) => {
-      let finish!: (value: { userId: string }) => void;
+      let finish!: (value: { typ: string; userId: string }) => void;
       let fail!: (error: Error) => void;
       jwt.verifyAsync.mockReturnValue(new Promise((resolve, reject) => {
         finish = resolve;
@@ -252,7 +275,7 @@ describe('SocketIoService', () => {
       const authentication = service.handleConnection(socket);
       const joining = service.handleJoinJobRoom(socket, { jobId: 'job-2' });
       if (scenario === 'invalid-token') fail(new Error('bad JWT'));
-      else finish({ userId: 'u1' });
+      else finish({ typ: 'access', userId: 'u1' });
       await Promise.all([authentication, joining]);
 
       expect(socket.join).not.toHaveBeenCalledWith('job_job-2');
