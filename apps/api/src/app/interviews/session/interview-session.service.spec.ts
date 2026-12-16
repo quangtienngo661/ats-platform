@@ -137,6 +137,30 @@ describe('InterviewSessionService', () => {
     expect(queue.add).toHaveBeenCalledWith('evaluate_qna', { qnaId: 'qna-1' });
   });
 
+  it('skips the follow-up, still grades the answer and moves on when the AI fails', async () => {
+    prisma.interviewQnA.findUnique.mockResolvedValue({
+      qnaId: 'qna-1',
+      sessionId: 'session-1',
+      answerText: null,
+      questionText: 'Question',
+      expectedPoints: ['point'],
+    });
+    llmService.checkInterviewFollowup.mockRejectedValue(new Error('AI down'));
+    prisma.interviewQnA.findFirst.mockResolvedValue({
+      qnaId: 'qna-2',
+      orderIndex: 2,
+      questionText: 'Next',
+    });
+
+    await expect(
+      service.submitAnswer('session-1', 'qna-1', 'Answer'),
+    ).resolves.toEqual({
+      type: 'next_question',
+      question: { qnaId: 'qna-2', orderIndex: 2, questionText: 'Next' },
+    });
+    expect(queue.add).toHaveBeenCalledWith('evaluate_qna', { qnaId: 'qna-1' });
+  });
+
   it('marks session pending when some answers are not evaluated yet', async () => {
     prisma.interviewSession.findUnique.mockResolvedValue({
       sessionId: 'session-1',
@@ -195,6 +219,91 @@ describe('InterviewSessionService', () => {
       { resultId: 'result-1', overallScore: 80 },
       'interview_session-1',
     );
+  });
+
+  describe('when the AI cannot write the final summary', () => {
+    const graded = (score: number | null, feedback: string) => ({
+      orderIndex: 1,
+      questionText: 'Question',
+      difficulty: 'medium',
+      answerText: 'Answer',
+      correctnessScore: score,
+      feedback,
+      coveredPoints: [],
+      missedPoints: [],
+    });
+
+    beforeEach(() => {
+      prisma.interviewSession.findUnique.mockResolvedValue({
+        sessionId: 'session-1',
+        difficultyLevel: 'medium',
+        topic: { name: 'Backend' },
+        candidate: { user: { fullName: 'Alice' } },
+      });
+      prisma.interviewResult.findUnique.mockResolvedValue(null);
+      prisma.interviewResult.upsert.mockImplementation(
+        async ({ create }: any) => create,
+      );
+    });
+
+    it('tries once more before giving up on the summary', async () => {
+      prisma.interviewQnA.findMany.mockResolvedValue([graded(80, 'Good')]);
+      llmService.generateInterviewResult
+        .mockRejectedValueOnce(new Error('AI down'))
+        .mockResolvedValueOnce({
+          overallScore: 80,
+          strengths: ['A'],
+          weaknesses: ['B'],
+          actionPlan: 'C',
+        });
+
+      await expect(service.endSession('session-1')).resolves.toEqual({
+        sessionId: 'session-1',
+        overallScore: 80,
+        strengths: ['A'],
+        weaknesses: ['B'],
+        actionPlan: 'C',
+      });
+    });
+
+    it('completes the session with the computed score instead of leaving it pending', async () => {
+      prisma.interviewQnA.findMany.mockResolvedValue([
+        graded(80, 'Good'),
+        graded(61, 'Fair'),
+      ]);
+      llmService.generateInterviewResult.mockRejectedValue(
+        new Error('AI down'),
+      );
+
+      await expect(service.endSession('session-1')).resolves.toEqual({
+        sessionId: 'session-1',
+        overallScore: 70.5,
+        strengths: [],
+        weaknesses: [],
+        actionPlan:
+          'Chưa tổng hợp được nhận xét chung vì AI gặp lỗi. Xem nhận xét của từng câu bên dưới.',
+      });
+      expect(prisma.interviewSession.update).toHaveBeenCalledWith({
+        where: { sessionId: 'session-1' },
+        data: { status: InterviewStatus.completed },
+      });
+    });
+
+    it('says that ungraded questions count as zero', async () => {
+      prisma.interviewQnA.findMany.mockResolvedValue([
+        graded(80, 'Good'),
+        graded(null, '[ERROR] Chấm điểm thất bại: AI down'),
+      ]);
+      llmService.generateInterviewResult.mockRejectedValue(
+        new Error('AI down'),
+      );
+
+      await expect(service.endSession('session-1')).resolves.toMatchObject({
+        overallScore: 40,
+        actionPlan:
+          'Chưa tổng hợp được nhận xét chung vì AI gặp lỗi. Xem nhận xét của từng câu bên dưới. Có 1 câu AI không chấm được, tính 0 điểm.',
+      });
+    });
   });
 
   it('abandons only owned in-progress sessions', async () => {
