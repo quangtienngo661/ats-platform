@@ -1,6 +1,7 @@
 import { Module, OnModuleInit } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
+import { AUTH_THROTTLERS } from './auth-throttlers';
 import { UsersModule } from '../users/users.module';
 import { PassportModule } from '@nestjs/passport';
 import dotenv from 'dotenv';
@@ -32,7 +33,7 @@ dotenv.config();
     ThrottlerModule.forRootAsync({
       inject: ['REDIS_CLIENT'],
       useFactory: (redis: Redis) => ({
-        throttlers: [{ ttl: 60000, limit: 5 }],
+        throttlers: AUTH_THROTTLERS,
         storage: new RedisThrottlerStorage(redis),
       }),
     }),

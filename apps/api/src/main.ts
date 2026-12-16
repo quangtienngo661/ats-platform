@@ -12,6 +12,7 @@ import { GlobalExceptionFilter } from './common/filters/global-exception.filter'
 import { WinstonModule } from 'nest-winston';
 import { winstonConfig } from './common/logging/winston.config';
 import { requestIdMiddleware } from './common/logging/request-id.middleware';
+import { TRUSTED_PROXIES } from './common/configs/trusted-proxies';
 
 const VALIDATION_MESSAGES: Record<string, string> = {
   whitelistValidation: 'không được phép gửi lên',
@@ -66,7 +67,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     logger: WinstonModule.createLogger(winstonConfig),
   });
-  app.getHttpAdapter().getInstance().set('trust proxy', true);
+  app.getHttpAdapter().getInstance().set('trust proxy', TRUSTED_PROXIES);
   app.use(requestIdMiddleware);
 
   // Without this, SIGTERM (docker stop, a redeploy) kills the process outright:

@@ -24,12 +24,19 @@ import { RolesGuard } from '../../common/guards/roles.guard';
 import { AuthGuard } from '@nestjs/passport';
 import { ThrottlerGuard, Throttle } from '@nestjs/throttler';
 
+/** The guard runs before validation, so `email` can still be anything here. */
+export const loginTracker = (req: { ip?: string; body?: { email?: unknown } }) => {
+  const email = req.body?.email;
+  return `${req.ip ?? ''}|${typeof email === 'string' ? email.trim().toLowerCase() : ''}`;
+};
+
 @ApiTags('Xác thực')
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { getTracker: loginTracker } })
   @Post('login')
   @ApiOperation({
     summary: 'Đăng nhập',

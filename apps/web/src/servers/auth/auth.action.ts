@@ -4,15 +4,25 @@ import { decodeTokenPayload } from "@/lib/decodeTokenPayload";
 import { safeCallbackPath } from "@/lib/safe-callback-url";
 import { SERVER_URL } from "@/types/constants/urls";
 import axios, { AxiosResponse } from "axios";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { actionErrorMessage, apiErrorResponse } from "@/lib/action-error";
 
 // -------------- Helpers ----------------
+/**
+ * The API limits these calls per address, and sees only this server's address unless the
+ * visitor's is passed on. The chain goes through unchanged: the API decides which part to trust.
+ */
+const visitorAddress = async () => {
+    const forwardedFor = (await headers()).get("x-forwarded-for");
+    return { headers: forwardedFor ? { "X-Forwarded-For": forwardedFor } : {} };
+}
+
 const getAccessToken = async (payload: RequestPayload) => {
     const response = await axios.post(
         `${process.env.API_INTERNAL_URL ?? SERVER_URL}/auth/login`,
-        payload
+        payload,
+        await visitorAddress()
     );
 
 
@@ -159,7 +169,7 @@ export async function registerAction(
     }
 
     try {
-        await axios.post(`${process.env.API_INTERNAL_URL ?? SERVER_URL}/auth/register`, payload);
+        await axios.post(`${process.env.API_INTERNAL_URL ?? SERVER_URL}/auth/register`, payload, await visitorAddress());
     } catch (error) {
         return { success: false, message: actionErrorMessage(error, "Đăng ký thất bại") };
     }
@@ -303,7 +313,7 @@ export async function forgotPasswordAction(
     }
 
     try {
-        await axios.post(`${process.env.API_INTERNAL_URL ?? SERVER_URL}/auth/forgot-password`, { email });
+        await axios.post(`${process.env.API_INTERNAL_URL ?? SERVER_URL}/auth/forgot-password`, { email }, await visitorAddress());
         return { success: true, message: "Email khôi phục mật khẩu đã được gửi" };
     } catch (error) {
         return { success: false, message: actionErrorMessage(error, "Không thể gửi email khôi phục mật khẩu") };
@@ -322,7 +332,7 @@ export async function resetPasswordAction(
     }
 
     try {
-        await axios.post(`${process.env.API_INTERNAL_URL ?? SERVER_URL}/auth/reset-password`, { token, password });
+        await axios.post(`${process.env.API_INTERNAL_URL ?? SERVER_URL}/auth/reset-password`, { token, password }, await visitorAddress());
         return { success: true, message: "Đặt lại mật khẩu thành công" };
     } catch (error) {
         return { success: false, message: actionErrorMessage(error, "Đặt lại mật khẩu thất bại") };
