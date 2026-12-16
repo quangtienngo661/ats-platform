@@ -18,6 +18,7 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
 import { CLIENT_URL } from '../../common/constants/urls';
+import { TOKEN_TYPE } from '../../common/constants/token-type';
 import { SendVerificationEmailJobData } from '../../common/mail/processors/send-verification.processor';
 
 const NODE_ENV = process.env.NODE_ENV || 'development';
@@ -145,19 +146,7 @@ export class AuthService {
       throw new UnauthorizedException('Tài khoản đã bị vô hiệu hóa');
     }
 
-    const accessToken = await this.jwtService.signAsync({
-      userId: user.userId,
-      role: user.role as UserRole,
-      fullName: user.fullName,
-    });
-    const refreshToken = await this.jwtService.signAsync(
-      {
-        userId: user.userId,
-        role: user.role as UserRole,
-        fullName: user.fullName,
-      },
-      { expiresIn: '7d' },
-    );
+    const { accessToken, refreshToken } = await this.signTokens(user);
     const hashedRefreshToken = bcrypt.hashSync(refreshToken, 10);
 
     const newRefreshTokenRow = await this.prisma.refreshToken.create({
@@ -170,6 +159,28 @@ export class AuthService {
     });
 
     return { accessToken, refreshToken, refreshTokenId: newRefreshTokenRow.id };
+  }
+
+  private async signTokens(user: {
+    userId: string;
+    role: UserRole;
+    fullName: string | null;
+  }) {
+    // bcrypt hashes only the first 72 bytes of the refresh token, so `userId` stays first.
+    const claims = {
+      userId: user.userId,
+      role: user.role,
+      fullName: user.fullName,
+    };
+    const accessToken = await this.jwtService.signAsync({
+      ...claims,
+      typ: TOKEN_TYPE.access,
+    });
+    const refreshToken = await this.jwtService.signAsync(
+      { ...claims, typ: TOKEN_TYPE.refresh },
+      { expiresIn: '7d' },
+    );
+    return { accessToken, refreshToken };
   }
 
   async register(registerDto: RegisterDto) {
@@ -338,7 +349,7 @@ export class AuthService {
     }
 
     const tokenPayload = await this.jwtService.verifyAsync(currentRefreshToken);
-    if (!tokenPayload || typeof tokenPayload === 'string') {
+    if (tokenPayload?.typ !== TOKEN_TYPE.refresh) {
       throw new UnauthorizedException('Refresh token không hợp lệ');
     }
 
@@ -378,19 +389,8 @@ export class AuthService {
       throw new UnauthorizedException('Tài khoản đã bị vô hiệu hóa');
     }
 
-    const accessToken = await this.jwtService.signAsync({
-      userId: user.userId,
-      role: user.role,
-      fullName: user.fullName,
-    });
-    const newRefreshToken = await this.jwtService.signAsync(
-      {
-        userId: user.userId,
-        role: user.role,
-        fullName: user.fullName,
-      },
-      { expiresIn: '7d' },
-    );
+    const { accessToken, refreshToken: newRefreshToken } =
+      await this.signTokens(user);
     const hashedNewRefreshToken = bcrypt.hashSync(newRefreshToken, 10);
 
     const newRefreshTokenRow = await this.prisma.refreshToken.create({
