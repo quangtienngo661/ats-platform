@@ -1,6 +1,13 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { logoutAction, signInAction, verifyEmailAction } from './auth.action';
+import {
+  forgotPasswordAction,
+  logoutAction,
+  registerAction,
+  resetPasswordAction,
+  signInAction,
+  verifyEmailAction,
+} from './auth.action';
 
 const mocks = vi.hoisted(() => ({
   post: vi.fn(),
@@ -8,10 +15,12 @@ const mocks = vi.hoisted(() => ({
   get: vi.fn(),
   remove: vi.fn(),
   set: vi.fn(),
+  header: vi.fn(),
 }));
 vi.mock('axios', () => ({ default: { post: mocks.post, get: mocks.apiGet } }));
 vi.mock('next/headers', () => ({
   cookies: async () => ({ get: mocks.get, delete: mocks.remove, set: mocks.set }),
+  headers: async () => ({ get: mocks.header }),
 }));
 vi.mock('next/navigation', async (importOriginal) => ({
   ...await importOriginal<typeof import('next/navigation')>(),
@@ -90,6 +99,7 @@ describe('signInAction — organization-admin portal (A1)', () => {
     expect(mocks.post).toHaveBeenCalledWith(
       'http://127.0.0.1:5000/api/auth/login',
       { email: 'organization-admin@ats.test', password: 'OrgAdmin@123' },
+      { headers: {} },
     );
     expect(mocks.set.mock.calls.map(([cookie]) => ({ name: cookie.name, value: cookie.value })))
       .toEqual([
@@ -172,5 +182,31 @@ describe('safe login and verification redirects', () => {
     mocks.apiGet.mockRejectedValue({ response: { status: 302, headers: { location: 'https://client.example/verification-success' } } });
     const form = new FormData(); form.set('token', 'sample');
     await expect(verifyEmailAction({ success: false, message: '' }, form)).rejects.toThrow('redirect:/verification-success');
+  });
+});
+
+describe("rate-limited calls carry the visitor's address", () => {
+  const form = (fields: Record<string, string>) => {
+    const data = new FormData();
+    Object.entries(fields).forEach(([name, value]) => data.set(name, value));
+    return data;
+  };
+  const idle = { success: false, message: '' };
+  const cases: [string, () => Promise<unknown>][] = [
+    ['login', () => signInAction(idle, form({ email: 'a@ats.test', password: 'p', role: 'candidate' }))],
+    ['register', () => registerAction(idle, form({ email: 'a@ats.test', password: 'p', fullName: 'A' }))],
+    ['forgot-password', () => forgotPasswordAction(idle, form({ email: 'a@ats.test' }))],
+    ['reset-password', () => resetPasswordAction(idle, form({ token: 't', password: 'p' }))],
+  ];
+
+  it.each(cases)('%s forwards the chain the gateway sent, unchanged', async (route, run) => {
+    mocks.header.mockImplementation((name: string) => (name === 'x-forwarded-for' ? '198.51.100.1, 203.0.113.7' : null));
+    mocks.post.mockRejectedValue(new Error('offline'));
+    await run();
+    expect(mocks.post).toHaveBeenCalledWith(
+      `http://127.0.0.1:5000/api/auth/${route}`,
+      expect.anything(),
+      { headers: { 'X-Forwarded-For': '198.51.100.1, 203.0.113.7' } },
+    );
   });
 });
