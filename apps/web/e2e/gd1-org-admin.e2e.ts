@@ -331,6 +331,71 @@ test.describe('GĐ1 tuần cuối — portal org_admin với hai tổ chức th�
     expect(forbiddenAssignment.status()).toBe(403);
   });
 
+  test('org_admin sửa thông tin công ty và khách thấy trên tin tuyển dụng', async ({ browser, baseURL }) => {
+    const newName = `${fixture.orgA.name} mới`;
+    const guest = await browser.newContext({ baseURL });
+    try {
+      const field = (name: string) => organizationPage.getByRole('textbox', { name, exact: true });
+      const save = () => organizationPage.getByRole('button', { name: 'Lưu thay đổi', exact: true }).click();
+      await organizationPage.getByRole('link', { name: 'Thông tin công ty', exact: true }).first().click();
+      await expect(organizationPage).toHaveURL(/\/company-profile$/);
+      await expect(field('Tên công ty')).toHaveValue(fixture.orgA.name);
+
+      await field('Email').fill('tuyendung@');
+      await save();
+      await expect(organizationPage.getByText('Dữ liệu không hợp lệ: Email không hợp lệ', { exact: true })).toBeVisible();
+      await expect(field('Email')).toHaveValue('tuyendung@');
+
+      await field('Tên công ty').fill(newName);
+      await field('Mã số thuế').fill('0312345678');
+      await organizationPage.getByRole('combobox', { name: 'Lĩnh vực hoạt động', exact: true }).selectOption('Công nghệ thông tin');
+      await field('Giới thiệu').fill('Phát triển phần mềm bán hàng.');
+      await field('Địa chỉ').fill('1 Lê Lợi, Quận 1, TP.HCM');
+      await field('Số điện thoại').fill('028 1234 5678');
+      await field('Email').fill('tuyendung@congty-a.vn');
+      await field('Website').fill('congty-a.vn');
+      await save();
+      await expect(organizationPage.getByText('Đã lưu thông tin công ty', { exact: true })).toBeVisible();
+      // The sidebar reads the name from the server; no reload happened since the save.
+      await expect(organizationPage.getByText(newName, { exact: true }).first()).toBeVisible();
+
+      await organizationPage.reload();
+      await expect(field('Website')).toHaveValue('https://congty-a.vn');
+      await expect(field('Tên công ty')).toHaveValue(newName);
+
+      const companyUrl = `${apiBaseUrl()}/organizations/me`;
+      const headers = { Authorization: `Bearer ${await accessToken(organizationPage)}` };
+      const adminHeaders = { Authorization: `Bearer ${await accessToken(adminPage)}` };
+      const otherTenant = await organizationContext.request.patch(companyUrl, {
+        headers, data: { name: 'x', organizationId: fixture.orgB.id },
+      });
+      expect(otherTenant.status()).toBe(400);
+      // The API also reads the session cookie, so only a context without one is a guest.
+      expect((await guest.request.patch(companyUrl, { data: { name: 'x' } })).status()).toBe(401);
+      expect((await adminContext.request.patch(companyUrl, { headers: adminHeaders, data: { name: 'x' } })).status()).toBe(403);
+
+      const published = await adminContext.request.patch(`${apiBaseUrl()}/job-postings/${jobA.jobId}`, {
+        headers: adminHeaders, data: { status: 'active' },
+      });
+      expect(published.status()).toBe(200);
+      const guestPage = await guest.newPage();
+      await guestPage.goto(`/job-postings/${jobA.jobId}`);
+      await expect(guestPage.getByRole('heading', { name: newName, exact: true })).toBeVisible();
+      await expect(guestPage.getByText('Phát triển phần mềm bán hàng.', { exact: true })).toBeVisible();
+      await expect(guestPage.getByRole('link', { name: 'congty-a.vn', exact: true })).toHaveAttribute('href', 'https://congty-a.vn');
+      const content = await guestPage.content();
+      for (const internal of ['0312345678', '028 1234 5678', 'tuyendung@congty-a.vn']) {
+        expect(content).not.toContain(internal);
+      }
+
+      const untouched = await adminContext.request.get(`${apiBaseUrl()}/organizations/${fixture.orgB.id}`, { headers: adminHeaders });
+      expect(untouched.status()).toBe(200);
+      expect((await untouched.json()).data).toMatchObject({ name: fixture.orgB.name, taxCode: null, website: null });
+    } finally {
+      await guest.close();
+    }
+  });
+
   test('A3/A8: admin đổi organization qua UI, HTTP dùng binding mới và refresh cũ bị thu hồi', async () => {
     const oldToken = await accessToken(organizationPage);
     const oldRefresh = (await organizationContext.cookies()).find((cookie) => cookie.name === 'refreshToken')!.value;

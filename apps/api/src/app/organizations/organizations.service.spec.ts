@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { UserRole } from '@ats-platform/database';
 import { OrganizationsService } from './organizations.service';
+import { UpdateMyOrganizationDto } from './dto/organization.dto';
 import {
   callerOf,
   createPrismaMock,
@@ -118,6 +119,76 @@ describe('OrganizationsService', () => {
         ),
       ).rejects.toBeInstanceOf(ForbiddenException);
       expect(prisma.organization.findUnique).not.toHaveBeenCalled();
+    });
+
+    it('reads the profile fields in findMine', async () => {
+      prisma.organization.findUnique.mockResolvedValue({
+        organizationId: 'org-1',
+      });
+
+      await service.findMine(callerOf(UserRole.org_admin));
+
+      const { select } = prisma.organization.findUnique.mock.calls[0][0];
+      expect(select.taxCode).toBe(true);
+      expect(select.website).toBe(true);
+    });
+  });
+
+  it('keeps the profile fields out of the list', async () => {
+    prisma.organization.findMany.mockResolvedValue([]);
+
+    await service.findAll();
+
+    const { select } = prisma.organization.findMany.mock.calls[0][0];
+    expect(select).not.toHaveProperty('taxCode');
+  });
+
+  describe('updateMine', () => {
+    it("updates only the caller's organization and returns the profile", async () => {
+      const stored = { organizationId: 'org-1', name: 'Beta', website: null };
+      prisma.organization.update.mockResolvedValue(stored);
+
+      await expect(
+        service.updateMine(callerOf(UserRole.org_admin), {
+          name: 'Beta',
+          website: null,
+        }),
+      ).resolves.toEqual(stored);
+
+      expect(prisma.organization.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { organizationId: 'org-1' },
+          data: { name: 'Beta', website: null },
+          select: expect.objectContaining({
+            taxCode: true,
+            industry: true,
+            description: true,
+            address: true,
+            phone: true,
+            email: true,
+            website: true,
+          }),
+        }),
+      );
+    });
+
+    // A request without a body reaches the service as undefined.
+    it('changes nothing for a missing body', async () => {
+      await service.updateMine(
+        callerOf(UserRole.org_admin),
+        undefined as unknown as UpdateMyOrganizationDto,
+      );
+
+      expect(prisma.organization.update).toHaveBeenCalledWith(
+        expect.objectContaining({ data: {} }),
+      );
+    });
+
+    it('refuses a caller with no organization', async () => {
+      await expect(
+        service.updateMine(callerOf(UserRole.admin), { name: 'Beta' }),
+      ).rejects.toBeInstanceOf(ForbiddenException);
+      expect(prisma.organization.update).not.toHaveBeenCalled();
     });
   });
 });

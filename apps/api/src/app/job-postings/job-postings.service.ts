@@ -11,7 +11,11 @@ import {
   UpdateJobPostingDto,
   FindJobPostingsQueryDto,
 } from './dto/job-posting.dto';
-import { jobPostingIncludeFor, jobPostingIncludeOptions } from '../../common/utils/include-options.util';
+import {
+  jobPostingIncludeFor,
+  jobPostingIncludeOptions,
+  publicOrganizationSelect,
+} from '../../common/utils/include-options.util';
 import { JobPostingSkillsService } from './job-posting-skills/job-posting-skills.service';
 import {
   isOrganizationStaff,
@@ -268,7 +272,10 @@ export class JobPostingsService {
   async findOne(id: string, viewer?: TenantCaller) {
     const jobPosting = await this.prisma.jobPosting.findUnique({
       where: { jobId: id },
-      include: jobPostingIncludeFor(viewer),
+      include: {
+        ...jobPostingIncludeFor(viewer),
+        organization: { select: publicOrganizationSelect },
+      },
       omit: {
         createdBy: true,
         departmentId: true,

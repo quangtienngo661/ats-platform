@@ -228,7 +228,6 @@ kiểm lại trên `dev`.
 - Avatar vẽ ô vuông rỗng cho tên chỉ gồm emoji.
 
 **Admin**
-- Hồ sơ công ty là dữ liệu mock và nút lưu chỉ là timer giả; không có gì được lưu.
 - Sheet phòng ban, mục "Tin tuyển dụng", hiện `membersCount`; nút "Thêm thành viên" không có handler;
   `MutateDepartmentModal` im lặng khi lưu lỗi.
 - Xóa recruiter, phòng ban, danh mục không có xác nhận; danh mục cũng không có trạng thái pending.

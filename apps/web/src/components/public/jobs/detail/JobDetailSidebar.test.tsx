@@ -31,3 +31,24 @@ describe('JobDetailSidebar — shared work-type labels and fallbacks', () => {
     expect(screen.getByText(label)).toBeInTheDocument();
   });
 });
+
+describe('JobDetailSidebar — the company', () => {
+  const department = { departmentId: 'dep-1', name: 'Kỹ thuật' };
+  const organization = { name: 'Beta', industry: null, description: null, address: null, website: null };
+
+  it('puts the company before the department', () => {
+    render(<JobDetailSidebar job={{ ...jobPosting(), department, organization }} />);
+
+    const company = screen.getByRole('heading', { name: 'Beta' });
+    expect(company.compareDocumentPosition(screen.getByText('Kỹ thuật')))
+      .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  // The web may be deployed before the API that sends the company.
+  it('has no company card when the posting carries no company', () => {
+    render(<JobDetailSidebar job={{ ...jobPosting(), department }} />);
+
+    expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['Thông tin chung']);
+    expect(screen.getByText('Kỹ thuật')).toBeVisible();
+  });
+});

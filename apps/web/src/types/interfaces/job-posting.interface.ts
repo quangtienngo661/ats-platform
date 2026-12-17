@@ -1,4 +1,4 @@
-import { IJobPosting, IPaginatedResponse } from "@ats-platform/types";
+import { IJobPosting, IPaginatedResponse, IPublicOrganization } from "@ats-platform/types";
 import { IApplicationDto } from "./application.interface";
 
 export interface IJobPostingDto extends Omit<IJobPosting, 'salaryMin' | 'salaryMax' | 'parsedRequirements' | 'publishedAt'> {
@@ -12,6 +12,8 @@ export interface IJobPostingDto extends Omit<IJobPosting, 'salaryMin' | 'salaryM
     status?: string;
     publishedAt?: string | null;
     createdAt?: string;
+    /** Sent with one posting only, not with the list. */
+    organization?: IPublicOrganization;
     department?: {
         departmentId: string;
         name: string;

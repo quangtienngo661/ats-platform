@@ -29,11 +29,12 @@ describe('staffNav', () => {
         expect(staffNav('').admin).toEqual([]);
     });
 
-    it('gives an organization admin only the three organization pages', () => {
-        expect(staffNav('org_admin').admin.map((i) => i.href)).toEqual([
-            '/department-management',
-            '/recruiter-management',
-            '/ai-configuration',
+    it('gives an organization admin only the four organization pages, its company first', () => {
+        expect(pairs(staffNav('org_admin').admin)).toEqual([
+            ['/company-profile', 'Thông tin công ty'],
+            ['/department-management', 'Phòng ban'],
+            ['/recruiter-management', 'Nhà tuyển dụng'],
+            ['/ai-configuration', 'Cấu hình AI'],
         ]);
     });
 
@@ -50,8 +51,8 @@ describe('staffNav', () => {
         ]);
     });
 
-    it('uses a different icon for every item, so the rail can be read by icon alone', () => {
-        const { recruiting, admin } = staffNav('admin');
+    it.each(['admin', 'org_admin'])('uses a different icon for every item of %s, so the rail can be read by icon alone', (role) => {
+        const { recruiting, admin } = staffNav(role);
         const icons = [...recruiting, ...admin].map((i) => i.icon);
         expect(new Set(icons).size).toBe(icons.length);
     });
@@ -81,7 +82,7 @@ describe('staffBreadcrumbs', () => {
         expect(staffBreadcrumbs('/dashboard')).toEqual([{ label: 'Bảng điều khiển', href: '/dashboard' }]);
         expect(staffBreadcrumbs('/ai-usage-logs')).toEqual([{ label: 'Nhật ký AI', href: '/ai-usage-logs' }]);
         expect(staffBreadcrumbs('/my-profile')).toEqual([{ label: 'Hồ sơ của tôi', href: '/my-profile' }]);
-        expect(staffBreadcrumbs('/company-profile')).toEqual([{ label: 'Hồ sơ công ty', href: '/company-profile' }]);
+        expect(staffBreadcrumbs('/company-profile')).toEqual([{ label: 'Thông tin công ty', href: '/company-profile' }]);
     });
 
     it('shows a job id as "Chi tiết" without a link, because /jobs/[jobId] has no page', () => {

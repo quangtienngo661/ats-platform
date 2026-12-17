@@ -43,6 +43,15 @@ export const jobPostingIncludeOptions = {
   }
 } satisfies Prisma.JobPostingInclude;
 
+/** The part of a company anyone may read: no tax code, phone or email. */
+export const publicOrganizationSelect = {
+  name: true,
+  industry: true,
+  description: true,
+  address: true,
+  website: true,
+} satisfies Prisma.OrganizationSelect;
+
 /** Public viewers need only their own application status to decide whether they can apply. */
 export function jobPostingIncludeFor(viewer?: TenantCaller) {
   if (viewer && (isPlatformAdmin(viewer.role) || isOrganizationStaff(viewer.role))) {

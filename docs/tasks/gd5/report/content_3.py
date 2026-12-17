@@ -174,7 +174,11 @@ CHAPTER_3 = [
     ('P', 'Các bảng kế thừa (users, candidates, recruiters, cvs, job_postings, applications…) đã được mô tả trong báo cáo Đồ án 1. Phần này mô tả các bảng mới.'),
     db('organizations', [
         ['organization_id', 'TEXT', 'PK', 'Mã tổ chức'], ['name', 'TEXT', 'NOT NULL', 'Tên tổ chức'],
-        ['slug', 'TEXT', 'UNIQUE, NOT NULL', 'Tên rút gọn, không trùng'], ['created_at', 'TIMESTAMP', 'NOT NULL', 'Thời điểm tạo']]),
+        ['slug', 'TEXT', 'UNIQUE, NOT NULL', 'Tên rút gọn, không trùng'], ['created_at', 'TIMESTAMP', 'NOT NULL', 'Thời điểm tạo'],
+        ['tax_code', 'TEXT', 'NULL', 'Mã số thuế'], ['industry', 'TEXT', 'NULL', 'Lĩnh vực hoạt động'],
+        ['description', 'TEXT', 'NULL', 'Giới thiệu công ty'], ['address', 'TEXT', 'NULL', 'Địa chỉ'],
+        ['phone', 'TEXT', 'NULL', 'Số điện thoại'], ['email', 'TEXT', 'NULL', 'Email liên hệ'],
+        ['website', 'TEXT', 'NULL', 'Địa chỉ website']]),
     db('interview_questions', [
         ['question_id', 'TEXT', 'PK', 'Mã câu hỏi'], ['topic_id', 'TEXT', 'FK, NOT NULL', 'Chủ đề'],
         ['difficulty', 'ENUM', 'NOT NULL', 'easy, medium, hard'], ['question_text', 'TEXT', 'NOT NULL', 'Nội dung câu hỏi'],

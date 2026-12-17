@@ -1,7 +1,10 @@
 import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { JobStatus, UserRole } from '@ats-platform/database';
 import { JobPostingsService } from './job-postings.service';
-import { jobPostingIncludeOptions } from '../../common/utils/include-options.util';
+import {
+  jobPostingIncludeOptions,
+  publicOrganizationSelect,
+} from '../../common/utils/include-options.util';
 import {
   callerOf,
   createPrismaMock,
@@ -161,7 +164,23 @@ describe('JobPostingsService', () => {
       });
     });
 
+    it('exposes no tax code, phone or email of the company', () => {
+      expect(publicOrganizationSelect).toEqual({
+        name: true,
+        industry: true,
+        description: true,
+        address: true,
+        website: true,
+      });
+    });
+
     describe.each(['findAll', 'findOne'] as const)('%s', (method) => {
+      // Only the detail page shows the company; the list stays as light as it was.
+      const company =
+        method === 'findOne'
+          ? { organization: { select: publicOrganizationSelect } }
+          : {};
+
       it.each(viewers)('limits application data for %s and omits the recruiter', async (_who, viewer) => {
         if (method === 'findAll') await service.findAll({}, viewer);
         else await service.findOne('job-1', viewer);
@@ -181,6 +200,7 @@ describe('JobPostingsService', () => {
               candidate: { select: { userId: true } },
             },
           },
+          ...company,
         });
         expect(query.include.applications.select).not.toHaveProperty('cvId');
       });
@@ -195,7 +215,10 @@ describe('JobPostingsService', () => {
           const query = method === 'findAll'
             ? prisma.jobPosting.findMany.mock.calls[0][0]
             : prisma.jobPosting.findUnique.mock.calls[0][0];
-          expect(query.include).toEqual(jobPostingIncludeOptions);
+          expect(query.include).toEqual({
+            ...jobPostingIncludeOptions,
+            ...company,
+          });
         },
       );
     });

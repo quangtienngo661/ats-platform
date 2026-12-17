@@ -31,6 +31,4 @@ Chi tiết và cách chạy lại: [`docs/tasks/gd5/load/README.md`](../tasks/gd
 ## Còn lại
 
 - Đề cương có mục deploy; chưa làm. Báo cáo ghi rõ ở phần Hạn chế.
-- Màn hình phỏng vấn thử ghi “2 dễ · 5 trung bình · 3 khó”, nhưng khi ngân hàng đủ câu thì cả 10 câu cùng độ khó đã chọn. Cần chọn: sửa
-  chữ trên màn hình, hoặc lấy câu hỏi theo tỉ lệ.
 - Phòng LiveKit chưa thử giữa hai mạng khác nhau.

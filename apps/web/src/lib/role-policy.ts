@@ -3,15 +3,17 @@
 const interviewRoom = '/interview-room';
 const recruiting = ['/dashboard', '/jobs', '/interviews', '/my-profile', interviewRoom];
 const organizationAdmin = ['/department-management', '/recruiter-management', '/ai-configuration'];
-const platformAdmin = ['/user-management', '/skill-management', '/interview-topic-management', '/company-profile', '/job-category-management', '/ai-usage-logs'];
+// Its own company: a platform admin belongs to no organization.
+const ownOrganization = ['/company-profile'];
+const platformAdmin = ['/user-management', '/skill-management', '/interview-topic-management', '/job-category-management', '/ai-usage-logs'];
 
 export const roleProtectedPaths: Record<string, string[]> = {
   recruiter: recruiting,
-  org_admin: [...recruiting, ...organizationAdmin],
+  org_admin: [...recruiting, ...organizationAdmin, ...ownOrganization],
   admin: [...recruiting, ...organizationAdmin, ...platformAdmin],
   candidate: ['/job-postings', '/my-applications', '/my-interviews', '/my-cvs', '/profile', interviewRoom],
 };
-export const privatePaths = [...new Set([...recruiting, ...organizationAdmin, ...platformAdmin, '/my-applications', '/my-interviews', '/my-cvs', '/profile', interviewRoom])];
+export const privatePaths = [...new Set([...recruiting, ...organizationAdmin, ...ownOrganization, ...platformAdmin, '/my-applications', '/my-interviews', '/my-cvs', '/profile', interviewRoom])];
 
 export function landingForRole(role?: string): string {
   if (role === 'admin' || role === 'org_admin') return '/department-management';

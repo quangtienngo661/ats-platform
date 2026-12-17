@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -12,7 +20,10 @@ import { Roles } from '../../common/decorators/roles.decorator';
 import { CurrentCaller } from '../../common/decorators/current-caller.decorator';
 import { TenantCaller } from '../../common/tenancy/tenant-caller';
 import { OrganizationsService } from './organizations.service';
-import { CreateOrganizationDto } from './dto/organization.dto';
+import {
+  CreateOrganizationDto,
+  UpdateMyOrganizationDto,
+} from './dto/organization.dto';
 
 @ApiTags('Tổ chức')
 @ApiBearerAuth()
@@ -56,6 +67,23 @@ export class OrganizationsController {
   @ApiResponse({ status: 200, description: 'Thành công' })
   findMine(@CurrentCaller() caller: TenantCaller) {
     return this.organizationsService.findMine(caller);
+  }
+
+  @Roles(UserRole.org_admin)
+  @Patch('me')
+  @ApiOperation({
+    summary: 'Cập nhật tổ chức của tôi',
+    description:
+      'Chỉ quản trị tổ chức. Trường không gửi lên giữ nguyên, trường để trống bị xóa.',
+  })
+  @ApiResponse({ status: 200, description: 'Cập nhật thành công' })
+  @ApiResponse({ status: 400, description: 'Dữ liệu không hợp lệ' })
+  @ApiResponse({ status: 403, description: 'Không thuộc tổ chức nào' })
+  updateMine(
+    @CurrentCaller() caller: TenantCaller,
+    @Body() dto: UpdateMyOrganizationDto,
+  ) {
+    return this.organizationsService.updateMine(caller, dto);
   }
 
   @Roles(UserRole.admin)

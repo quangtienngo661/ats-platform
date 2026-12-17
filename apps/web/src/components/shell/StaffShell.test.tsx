@@ -132,6 +132,7 @@ describe('StaffShell', () => {
         renderShell({ userRole: 'org_admin' });
         const admin = within(sidebar()).getByRole('list', { name: 'Quản trị' });
         expect(within(admin).getAllByRole('link').map((a) => a.textContent)).toEqual([
+            'Thông tin công ty',
             'Phòng ban',
             'Nhà tuyển dụng',
             'Cấu hình AI',

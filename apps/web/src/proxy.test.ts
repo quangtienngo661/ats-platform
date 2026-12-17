@@ -206,6 +206,7 @@ describe('proxy — the candidate application page (D9)', () => {
 
 describe('proxy — GĐ1 organization-admin boundaries (A2)', () => {
   const organizationPaths = [
+    '/company-profile',
     '/department-management',
     '/recruiter-management',
     '/ai-configuration',
@@ -281,6 +282,13 @@ describe('proxy — GĐ1 organization-admin boundaries (A2)', () => {
       expect(response.headers.get('location')).toBeNull();
     },
   );
+
+  // A platform admin belongs to no organization, so it has no company to edit.
+  it('sends a platform admin from /company-profile to the dashboard', async () => {
+    const response = await proxy(requestFor('/company-profile', tokenFor('admin')));
+    expect(response.headers.get('x-middleware-next')).toBeNull();
+    expect(response.headers.get('location')).toBe('http://localhost:3000/dashboard');
+  });
 
   it.each(['/recruiter-management', '/my-profile'])(
     'denies candidates the staff page %s',

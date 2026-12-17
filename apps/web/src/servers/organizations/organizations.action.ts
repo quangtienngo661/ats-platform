@@ -1,10 +1,17 @@
 "use server";
 
-import { rethrowReadError, isMissingResource } from '@/lib/action-error';
+import { actionErrorMessage, rethrowReadError, isMissingResource } from '@/lib/action-error';
 
+import { revalidatePath } from 'next/cache';
 import http from "@/lib/http";
-import { IOrganizationOption, UserRole } from "@ats-platform/types";
+import { IOrganizationOption, IOrganizationProfile, UserRole } from "@ats-platform/types";
 import { getMeAction } from "@/servers/users/users.action";
+
+export type CompanyProfileInput = Record<
+    'name' | 'taxCode' | 'industry' | 'description' | 'address' | 'phone' | 'email' | 'website',
+    string
+>;
+export type CompanyProfileState = { success: boolean; message: string; organization?: IOrganizationProfile };
 
 /**
  * The organizations to offer in a create form — and ONLY to a platform admin.
@@ -31,12 +38,35 @@ export async function getOrganizationOptionsForCurrentUser(): Promise<IOrganizat
 }
 
 /** DB-resolved scope for staff; platform admins have no organization. */
-export async function getCurrentOrganizationAction(): Promise<IOrganizationOption | null> {
+export async function getCurrentOrganizationAction(): Promise<IOrganizationProfile | null> {
     try {
         const response = await http.get('/organizations/me');
-        return response.data as IOrganizationOption;
+        return response.data as IOrganizationProfile;
     } catch (error) {
         if (isMissingResource(error)) return null;
         rethrowReadError(error, 'Không thể tải dữ liệu. Vui lòng thử lại.');
+    }
+}
+
+/** Saves the caller's own company; a blank field is cleared by the API. */
+export async function updateMyOrganizationAction(input: CompanyProfileInput): Promise<CompanyProfileState> {
+    if (!input.name.trim()) {
+        return { success: false, message: 'Nhập tên công ty' };
+    }
+
+    try {
+        const response = await http.patch('/organizations/me', input);
+        // The sidebar of every staff page shows the company's name.
+        revalidatePath('/', 'layout');
+        return {
+            success: true,
+            message: 'Đã lưu thông tin công ty',
+            organization: response.data as IOrganizationProfile,
+        };
+    } catch (error: unknown) {
+        return {
+            success: false,
+            message: actionErrorMessage(error, 'Không lưu được thông tin công ty. Thử lại.'),
+        };
     }
 }
