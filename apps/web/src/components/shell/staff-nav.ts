@@ -5,6 +5,7 @@ import {
     CalendarCheck,
     Cpu,
     FolderTree,
+    Landmark,
     LayoutDashboard,
     MessagesSquare,
     UserCircle,
@@ -24,6 +25,7 @@ const RECRUITING: readonly NavItem[] = [
 
 const ADMIN: readonly NavItem[] = [
     { href: '/user-management', label: 'Quản lý người dùng', icon: UserCircle },
+    { href: '/company-profile', label: 'Thông tin công ty', icon: Landmark },
     { href: '/department-management', label: 'Phòng ban', icon: Building2 },
     { href: '/recruiter-management', label: 'Nhà tuyển dụng', icon: Users2 },
     { href: '/job-category-management', label: 'Danh mục ngành nghề', icon: FolderTree },
@@ -59,7 +61,6 @@ export type Crumb = { label: string; href?: string };
 const TOP_LEVEL = new Map<string, string>([
     ...[...RECRUITING, ...ADMIN].map((item): [string, string] => [item.href.slice(1), item.label]),
     ['my-profile', 'Hồ sơ của tôi'],
-    ['company-profile', 'Hồ sơ công ty'],
 ]);
 
 /** Static segments below a page. */
