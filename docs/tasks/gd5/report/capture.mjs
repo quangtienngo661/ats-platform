@@ -1,5 +1,6 @@
 // Screenshots for the report, from the demo dataset (docs/tasks/manual-testing-gd1-gd4/demo).
 // Usage: RECORD_REDIS_PORT=26379 node docs/tasks/gd5/report/capture.mjs [group ...]   (web on localhost:3001)
+// SHOTS=name,name limits which files are written; without it every shot of the chosen groups is retaken.
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import Redis from 'ioredis';
@@ -9,6 +10,7 @@ import { ADMIN, WEB, openBrowser, sql } from '../../manual-testing-gd1-gd4/recor
 const OUT = new URL('./screenshots/', import.meta.url);
 await mkdir(OUT, { recursive: true });
 const only = process.argv.slice(2);
+const names = process.env.SHOTS?.split(',');
 const job = (k) => demoId(`job:${k}`);
 const R = LAM_SON.recruiters;
 const browser = await openBrowser();
@@ -52,6 +54,7 @@ async function open(role, email, password = PASSWORD) {
   return page;
 }
 async function save(page, name) {
+  if (names && !names.includes(name)) return;
   await page.waitForTimeout(1500);
   await page.screenshot({ path: fileURLToPath(new URL(`${name}.png`, OUT)) });
   console.log(name, new URL(page.url()).pathname);
@@ -67,11 +70,13 @@ const groups = {
     const p = await open();
     await shot(p, 'guest-home', '/');
     await shot(p, 'guest-jobs', '/job-postings');
-    await shot(p, 'guest-job-detail', `/job-postings/${job('backend')}`);
     await shot(p, 'guest-register', '/register');
     await shot(p, 'guest-sign-in', '/sign-in');
   },
   async candidate() {
+    // The API marks an old unfinished session as abandoned: make the sample one recent again.
+    await sql(`UPDATE interview_sessions SET status = 'in_progress', started_at = (now() AT TIME ZONE 'UTC') - interval '20 minutes'
+      WHERE session_id = $1`, [demoId('mock:live')]);
     const p = await open('candidate', CANDIDATES.ducanh.email);
     await shot(p, 'candidate-cvs', '/my-cvs');
     await shot(p, 'candidate-applications', '/my-applications');
@@ -111,6 +116,26 @@ const groups = {
     await shot(p, 'org-departments', '/department-management');
     await shot(p, 'org-recruiters', '/recruiter-management');
     await shot(p, 'org-ai-config', '/ai-configuration');
+  },
+  // Fills the company form for real, then shows what a guest sees of it on a job page.
+  async company() {
+    const p = await open('org_admin', LAM_SON.orgAdmin.email);
+    await p.goto('/company-profile', { timeout: 120_000 });
+    const fields = {
+      'Mã số thuế': '0312345678',
+      'Giới thiệu': 'Lam Sơn phát triển nền tảng thương mại điện tử và thanh toán cho doanh nghiệp vừa và nhỏ. Đội ngũ kỹ thuật làm việc theo mô hình hybrid tại TP. Hồ Chí Minh.',
+      'Địa chỉ': 'Tầng 8, 12 Nguyễn Văn Mẫu, Quận 1, TP. Hồ Chí Minh',
+      'Số điện thoại': '028 3812 3456',
+      'Email': 'lienhe@lamson.demo',
+      'Website': 'https://lamson.demo',
+    };
+    for (const [label, value] of Object.entries(fields)) await p.getByRole('textbox', { name: label, exact: true }).fill(value);
+    await p.getByLabel('Lĩnh vực hoạt động', { exact: true }).selectOption({ index: 1 });
+    await p.getByRole('button', { name: 'Lưu thay đổi', exact: true }).click();
+    await p.getByText(/^Đã lưu/).first().waitFor({ timeout: 30_000 });
+    await shot(p, 'org-company', '/company-profile');
+    const guest = await open();
+    await shot(guest, 'guest-job-detail', `/job-postings/${job('backend')}`);
   },
   async admin() {
     const p = await open('admin', ADMIN.email, ADMIN.password);

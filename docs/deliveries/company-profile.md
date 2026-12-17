@@ -64,4 +64,4 @@ dài 180 ký tự tự xuống dòng, công ty chỉ có tên thì không hiện
 - Chưa chạy các file E2E khác ngoài `gd1-org-admin`, nhất là các file cần phòng video.
 - Chưa áp migration vào database dev. Container `ats-api` đang chạy vẫn là code cũ.
 - Chưa thử trên Safari, Firefox và điện thoại thật.
-- Phải dựng lại báo cáo Word và PDF từ nguồn. Dựng lại sẽ ghi đè mọi chỗ sửa tay trong Word.
+- Báo cáo Word và PDF đã dựng lại ngày 17/12/2026, có mục và ảnh "Thông tin công ty".

@@ -45,10 +45,10 @@ CHAPTER_4 = [
            'Khách tìm việc ngay từ trang đầu, không cần tài khoản.'),
     screen('Danh sách việc làm', 'guest-jobs', 'Màn hình Danh sách việc làm', ['Lọc theo hình thức làm việc, mức lương, kỹ năng.', 'Xem nhanh lương, phòng ban, kỹ năng yêu cầu.'],
            'Bộ lọc nằm trên URL nên người dùng gửi được đường dẫn đã lọc cho người khác.'),
-    screen('Chi tiết tin tuyển dụng', 'guest-job-detail', 'Màn hình Chi tiết tin tuyển dụng', ['Xem mô tả, mức lương, kỹ năng yêu cầu.', 'Nộp đơn khi đã đăng nhập.'],
+    screen('Chi tiết tin tuyển dụng', 'guest-job-detail', 'Màn hình Chi tiết tin tuyển dụng', ['Xem mô tả, mức lương, kỹ năng yêu cầu.', 'Xem giới thiệu, địa chỉ, website của công ty.', 'Nộp đơn khi đã đăng nhập.'],
            'Khách thấy nút “Đăng nhập để ứng tuyển”; ứng viên thấy nút nộp đơn và chọn CV đã xác nhận.'),
     screen('Đăng nhập', 'guest-sign-in', 'Màn hình Đăng nhập', ['Đăng nhập bằng email và mật khẩu.', 'Lấy lại mật khẩu qua mã OTP.'],
-           'Ứng viên và nhân sự có hai cổng đăng nhập riêng. Phiên đăng nhập nằm trong cookie HttpOnly, mã JavaScript của trang không đọc được.'),
+           'Ứng viên và nhân sự có hai cổng đăng nhập riêng. Phiên đăng nhập nằm trong cookie HttpOnly. Riêng access token được đưa xuống trang để mở kết nối Socket.IO, nên mã JavaScript của trang vẫn đọc được token này.'),
     screen('Quản lý CV', 'candidate-cvs', 'Màn hình CV của tôi', ['Tải CV dạng PDF.', 'Xem và xác nhận dữ liệu AI bóc tách.'],
            'Ứng viên kiểm lại dữ liệu trước khi dùng CV để nộp đơn. Khi CV được bóc tách xong, hệ thống tạo embedding ở nền.'),
     screen('Tiến trình đơn ứng tuyển', 'candidate-application-detail', 'Màn hình Tiến trình đơn ứng tuyển', ['Xem các mốc đã qua và thời điểm.', 'Biết bước tiếp theo.'],
@@ -87,6 +87,8 @@ CHAPTER_4 = [
     screen('Lịch phỏng vấn của nhà tuyển dụng', 'recruiter-interviews', 'Màn hình Lịch phỏng vấn của nhà tuyển dụng', ['Xem lịch theo tuần.', 'Đặt, đổi, hủy lịch.'],
            'Lịch online không nhập đường dẫn thì dùng phòng của hệ thống. Đổi hoặc hủy lịch sẽ gửi email cho ứng viên.'),
 ) + [('H2', 'Màn hình quản trị')] + shots(
+    screen('Thông tin công ty', 'org-company', 'Màn hình Thông tin công ty', ['Sửa tên, mã số thuế, lĩnh vực, giới thiệu.', 'Sửa địa chỉ, điện thoại, email, website.'],
+           'Chỉ quản trị tổ chức mở được trang này và chỉ sửa được công ty của mình. Ứng viên thấy tên, lĩnh vực, giới thiệu, địa chỉ và website ở trang chi tiết tin; mã số thuế, điện thoại và email không hiện ra ngoài.'),
     screen('Phòng ban', 'org-departments', 'Màn hình Quản lý phòng ban', ['Thêm, sửa, xóa phòng ban.', 'Xem số thành viên.'],
            'Quản trị tổ chức chỉ thấy phòng ban của tổ chức mình.'),
     screen('Nhà tuyển dụng', 'org-recruiters', 'Màn hình Quản lý nhà tuyển dụng', ['Tạo tài khoản và gán phòng ban.', 'Sửa thông tin, xóa tài khoản.'],
@@ -109,7 +111,7 @@ CHAPTER_4 = [
         ['Unit, component test của web', 'Vitest', 'Hành vi của màn hình, Server Actions', TESTS['web']],
         ['End-to-end test', 'Playwright', '14 file, chạy trình duyệt thật với API, PostgreSQL, Redis, SMTP và LiveKit', TESTS['e2e']],
     ], [2300, 1400, 3000, 2000]),
-    ('P', 'Trong lần chạy end-to-end đầy đủ, 52 test đạt, 1 test lỗi và 3 test phụ thuộc nó không chạy. Lỗi là hết 5 giây chờ API trả lời khi máy đang biên dịch giao diện. Chạy lại file test này ba lần liên tiếp đều đạt; nguyên nhân chậm chưa được xác định chắc chắn.'),
+    ('P', 'Kết quả trong bảng là lần chạy đầy đủ trên CI ngày 17/12/2026. Trước đó, một lần chạy end-to-end trên máy phát triển có 1 test lỗi do hết 5 giây chờ API trả lời khi máy đang biên dịch giao diện. Chạy lại file test này ba lần liên tiếp đều đạt; nguyên nhân chậm chưa được xác định chắc chắn.'),
     ('P', 'End-to-end test dùng một bộ Docker riêng với database riêng, không chạm dữ liệu phát triển. Nhà cung cấp AI được thay bằng bản giả lập để kết quả lặp lại được và không tốn phí; phần gọi AI thật được kiểm riêng.'),
 
     ('H3', 'Đo tải các API đọc nhiều'),
@@ -146,14 +148,15 @@ CHAPTER_4 = [
           + ' MB; API này chưa phân trang nên vẫn tăng theo số đơn ở vòng phỏng vấn. Em chưa đo lại trường hợp 50 kết nối cho API này.'),
 
     ('H3', 'Đo độ ổn định của điểm AI khi có RAG'),
-    ('P', 'Giả thuyết ban đầu là RAG làm điểm ổn định hơn giữa các lần chấm. Để kiểm chứng, em chấm 4 cặp CV và tin tuyển dụng, mỗi cặp 5 lần ở mỗi chế độ, tổng cộng 60 lượt với model gpt-6.1-sol. Số đo là độ lệch chuẩn của điểm giữa 5 lần chấm; số nhỏ là ổn định.'),
+    ('P', 'Giả thuyết là RAG làm điểm ổn định hơn giữa các lần chấm. Để kiểm chứng, em chấm 10 cặp CV và tin tuyển dụng, mỗi cặp 5 lần ở mỗi chế độ, tổng cộng 150 lượt với model gpt-6.1-sol (60 lượt ngày 13/12 và 90 lượt ngày 17/12/2026). Chế độ skills đưa kết quả khớp kỹ năng vào prompt; skills_anchors đưa thêm các CV mốc đã duyệt. Số đo là độ lệch chuẩn của 5 lần chấm trên thang 100; số nhỏ là ổn định.'),
     ('TAB', 'Độ lệch chuẩn trung bình của điểm theo chế độ', ['Chế độ', 'Kỹ năng', 'Kinh nghiệm', 'Học vấn', 'Điểm tổng', 'Điểm tổng lớn nhất'], [
-        ['none (không RAG)', '2,68', '2,07', '1,80', '1,30', '2,09'],
-        ['skills', '2,13', '2,20', '1,39', '1,27', '2,08'],
-        ['skills_anchors', '2,22', '1,53', '0,98', '1,47', '2,66'],
+        ['none (không RAG)', '2,88', '3,04', '1,67', '1,89', '4,06'],
+        ['skills', '1,41', '2,90', '1,23', '1,31', '3,67'],
+        ['skills_anchors', '2,32', '1,61', '1,07', '1,51', '3,80'],
     ], [2100, 1200, 1400, 1200, 1300, 1500]),
-    ('P', '**Kết quả không ủng hộ giả thuyết.** Độ lệch của điểm tổng gần như không đổi với skills và cao hơn một chút với skills_anchors. Với chỉ bốn cặp, các chênh lệch này quá nhỏ để kết luận chế độ nào ổn định hơn.'),
-    ('P', 'Lợi ích quan sát được của RAG nằm ở chỗ khác: danh sách kỹ năng khớp do quy tắc cố định quyết định, mức điểm dịch theo các CV người đã duyệt, và có thể xem lại CV nào đã được dùng làm mốc. CV trong phép đo là dữ liệu tự tạo và điểm mốc do em đặt, nên kết quả chưa nói lên độ chính xác so với nhà tuyển dụng thật.'),
+    ('P', '**Điểm có xu hướng ổn định hơn khi có RAG, nhưng chưa đủ bằng chứng để kết luận.** So với khi không có RAG, độ lệch trung bình của điểm tổng giảm 31% với skills và 20% với skills_anchors. Tuy vậy, độ lệch chỉ giảm ở 6 và 5 trên 10 cặp. Kiểm định hoán vị theo cặp cho p = 0,16 và p = 0,39, chưa đạt mức 0,05.'),
+    ('P', 'Điểm vẫn có thể chênh nhiều giữa hai lần chấm: cặp dao động mạnh nhất chênh 11,5 điểm khi không có RAG và trên 10 điểm ở cả hai chế độ RAG. Vì vậy nhà tuyển dụng cần duyệt điểm, nhất là với CV có điểm gần ngưỡng mời phỏng vấn.'),
+    ('P', 'RAG còn có ba lợi ích khác: kỹ năng khớp theo quy tắc cố định, mức điểm dịch theo các CV người đã duyệt, và xem lại được CV nào đã dùng làm mốc. CV trong phép đo là dữ liệu tự tạo, điểm mốc do em đặt, nên kết quả chưa nói lên độ chính xác so với nhà tuyển dụng thật.'),
 ]
 
 CHAPTER_5 = [
@@ -179,7 +182,7 @@ CHAPTER_5 = [
     ('B', [
         '**Chưa triển khai lên máy chủ công khai.** Hệ thống chạy bằng Docker Compose trên máy cục bộ. Đề cương có mục triển khai; phần này chưa thực hiện.',
         '**Phòng video chưa thử giữa hai mạng khác nhau.** Người dùng sau NAT chặt có thể cần máy chủ TURN.',
-        '**RAG chưa chứng minh được lợi ích về độ ổn định điểm.** Mẫu đo nhỏ và dùng CV tự tạo.',
+        '**Chưa đủ bằng chứng là RAG làm điểm ổn định hơn.** Độ lệch giảm trong phép đo, nhưng mẫu chỉ có 10 cặp và dùng CV tự tạo.',
         '**Tên gọi khác của kỹ năng chưa sửa được trên giao diện,** phải nạp bằng script.',
         '**Socket.IO chạy một tiến trình.** Muốn chạy nhiều bản API phải thêm Redis adapter.',
         '**Nhắc lịch trước 24 giờ** mới được kiểm bằng unit test, chưa theo dõi trọn một ngày thật.',
