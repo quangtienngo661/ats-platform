@@ -4,6 +4,7 @@ import { IJobPostingDto } from '@/types/interfaces/job-posting.interface';
 import { jobSkillsOf } from '@/lib/job-skills';
 import { WORK_TYPE_LABELS, type WorkType } from '@/lib/work-types';
 import { ApplyButton } from './ApplyButton';
+import { CompanyCard } from './CompanyCard';
 
 function formatSalary(min?: number | null, max?: number | null): string {
     if (!min && !max) return 'Thỏa thuận';
@@ -68,6 +69,8 @@ export function JobDetailSidebar({ job, apply }: JobDetailSidebarProps) {
                     </div>
                 )}
             </Surface>
+
+            {job.organization && <CompanyCard organization={job.organization} />}
 
             {dept && (
                 <Surface variant="plain" className="p-5">

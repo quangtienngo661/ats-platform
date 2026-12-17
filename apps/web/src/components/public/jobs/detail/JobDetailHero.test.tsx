@@ -32,3 +32,27 @@ describe('JobDetailHero — shared work-type labels and fallbacks', () => {
     expect(screen.getByText(label)).toBeInTheDocument();
   });
 });
+
+describe('JobDetailHero — the line under the title', () => {
+  it.each([
+    ['Beta', 'Kỹ thuật', 'Beta · Kỹ thuật'],
+    ['Beta', undefined, 'Beta'],
+    [undefined, 'Kỹ thuật', 'Kỹ thuật'],
+  ])('company %s and department %s read "%s"', (company, department, line) => {
+    render(
+      <JobDetailHero
+        job={{
+          ...jobPosting(),
+          organization: company
+            ? { name: company, industry: null, description: null, address: null, website: null }
+            : undefined,
+          department: department ? { departmentId: 'dep-1', name: department } : undefined,
+        }}
+        isLoggedIn={false}
+        available
+      />,
+    );
+
+    expect(screen.getByText(line)).toBeVisible();
+  });
+});

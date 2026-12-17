@@ -30,7 +30,9 @@ interface JobDetailHeroProps {
 
 /** Title, company and the facts a candidate scans first. Applying lives in the sidebar card and the mobile bar. */
 export function JobDetailHero({ job }: JobDetailHeroProps) {
+    const companyName = job.organization?.name;
     const deptName = job.department?.name;
+    const employer = [companyName, deptName].filter(Boolean).join(' · ');
     const skills = jobSkillsOf(job);
     const location = Object.hasOwn(WORK_TYPE_LABELS, job.locationType)
         ? WORK_TYPE_LABELS[job.locationType as WorkType]
@@ -39,10 +41,10 @@ export function JobDetailHero({ job }: JobDetailHeroProps) {
     return (
         <header>
             <div className="flex items-start gap-4">
-                <Avatar name={deptName ?? job.title} size={40} />
+                <Avatar name={companyName ?? deptName ?? job.title} size={40} />
                 <div className="min-w-0 flex-1">
                     <h1 className="break-words text-heading text-ink">{job.title}</h1>
-                    {deptName && <p className="mt-1 break-words text-body text-ink-2">{deptName}</p>}
+                    {employer && <p className="mt-1 break-words text-body text-ink-2">{employer}</p>}
                 </div>
             </div>
 
