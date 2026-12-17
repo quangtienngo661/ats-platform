@@ -1,21 +1,13 @@
 'use client';
 
-import { useState, type FormEvent, type ReactNode } from 'react';
-import { Upload, MapPin, Phone, Mail, Globe } from 'lucide-react';
+import { useState, useTransition, type FormEvent, type ReactNode } from 'react';
+import { COMPANY_INDUSTRIES, type IOrganizationProfile } from '@ats-platform/types';
 import { Button, Field, Input, PageToolbar, Select, Surface, Textarea } from '@/components/ui';
-
-const FIELD_ICON = { 'aria-hidden': true, strokeWidth: 1.75, className: 'mr-1.5 inline size-4 align-text-bottom text-ink-3' } as const;
-
-const INDUSTRIES = [
-  'Công nghệ thông tin',
-  'Tài chính - Ngân hàng',
-  'Y tế - Chăm sóc sức khỏe',
-  'Giáo dục - Đào tạo',
-  'Sản xuất - Chế tạo',
-  'Thương mại điện tử',
-];
-
-const STATS = [['Nhân viên', '524'], ['Phòng ban', '8'], ['Vị trí đang tuyển', '12'], ['Thành lập', '2018']];
+import {
+  updateMyOrganizationAction,
+  type CompanyProfileInput,
+  type CompanyProfileState,
+} from '@/servers/organizations/organizations.action';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -26,116 +18,123 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export function CompanySettingsClient() {
-  const [saving, setSaving] = useState(false);
+const toInput = (organization: IOrganizationProfile): CompanyProfileInput => ({
+  name: organization.name,
+  taxCode: organization.taxCode ?? '',
+  industry: organization.industry ?? '',
+  description: organization.description ?? '',
+  address: organization.address ?? '',
+  phone: organization.phone ?? '',
+  email: organization.email ?? '',
+  website: organization.website ?? '',
+});
 
-  const handleSave = (e: FormEvent) => {
-    e.preventDefault();
-    setSaving(true);
-    setTimeout(() => setSaving(false), 1500);
+export function CompanySettingsClient({ organization }: { organization: IOrganizationProfile }) {
+  const [values, setValues] = useState(() => toInput(organization));
+  const [result, setResult] = useState<CompanyProfileState | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  const bind = (key: keyof CompanyProfileInput) => ({
+    value: values[key],
+    onChange: (event: { target: { value: string } }) => {
+      const { value } = event.target;
+      setValues((current) => ({ ...current, [key]: value }));
+      setResult(null);
+    },
+  });
+
+  // Not a form action: React 19 resets the fields after one, even when the save was refused.
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    setResult(null);
+    startTransition(async () => {
+      const next = await updateMyOrganizationAction(values);
+      if (next.organization) setValues(toInput(next.organization));
+      setResult(next);
+    });
   };
 
   return (
     <div className="mx-auto max-w-[720px] space-y-4 p-4 lg:p-6">
-      <PageToolbar title="Thông tin công ty" />
+      <div className="space-y-1">
+        <PageToolbar title="Thông tin công ty" />
+        <p className="text-body-sm text-ink-2">
+          Ứng viên xem được tên, lĩnh vực, giới thiệu, địa chỉ và website.
+        </p>
+      </div>
 
-      <Surface as="dl" className="grid grid-cols-1 divide-y divide-line sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-        {STATS.map(([label, val]) => (
-          <div
-            key={label}
-            className="min-w-0 flex items-baseline justify-between gap-3 px-4 py-2.5 sm:block sm:py-3"
-          >
-            <dt className="truncate text-caption text-ink-3" title={label}>{label}</dt>
-            <dd className="mt-0.5 text-title-sm tabular-nums text-ink">{val}</dd>
-          </div>
-        ))}
-      </Surface>
-
-      <form onSubmit={handleSave} className="space-y-4">
-        <Section title="Hồ sơ công ty">
-          <div>
-            <span className="mb-2 block text-body-sm font-medium text-ink">Logo công ty</span>
-            <div className="flex items-center gap-4">
-              <div className="flex size-16 shrink-0 items-center justify-center rounded-card bg-ink text-display-sm font-semibold text-surface">
-                A
-              </div>
-              <div className="min-w-0">
-                <Button variant="secondary">
-                  <Upload aria-hidden="true" strokeWidth={1.75} />
-                  Tải ảnh lên
-                </Button>
-                <p className="mt-2 text-caption text-ink-3">JPG, PNG hoặc SVG. Tối đa 2MB.</p>
-              </div>
+      {/* noValidate: every message comes from the action, none from the browser. */}
+      <form onSubmit={handleSubmit} noValidate>
+        <fieldset disabled={pending} className="min-w-0 space-y-4">
+          <Section title="Hồ sơ công ty">
+            <Field label="Tên công ty" required>
+              {(f) => <Input {...f} {...bind('name')} type="text" maxLength={200} autoComplete="organization" />}
+            </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Mã số thuế">
+                {(f) => <Input {...f} {...bind('taxCode')} type="text" autoComplete="off" />}
+              </Field>
+              <Field label="Lĩnh vực hoạt động">
+                {(f) => (
+                  <Select {...f} {...bind('industry')}>
+                    <option value="">Chọn lĩnh vực</option>
+                    {COMPANY_INDUSTRIES.map((industry) => (
+                      <option key={industry} value={industry}>{industry}</option>
+                    ))}
+                  </Select>
+                )}
+              </Field>
             </div>
-          </div>
+            <Field label="Giới thiệu">
+              {(f) => <Textarea {...f} {...bind('description')} rows={3} maxLength={2000} />}
+            </Field>
+          </Section>
 
-          <Field label="Tên công ty">
-            {(f) => <Input {...f} type="text" defaultValue="Acme Corporation" />}
-          </Field>
-          <Field label="Mã số thuế">
-            {(f) => <Input {...f} type="text" defaultValue="0123456789" />}
-          </Field>
-          <Field label="Lĩnh vực hoạt động">
-            {(f) => (
-              <Select {...f} defaultValue={INDUSTRIES[0]}>
-                {INDUSTRIES.map((industry) => (
-                  <option key={industry}>{industry}</option>
-                ))}
-              </Select>
-            )}
-          </Field>
-          <Field label="Về công ty">
-            {(f) => (
-              <Textarea
-                {...f}
-                rows={4}
-                defaultValue="Acme Corporation là công ty công nghệ hàng đầu chuyên về phát triển giải pháp AI cho doanh nghiệp. Với đội ngũ hơn 500 nhân viên tài năng, chúng tôi cam kết mang đến những sản phẩm và dịch vụ tốt nhất cho khách hàng."
-              />
-            )}
-          </Field>
-        </Section>
+          <Section title="Liên hệ">
+            <Field label="Địa chỉ">
+              {(f) => <Input {...f} {...bind('address')} type="text" maxLength={300} autoComplete="off" />}
+            </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Số điện thoại">
+                {(f) => <Input {...f} {...bind('phone')} type="tel" autoComplete="off" />}
+              </Field>
+              <Field label="Email">
+                {(f) => (
+                  <Input {...f} {...bind('email')} type="email" maxLength={254} autoComplete="off" spellCheck={false} />
+                )}
+              </Field>
+            </div>
+            <Field label="Website">
+              {/* Not type="url", which refuses congty.vn before the API can complete it. */}
+              {(f) => (
+                <Input
+                  {...f}
+                  {...bind('website')}
+                  type="text"
+                  inputMode="url"
+                  maxLength={300}
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                />
+              )}
+            </Field>
+          </Section>
 
-        <Section title="Thông tin liên hệ">
-          <Field label={<><MapPin {...FIELD_ICON} />Địa chỉ</>}>
-            {(f) => <Input {...f} type="text" defaultValue="123 Nguyễn Huệ, Quận 1, TP.HCM" />}
-          </Field>
-          <Field label={<><Phone {...FIELD_ICON} />Số điện thoại</>}>
-            {(f) => <Input {...f} type="tel" defaultValue="+84 28 1234 5678" />}
-          </Field>
-          <Field label={<><Mail {...FIELD_ICON} />Email</>}>
-            {(f) => <Input {...f} type="email" autoComplete="off" spellCheck={false} defaultValue="contact@acme.com" />}
-          </Field>
-          <Field label={<><Globe {...FIELD_ICON} />Website</>}>
-            {(f) => <Input {...f} type="url" defaultValue="https://acme.com" />}
-          </Field>
-        </Section>
-
-        <Section title="Mạng xã hội">
-          <Field label="LinkedIn">
-            {(f) => <Input {...f} type="url" placeholder="https://linkedin.com/company/acme" />}
-          </Field>
-          <Field label="Facebook">
-            {(f) => <Input {...f} type="url" placeholder="https://facebook.com/acme" />}
-          </Field>
-        </Section>
-
-        <Surface variant="inset" as="aside" className="p-5">
-          <h2 className="text-body-sm font-medium text-ink">Lời khuyên</h2>
-          <ul className="mt-2 space-y-1 text-caption text-ink-3">
-            <li>Cập nhật đầy đủ thông tin để ứng viên hiểu rõ về công ty.</li>
-            <li>Logo nên rõ ràng và chuyên nghiệp.</li>
-            <li>Mô tả công ty ngắn gọn nhưng thu hút.</li>
-          </ul>
-        </Surface>
-
-        <footer className="flex justify-end gap-2">
-          <Button type="reset" variant="secondary">
-            Hủy thay đổi
-          </Button>
-          <Button type="submit" loading={saving}>
-            {saving ? 'Đang lưu…' : 'Lưu thay đổi'}
-          </Button>
-        </footer>
+          <footer className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+            {result ? (
+              <p
+                role={result.success ? 'status' : 'alert'}
+                className={`min-w-0 break-words text-body-sm ${result.success ? 'text-ink-2' : 'text-danger'}`}
+              >
+                {result.message}
+              </p>
+            ) : null}
+            <Button type="submit" loading={pending}>
+              {pending ? 'Đang lưu…' : 'Lưu thay đổi'}
+            </Button>
+          </footer>
+        </fieldset>
       </form>
     </div>
   );
