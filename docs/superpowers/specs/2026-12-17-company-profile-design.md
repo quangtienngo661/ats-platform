@@ -40,7 +40,8 @@ Quy tắc nhập:
 
 - Mọi chuỗi được trim trước khi kiểm. Với bảy trường mới, chuỗi rỗng thành `null` (xóa giá trị). Trường không gửi lên thì giữ nguyên.
 - `website` không có `://` thì thêm `https://` phía trước (`congty.vn` → `https://congty.vn`). Không nhận scheme khác `http`/`https`,
-  không nhận URL có `user:pass@`, và `new URL(...)` phải đọc được (`https://xn--abc.vn` qua được `IsUrl` nhưng làm `new URL` ném lỗi).
+  không nhận URL có `user:pass@`, và `new URL(...)` phải đọc được (tên miền dính ký tự vô hình U+200D qua được `IsUrl` nhưng làm
+  `new URL` ném lỗi).
   Giá trị này thành link trên trang công khai nên đây là chốt chặn XSS thứ nhất; khối công ty có chốt thứ hai.
 - `slug` không sửa được ở đây.
 

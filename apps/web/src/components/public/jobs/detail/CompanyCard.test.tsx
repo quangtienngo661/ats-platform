@@ -40,7 +40,7 @@ describe('CompanyCard', () => {
     expect(container).toHaveTextContent(/^B?Beta$/);
   });
 
-  it.each(['https://xn--abc.vn', 'javascript:alert(1)', 'congty.vn'])(
+  it.each(['https://\u200dabc.vn', 'javascript:alert(1)', 'congty.vn'])(
     'leaves out the website %s instead of failing',
     (website) => {
       render(<CompanyCard organization={{ ...onlyName, website }} />);

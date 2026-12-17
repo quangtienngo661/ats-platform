@@ -58,7 +58,7 @@ const withScheme = (value: unknown) =>
     ? `https://${value}`
     : value;
 
-/** IsUrl accepts some hosts (`xn--abc.vn`) that `new URL` refuses to read. */
+/** IsUrl accepts some hosts (one with a pasted zero-width joiner) that `new URL` refuses to read. */
 const IsReadableUrl = (options: ValidationOptions) =>
   ValidateBy(
     {

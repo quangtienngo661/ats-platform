@@ -141,7 +141,8 @@ describe('UpdateMyOrganizationDto', () => {
     'data:text/html,x',
     'ftp://congty.vn',
     'https://google.com@evil.vn',
-    'https://xn--abc.vn',
+    // A zero-width joiner, easy to paste in by accident: IsUrl accepts it, no URL parser does.
+    'https://\u200dabc.vn',
     'không phải link',
     `https://congty.vn/${'a'.repeat(300)}`,
   ])('refuses website %s', async (website) => {
