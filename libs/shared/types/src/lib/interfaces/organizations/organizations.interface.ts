@@ -8,3 +8,31 @@ export interface IOrganizationOption {
   name: string;
   slug: string;
 }
+
+/** What an organization admin may pick as the company's field of work. */
+export const COMPANY_INDUSTRIES = [
+  'Công nghệ thông tin',
+  'Tài chính - Ngân hàng',
+  'Y tế - Chăm sóc sức khỏe',
+  'Giáo dục - Đào tạo',
+  'Sản xuất - Chế tạo',
+  'Thương mại điện tử',
+  'Khác',
+] as const;
+
+/** A company as its own staff sees it. */
+export interface IOrganizationProfile extends IOrganizationOption {
+  taxCode: string | null;
+  industry: string | null;
+  description: string | null;
+  address: string | null;
+  phone: string | null;
+  email: string | null;
+  website: string | null;
+}
+
+/** The part of a company anyone reading a job posting may see. */
+export type IPublicOrganization = Pick<
+  IOrganizationProfile,
+  'name' | 'industry' | 'description' | 'address' | 'website'
+>;

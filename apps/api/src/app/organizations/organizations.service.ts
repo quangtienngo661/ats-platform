@@ -9,7 +9,10 @@ import {
   requireCallerOrganization,
   TenantCaller,
 } from '../../common/tenancy/tenant-caller';
-import { CreateOrganizationDto } from './dto/organization.dto';
+import {
+  CreateOrganizationDto,
+  UpdateMyOrganizationDto,
+} from './dto/organization.dto';
 
 const organizationSummary = {
   organizationId: true,
@@ -19,9 +22,20 @@ const organizationSummary = {
   _count: { select: { departments: true, recruiters: true, admins: true } },
 } as const;
 
+const organizationProfile = {
+  ...organizationSummary,
+  taxCode: true,
+  industry: true,
+  description: true,
+  address: true,
+  phone: true,
+  email: true,
+  website: true,
+} as const;
+
 /**
- * Organizations are administered by the PLATFORM admin only; an org_admin or a
- * recruiter may read its own. Create/list only — no update or delete yet: a tenant
+ * Organizations are created and listed by the PLATFORM admin only; an org_admin or a
+ * recruiter may read its own, and an org_admin may update its own. No delete: a tenant
  * being removed takes its whole hiring history with it, which is a decision this
  * build deliberately does not expose.
  */
@@ -72,7 +86,7 @@ export class OrganizationsService {
   async findOne(organizationId: string) {
     const organization = await this.prisma.organization.findUnique({
       where: { organizationId },
-      select: organizationSummary,
+      select: organizationProfile,
     });
 
     if (!organization) {
@@ -85,5 +99,14 @@ export class OrganizationsService {
   /** The caller's own organization (org_admin or recruiter). */
   async findMine(caller: TenantCaller) {
     return this.findOne(requireCallerOrganization(caller));
+  }
+
+  /** Which organization is updated comes from the caller, never from the request. */
+  async updateMine(caller: TenantCaller, dto: UpdateMyOrganizationDto) {
+    return this.prisma.organization.update({
+      where: { organizationId: requireCallerOrganization(caller) },
+      data: { ...dto },
+      select: organizationProfile,
+    });
   }
 }

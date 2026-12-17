@@ -253,6 +253,13 @@ model Organization {
   name           String
   slug           String   @unique
   createdAt      DateTime @default(now()) @map("created_at")
+  taxCode        String?  @map("tax_code")
+  industry       String?
+  description    String?
+  address        String?
+  phone          String?
+  email          String?
+  website        String?
 
   admins             User[]
   departments        Department[]
