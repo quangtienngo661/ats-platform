@@ -11,6 +11,7 @@ import {
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { JwtService } from '@nestjs/jwt';
+import { TOKEN_TYPE } from '../constants/token-type';
 import { PrismaService } from '../prisma/prisma.service';
 import { resolveTenantCaller } from '../tenancy/resolve-tenant-caller';
 import { assertOrganizationAccess } from '../tenancy/tenant-caller';
@@ -66,6 +67,13 @@ export class SocketIoService
       }
 
       const payload = await this.jwtService.verifyAsync(token);
+      if (payload?.typ !== TOKEN_TYPE.access) {
+        this.logger.warn(
+          `Client disconnected: not an access token - ${client.id}`,
+        );
+        client.disconnect(true);
+        return;
+      }
       if (payload?.userId) this.authenticatingUsers.set(client, payload.userId);
 
       // A valid signature isn't enough: the account may have been deactivated

@@ -259,6 +259,13 @@ export class ApplicationsService {
       });
 
       return appliedApplication;
+    }).catch((error: unknown) => {
+      // Two simultaneous requests both pass the check above; the partial unique index
+      // applications_one_active_per_job_candidate_idx refuses the second one.
+      if ((error as { code?: string } | null)?.code === 'P2002') {
+        throw new ConflictException('Bạn đã ứng tuyển công việc này rồi');
+      }
+      throw error;
     });
 
     await this.candidateNotifications.applicationReceived(

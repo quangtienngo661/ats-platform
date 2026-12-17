@@ -12,7 +12,7 @@ ví dụ [gd3] là các tài khoản ở mục `## gd3` của file đó.
 | Mailpit `http://localhost:58025` (hoặc `59025` nếu dùng file override ở README) | email test |
 
 Một trình duyệt chỉ giữ một phiên: muốn đổi vai thì đăng xuất (menu tài khoản) hoặc dùng thêm cửa sổ ẩn danh.
-Đăng nhập giới hạn 5 lần/phút **mỗi IP** (mọi tài khoản trên máy cộng chung). AI dùng key giả: mục **[AI thật]** sẽ báo lỗi hoặc dùng điểm seed sẵn.
+Đăng nhập giới hạn 5 lần/phút cho mỗi email trên một IP, và 30 lần/phút cho cả IP. AI dùng key giả: mục **[AI thật]** sẽ báo lỗi hoặc dùng điểm seed sẵn.
 
 Đánh dấu `[x]` khi đạt; ghi chú cạnh mục nào khác kỳ vọng.
 

@@ -3,6 +3,7 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Request } from 'express';
 import { ExtractJwt, Strategy } from 'passport-jwt';
+import { TOKEN_TYPE } from '../../../common/constants/token-type';
 import { PrismaService } from '../../../common/prisma/prisma.service';
 import { resolveTenantCaller } from '../../../common/tenancy/resolve-tenant-caller';
 
@@ -31,8 +32,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(payload: { userId?: string }) {
-    if (!payload?.userId) {
+  async validate(payload: { typ?: string; userId?: string }) {
+    if (payload?.typ !== TOKEN_TYPE.access || !payload.userId) {
       throw new UnauthorizedException('Token không hợp lệ');
     }
 

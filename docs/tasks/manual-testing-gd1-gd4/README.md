@@ -35,7 +35,7 @@ NODE_ENV=development NEXT_PUBLIC_API_BASE_URL=http://localhost:55000/api API_INT
 | `http://localhost:55000/api/docs` | Swagger của API |
 | `postgresql://…@localhost:55432/ats_test` | DB test (chuỗi kết nối ở `prepare-local.mjs`) |
 
-Đăng nhập giới hạn 5 lần/60 giây mỗi IP (`ThrottlerGuard` mặc định, mọi tài khoản cộng chung). Khi xong: `docker compose -f docker-compose.test.yml stop`, rồi
+Đăng nhập giới hạn 5 lần/60 giây cho mỗi email trên một IP, và 30 lần/60 giây cho cả IP (`auth-throttlers.ts`). Khi xong: `docker compose -f docker-compose.test.yml stop`, rồi
 `git checkout -- apps/web/next-env.d.ts docs/tasks/test-defect-fixes/results/local-fixture.json docs/tasks/gd1-week3/results/e2e-fixture.json`.
 
 ## 2. Kịch bản kiểm
@@ -110,7 +110,7 @@ Các video làm thay đổi dữ liệu (tạo tài khoản, chuyển vòng, t�
 
 Video ra ở `record/videos/` (không commit): `gd1`, `gd2`, `gd3`, `gd4-phong-phong-van` (hai góc nhìn ghép đôi) và
 `gd4-copilot-dashboard`. Nhịp chậm cho người xem (mỗi thao tác 0,35 giây, gõ từng ký tự, phụ đề dừng ~3,5 giây). Mỗi lần
-đăng nhập là một đoạn quay riêng; khoảng chờ giới hạn đăng nhập (5 lần/phút mỗi IP) rơi vào giữa các đoạn nên không
+đăng nhập là một đoạn quay riêng; khoảng chờ giới hạn đăng nhập (5 lần/phút mỗi email trên một IP) rơi vào giữa các đoạn nên không
 xuất hiện trong video. Mailpit mặc định `http://localhost:59025` (`RECORD_MAILPIT_URL`). Phòng họp dùng camera/micro
 giả của Chromium. Video **không** thay được: mở CSV bằng Excel, gọi video thật giữa hai mạng, AI thật.
 

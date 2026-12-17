@@ -127,6 +127,30 @@ describe('ApplicationsService', () => {
     ).toBeGreaterThan(prisma.$transaction.mock.invocationCallOrder[0]);
   });
 
+  it('refuses the second of two simultaneous applications instead of failing with a server error', async () => {
+    prisma.candidate.findUnique.mockResolvedValue({ candidateId: 'cand-1' });
+    prisma.jobPosting.findUnique.mockResolvedValue({
+      jobId: 'job-1',
+      status: JobStatus.active,
+    });
+    prisma.cV.findUnique.mockResolvedValue({
+      cvId: 'cv-1',
+      candidateId: 'cand-1',
+      parsingStatus: ParsingStatus.completed,
+      parsedData: { isConfirmed: true },
+    });
+    // Both requests read "no application yet"; the database refuses the second insert.
+    prisma.application.findMany.mockResolvedValue([]);
+    prisma.$transaction.mockRejectedValue({ code: 'P2002' });
+
+    await expect(
+      service.apply('user-1', { jobId: 'job-1', cvId: 'cv-1' }),
+    ).rejects.toEqual(
+      new ConflictException('Bạn đã ứng tuyển công việc này rồi'),
+    );
+    expect(candidateNotifications.applicationReceived).not.toHaveBeenCalled();
+  });
+
   describe('status transitions — all 49 pairs', () => {
     // This is the business contract, kept independent of the implementation map.
     const permitted: Partial<Record<ApplicationStatus, ApplicationStatus[]>> = {
