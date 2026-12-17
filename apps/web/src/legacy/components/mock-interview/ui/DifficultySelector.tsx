@@ -7,7 +7,6 @@ import { DifficultyLevel } from '@ats-platform/types';
 
 const difficultyConfig: Record<DifficultyLevel, {
     label: string;
-    description: string;
     icon: typeof Zap;
     color: string;
     bg: string;
@@ -15,7 +14,6 @@ const difficultyConfig: Record<DifficultyLevel, {
 }> = {
     easy: {
         label: 'Dễ',
-        description: '6 dễ · 3 trung bình · 1 khó',
         icon: Zap,
         color: '#34C759',
         bg: '#F0FDF4',
@@ -23,7 +21,6 @@ const difficultyConfig: Record<DifficultyLevel, {
     },
     medium: {
         label: 'Trung bình',
-        description: '2 dễ · 5 trung bình · 3 khó',
         icon: BarChart3,
         color: '#F59E0B',
         bg: '#FFFBEB',
@@ -31,7 +28,6 @@ const difficultyConfig: Record<DifficultyLevel, {
     },
     hard: {
         label: 'Khó',
-        description: '1 dễ · 3 trung bình · 6 khó',
         icon: Flame,
         color: '#FF3B30',
         bg: '#FEF2F2',
@@ -78,13 +74,8 @@ export function DifficultySelector({ selected, onSelect }: DifficultySelectorPro
                         </div>
 
                         {/* Label */}
-                        <p className="text-[13px] text-[#1D1D1F] mb-0.5" style={{ fontFamily: SF, fontWeight: 600 }}>
+                        <p className="text-[13px] text-[#1D1D1F]" style={{ fontFamily: SF, fontWeight: 600 }}>
                             {config.label}
-                        </p>
-
-                        {/* Distribution */}
-                        <p className="text-[10px] text-[#AEAEB2] text-center leading-tight">
-                            {config.description}
                         </p>
 
                         {/* Selected check */}
