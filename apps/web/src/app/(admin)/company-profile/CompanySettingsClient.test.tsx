@@ -31,7 +31,10 @@ async function retype(user: ReturnType<typeof userEvent.setup>, name: string, va
   await user.type(field(name), value);
 }
 
-beforeEach(() => updateMyOrganizationAction.mockReset());
+// Braces: Vitest runs a function returned from beforeEach after the test, and mockReset returns the mock.
+beforeEach(() => {
+  updateMyOrganizationAction.mockReset();
+});
 
 describe('CompanySettingsClient', () => {
   it('shows the saved values under their labels', () => {
@@ -102,6 +105,22 @@ describe('CompanySettingsClient', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu không hợp lệ: Email không hợp lệ');
     expect(field('Tên công ty')).toHaveValue('Beta mới');
     expect(field('Email')).toHaveValue('tuyendung@');
+  });
+
+  // Offline or signed out: the call itself rejects, and the error boundary would replace the form.
+  it('keeps what the user typed when the save never reaches the API', async () => {
+    updateMyOrganizationAction.mockRejectedValue(new TypeError('Failed to fetch'));
+    const user = userEvent.setup();
+    render(<CompanySettingsClient organization={full} />);
+
+    await retype(user, 'Tên công ty', 'Beta mới');
+    await retype(user, 'Giới thiệu', 'Đang viết dở');
+    await user.click(save());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Không lưu được thông tin công ty. Thử lại.');
+    expect(field('Tên công ty')).toHaveValue('Beta mới');
+    expect(field('Giới thiệu')).toHaveValue('Đang viết dở');
+    expect(save()).toBeEnabled();
   });
 
   it('clears the previous message when the user edits again', async () => {
