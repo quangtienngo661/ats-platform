@@ -1,5 +1,6 @@
 'use client';
 
+import { unstable_rethrow } from 'next/navigation';
 import { useState, useTransition, type FormEvent, type ReactNode } from 'react';
 import { COMPANY_INDUSTRIES, type IOrganizationProfile } from '@ats-platform/types';
 import { Button, Field, Input, PageToolbar, Select, Surface, Textarea } from '@/components/ui';
@@ -48,9 +49,15 @@ export function CompanySettingsClient({ organization }: { organization: IOrganiz
     event.preventDefault();
     setResult(null);
     startTransition(async () => {
-      const next = await updateMyOrganizationAction(values);
-      if (next.organization) setValues(toInput(next.organization));
-      setResult(next);
+      try {
+        const next = await updateMyOrganizationAction(values);
+        if (next.organization) setValues(toInput(next.organization));
+        setResult(next);
+      } catch (err) {
+        // The call never reached the API (offline, signed out). Left uncaught, the error page replaces the form.
+        unstable_rethrow(err);
+        setResult({ success: false, message: 'Không lưu được thông tin công ty. Thử lại.' });
+      }
     });
   };
 

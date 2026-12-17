@@ -13,7 +13,7 @@ Plan: [`../superpowers/plans/2026-12-17-company-profile.md`](../superpowers/plan
 
 # Thông tin công ty — as-built (17/12/2026)
 
-Nhánh `feat/company-profile`, chưa push, chưa mở PR.
+Nhánh `feat/company-profile`.
 
 ## Đã thay đổi
 
@@ -27,6 +27,7 @@ Nhánh `feat/company-profile`, chưa push, chưa mở PR.
 - **Web, trang công ty:** `/company-profile` là form lưu thật, chỉ `org_admin` mở được, có mục "Thông tin công ty" ở thanh bên. Giao
   diện cũ dùng chung form này; bản giả trong `src/legacy` đã xóa.
 - **Web, trang tin tuyển dụng:** hiện "Công ty · Phòng ban" dưới tiêu đề và khối công ty ở cột phải.
+- **Phỏng vấn thử:** bỏ dòng tỉ lệ dễ, trung bình, khó ở màn hình chọn độ khó, vì cả 10 câu cùng độ khó đã chọn.
 - **Nguồn báo cáo:** thêm bảy cột vào bảng `organizations`, bỏ hai hạn chế đã hết đúng.
 
 ## Kiểm tra đã chạy
@@ -34,7 +35,7 @@ Nhánh `feat/company-profile`, chưa push, chưa mở PR.
 | Lệnh | Kết quả |
 |---|---|
 | `npx nx test api --runInBand --silent` | 1.357 test, 117 suite, đều pass |
-| `npm run test:web` | 1.386 test, 216 file, đều pass |
+| `npm run test:web` | 1.387 test, 216 file, đều pass |
 | `npx nx lint api` | 0 lỗi, 397 cảnh báo |
 | `npm run lint:web`, `npm run typecheck:web` | 0 lỗi |
 | `NODE_ENV=production npx nx run-many --target=build` | 4 project build được |
@@ -50,6 +51,13 @@ dài 180 ký tự tự xuống dòng, công ty chỉ có tên thì không hiện
 - `prisma generate` cần biến `DATABASE_URL` để đọc config, nên chạy với một địa chỉ giả; lệnh này không kết nối database.
 - Test "giao diện cũ" trong `page.test.tsx` kiểm thêm giá trị đã lưu của ô Website, vì bản trong plan vẫn pass với trang giả.
 - Bỏ icon cạnh nhãn ở khối "Liên hệ", để các nhãn trong hai khối giống nhau. Spec không nhắc tới icon này.
+
+## Sửa sau review độc lập
+
+- Mất mạng hoặc hết phiên đăng nhập đúng lúc lưu làm trang lỗi thay chỗ form, mất chữ vừa gõ. Giờ form giữ nguyên chữ và hiện "Không lưu
+  được thông tin công ty. Thử lại."
+- Để lại: ký tự NUL trong request tự soạn làm API trả 500 (API tạo tổ chức có từ trước cũng vậy); tên chỉ gồm ký tự vô hình vẫn lưu được;
+  `name` sai kiểu nhận câu "Tên công ty tối đa 200 ký tự".
 
 ## Chưa kiểm, còn lại
 
