@@ -47,7 +47,7 @@ CHAPTER_3 = [
         '**Cách ly dữ liệu:** người dùng của tổ chức này không đọc, sửa hay suy ra được dữ liệu của tổ chức khác.',
         '**Con người quyết định:** AI không tự chuyển trạng thái hay từ chối đơn (ADR 0002).',
         '**Chịu lỗi:** nhà cung cấp AI, SMTP hoặc embedding lỗi thì thao tác chính vẫn hoàn tất.',
-        '**Kiểm soát chi phí:** giới hạn tần suất các lời gọi AI, ghi số token của từng lời gọi.',
+        '**Kiểm soát chi phí:** giới hạn mỗi nhà tuyển dụng gửi 3 yêu cầu chấm CV hàng loạt trong một phút, ghi số token của từng lời gọi AI.',
         '**Kiểm chứng được:** mỗi thay đổi qua CI gồm lint, build và test trước khi gộp.',
     ]),
 

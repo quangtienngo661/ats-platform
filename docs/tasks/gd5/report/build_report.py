@@ -36,7 +36,7 @@ EXPECTED = {COVER_PROJECT: 'ĐỒ ÁN 1', 115: 'TÓM TẮT ĐỀ TÀI', 127: 'GI
 
 # Share of a screenshot's height to keep, for the screens that end in empty space.
 KEEP_TOP = {
-    'guest-job-detail': .70, 'candidate-cvs': .52, 'candidate-application-detail': .56, 'candidate-interviews': .48, 'room-waiting': .70,
+    'guest-job-detail': .96, 'candidate-cvs': .52, 'candidate-application-detail': .56, 'candidate-interviews': .48, 'room-waiting': .70,
     'candidate-mock-interview': .82, 'recruiter-jobs': .76, 'recruiter-evaluation': .78, 'org-departments': .46, 'org-recruiters': .75,
     'admin-topics': .65, 'recruiter-interviews': .62, 'copilot-dialog': .74, 'recruiter-score-review': .82,
 }
