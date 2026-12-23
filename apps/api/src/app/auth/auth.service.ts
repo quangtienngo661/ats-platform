@@ -21,8 +21,6 @@ import { CLIENT_URL } from '../../common/constants/urls';
 import { TOKEN_TYPE } from '../../common/constants/token-type';
 import { SendVerificationEmailJobData } from '../../common/mail/processors/send-verification.processor';
 
-const NODE_ENV = process.env.NODE_ENV || 'development';
-
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
@@ -60,11 +58,11 @@ export class AuthService {
     return minutes * 60 * 1000;
   }
 
+  // Behind nginx the API shares the web origin, so CLIENT_URL/api is a usable fallback.
   private get apiBaseUrl() {
-    const url =
-      NODE_ENV === 'development' ? 'localhost:4200' : process.env.CLIENT_URL;
-    if (url) return url.replace(/\/$/, '');
-    return `${url}`;
+    const explicit = process.env.API_BASE_URL;
+    if (explicit) return explicit.replace(/\/$/, '');
+    return `${(process.env.CLIENT_URL ?? '').replace(/\/$/, '')}/api`;
   }
 
   private hashEmailVerificationToken(token: string) {
@@ -74,7 +72,7 @@ export class AuthService {
   }
 
   private buildEmailVerificationLink(token: string, type: string) {
-    return `${this.apiBaseUrl}/api/auth/verify-email?type=${type}&token=${encodeURIComponent(token)}`;
+    return `${this.apiBaseUrl}/auth/verify-email?type=${type}&token=${encodeURIComponent(token)}`;
   }
 
   private async issueEmailVerification(
