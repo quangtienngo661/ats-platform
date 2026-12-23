@@ -89,6 +89,10 @@ services:
     # LIVEKIT_* variables in .env to use another server. LIVEKIT_PUBLIC_URL is what the
     # BROWSER connects to, so it names the host port, not the container.
     environment:
+      # Local web (next dev). Overrides the production address that .env carries.
+      CLIENT_URL: http://localhost:3000
+      # Email links hit the API directly; there is no nginx in front of it locally.
+      API_BASE_URL: http://localhost:5000/api
       LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-devkey}
       LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-ats-local-livekit-secret-not-for-production}
       LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-ws://localhost:7880}

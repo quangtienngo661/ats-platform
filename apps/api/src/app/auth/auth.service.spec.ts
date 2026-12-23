@@ -321,4 +321,70 @@ describe('AuthService', () => {
     });
     expect(res.clearCookie).toHaveBeenCalled();
   });
+
+  describe('email verification link', () => {
+    const savedEnv = { ...process.env };
+
+    afterEach(() => {
+      process.env = { ...savedEnv };
+    });
+
+    async function linkSentWith(env: Record<string, string | undefined>) {
+      for (const [key, value] of Object.entries(env)) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+      let Service!: typeof AuthService;
+      jest.isolateModules(() => {
+        Service = require('./auth.service').AuthService;
+      });
+      const isolated = new Service(
+        prisma as any,
+        jwt as any,
+        redis as any,
+        queue as any,
+      );
+      prisma.user.findUnique.mockResolvedValue({
+        userId: 'user-1',
+        email: 'a@test.com',
+      });
+
+      await isolated.forgotPassword('a@test.com');
+
+      return (queue.add as jest.Mock).mock.calls[0][1].link as string;
+    }
+
+    it('points at API_BASE_URL in development, not a hard-coded host', async () => {
+      const link = await linkSentWith({
+        NODE_ENV: 'development',
+        API_BASE_URL: 'http://localhost:55000/api',
+        CLIENT_URL: 'http://localhost:3001',
+      });
+
+      expect(link).toMatch(
+        /^http:\/\/localhost:55000\/api\/auth\/verify-email\?type=reset&token=[0-9a-f]{64}$/,
+      );
+    });
+
+    it('strips a trailing slash from API_BASE_URL', async () => {
+      const link = await linkSentWith({
+        NODE_ENV: 'production',
+        API_BASE_URL: 'http://localhost:5000/api/',
+        CLIENT_URL: 'https://ats.example.com',
+      });
+
+      expect(link).toMatch(/^http:\/\/localhost:5000\/api\/auth\/verify-email\?type=reset&/);
+    });
+
+    // Empty rather than deleted: dotenv refills a deleted variable from the repo's .env on reload.
+    it('falls back to CLIENT_URL when API_BASE_URL is empty, as behind nginx in production', async () => {
+      const link = await linkSentWith({
+        NODE_ENV: 'production',
+        API_BASE_URL: '',
+        CLIENT_URL: 'https://ats.example.com/',
+      });
+
+      expect(link).toMatch(/^https:\/\/ats\.example\.com\/api\/auth\/verify-email\?type=reset&token=[0-9a-f]{64}$/);
+    });
+  });
 });
